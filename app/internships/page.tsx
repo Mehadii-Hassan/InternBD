@@ -69,6 +69,7 @@ export default async function InternshipsPage({
   });
 
   const totalPages = Math.ceil(total / PAGE_SIZE);
+
   const activeFilters = [
     { key: "category", label: "Category", value: category },
     { key: "department", label: "Department", value: department },
@@ -179,7 +180,7 @@ export default async function InternshipsPage({
                   type="text"
                   defaultValue={query}
                   placeholder="Keyword, company, title..."
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground outline-none focus:ring-2 focus-ring-primary"
+                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               <div>

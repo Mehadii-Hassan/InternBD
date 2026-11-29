@@ -80,27 +80,7 @@
    - For employers CTA: Primary background, centered, clear value proposition
    - FAQ Preview: 4 common questions with link to full FAQ page
 
-2. **New Components Created**:
-   - `components/HowItWorksStep.tsx` - Step component with numbered circle, connecting line, icon
-   - `components/TrustBadge.tsx` - Trust badge with icon, title, description
-
-3. **New Server Actions** (in `lib/actions/internships.ts`):
-   - `getCategoriesWithCounts()` - Returns categories with internship counts
-   - `getLocationsWithCounts()` - Returns locations with internship counts
-   - `getDepartmentsWithCounts()` - Returns departments with internship counts
-
-4. **InternshipCardV2** - Enhanced card with:
-   - Company initial badge with hash-based color
-   - Posted time (relative format: "2h ago", "Yesterday", "3d ago")
-   - Verified/Likely Fake/Sample badges
-   - Paid/Unpaid badge with improved contrast
-   - Meta row with icons (location, department, duration)
-   - Vote summary bar (visual green/red bar with counts)
-   - Improved deadline pill (green/amber/red/Expired)
-   - Stipend display
-   - CSS-based entrance animation (fade-in-up with stagger)
-
-5. **Detail Page Enhancements** (`app/internship/[id]/page.tsx`):
+2. **Detail Page Enhancements** (`app/internship/[id]/page.tsx`):
    - Two-column layout with sticky apply card (top-24)
    - Live countdown timer in header badge (DeadlineBadge client component)
    - Live countdown timer in sticky apply card (DeadlineCountdown client component)
@@ -110,18 +90,18 @@
    - "Never pay to apply" safety notice
    - Related internships section
 
-6. **New Components Created**:
+3. **New Components Created**:
    - `components/HowItWorksStep.tsx` - Step component with numbered circle, connecting line, icon
    - `components/TrustBadge.tsx` - Trust badge with icon, title, description
    - `components/DeadlineCountdown.tsx` - Client components: DeadlineBadge (header badge), DeadlineCountdown (sticky card countdown)
 
-7. **New Server Actions** (in `lib/actions/internships.ts`):
+4. **New Server Actions** (in `lib/actions/internships.ts`):
    - `getCategoriesWithCounts()` - Returns categories with internship counts
    - `getLocationsWithCounts()` - Returns locations with internship counts
    - `getDepartmentsWithCounts()` - Returns departments with internship counts
    - `formatTimeLeft()` in `lib/utils.ts` - Utility for countdown calculations
 
-8. **InternshipCardV2** - Enhanced card with:
+5. **InternshipCardV2** - Enhanced card with:
    - Company initial badge with hash-based color
    - Posted time (relative format: "2h ago", "Yesterday", "3d ago")
    - Verified/Likely Fake/Sample badges
@@ -132,7 +112,7 @@
    - Stipend display
    - CSS-based entrance animation (fade-in-up with stagger)
 
-9. **CSS Animations** (in `app/globals.css`):
+6. **CSS Animations** (in `app/globals.css`):
    - `@keyframes fade-in-up` for entrance animation
    - `.animate-fade-in-up` utility class
    - Staggered delays via inline style
@@ -152,9 +132,8 @@
 - `lib/utils.ts` - Added formatTimeLeft utility
 
 ### Next Actions (Phase 2 Continuation)
-1. Listings page (`/internships`) with sticky sidebar, chips, layout animations, empty states, skeletons, mobile bottom sheet
-2. Command palette (Ctrl+K), recent searches, recently viewed
-3. Designed empty, loading, error states
-4. Screenshots at 375, 768, 1280 widths
+1. Command palette (Ctrl+K), recent searches, recently viewed
+2. Designed empty, loading, error states
+3. Screenshots at 375, 768, 1280 widths
 
 (End of file - total 75 lines)

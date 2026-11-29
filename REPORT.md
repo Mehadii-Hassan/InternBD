@@ -173,9 +173,8 @@ All changes committed to `origin/main`. Working tree clean.
 
 ## Next Steps (Phase 2 Continuation)
 
-1. Listings page (`/internships`) with sticky sidebar, chips, layout animations, empty states, skeletons, mobile bottom sheet
-2. Command palette (Ctrl+K), recent searches, recently viewed
-3. Designed empty, loading, error states
-4. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
+1. Command palette (Ctrl+K), recent searches, recently viewed
+2. Designed empty, loading, error states
+3. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
 
 (End of file - total 95 lines)

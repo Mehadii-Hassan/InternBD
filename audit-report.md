@@ -1,6 +1,6 @@
 # Audit Report
 
-Generated: 2026-11-29T15:52:23.400Z
+Generated: 2026-11-29T16:12:25.580Z
 Total findings: 92
 
 - Critical: 4
