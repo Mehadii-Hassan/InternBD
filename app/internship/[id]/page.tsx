@@ -85,7 +85,7 @@ export default async function InternshipDetailPage({ params }: { params: Promise
           <div>
             <div className="flex items-center gap-1 mb-1">
               {internship.is_sample && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border border-amber-200/50 dark:border-amber-900/30">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/40">
                   Sample
                 </span>
               )}
@@ -174,12 +174,12 @@ export default async function InternshipDetailPage({ params }: { params: Promise
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded ${
                         isExpired
-                          ? "bg-destructive/10 text-destructive dark:text-destructive/40"
+                          ? "bg-destructive/20 text-destructive dark:text-destructive/30"
                           : isCritical
-                          ? "bg-accent/10 text-accent dark:text-accent/90"
+                          ? "bg-accent/20 text-accent dark:text-accent/80"
                           : isUrgent
-                          ? "bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400"
-                          : "bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400"
+                          ? "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
+                          : "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300"
                       }`}
                     >
                       {isExpired ? "Expired" : isCritical ? "3 days" : isUrgent ? "7 days" : `${daysLeft} days left`}

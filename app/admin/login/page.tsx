@@ -59,8 +59,9 @@ export default function AdminLogin() {
 
         <form onSubmit={handleSubmit} className="space-y-4 bg-card border border-border rounded-xl p-6">
           <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">Admin Password</label>
+            <label htmlFor="password" className="text-sm font-medium text-foreground">Admin Password</label>
             <input
+              id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

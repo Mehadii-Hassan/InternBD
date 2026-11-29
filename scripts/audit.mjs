@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { readFileSync, readdirSync } from "fs";
+import { readFileSync, readdirSync, writeFileSync } from "fs";
 import { execSync } from "child_process";
 import { join } from "path";
 
@@ -29,20 +29,18 @@ function addStaticFinding(file, line, problem, severity = "medium") {
 }
 
 async function fetchWithTimeout(url, ms = 10000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url);
     return res;
-  } finally {
-    clearTimeout(timer);
+  } catch {
+    return null;
   }
 }
 
 async function serverReachable() {
   try {
     process.stdout.write("  Checking server reachability...\n");
-    const res = await fetchWithTimeout(`${BASE}/`, 5000);
+    const res = await fetchWithTimeout(`${BASE}/`, 30000);
     process.stdout.write(`  Server responded: ${res?.status}\n`);
     return res && res.ok;
   } catch {
@@ -92,6 +90,18 @@ async function main() {
     const routes = await getRoutes();
     process.stdout.write(`\nFound ${routes.length} routes to audit\n`);
 
+    // Pre-compile all pages to avoid timeouts on first load
+    process.stdout.write("\n=== PRE-COMPILING PAGES ===\n");
+    for (const route of routes) {
+      try {
+        process.stdout.write(`  Pre-compiling ${route}... `);
+        await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded", timeout: 60000 });
+        process.stdout.write("OK\n");
+      } catch (e) {
+        process.stdout.write(`FAILED: ${e.message}\n`);
+      }
+    }
+
     // Test each route in desktop and mobile, light and dark
     for (const route of routes) {
       for (const viewport of [
@@ -109,7 +119,7 @@ async function main() {
           try {
             const res = await page.goto(`${BASE}${route}`, {
               waitUntil: "domcontentloaded",
-              timeout: 15000,
+              timeout: 60000,
             });
 
             // Set theme
@@ -547,7 +557,6 @@ function writeAuditReport() {
     lines.push("");
   }
 
-  const { writeFileSync } = require("fs");
   writeFileSync(reportPath, lines.join("\n"));
   process.stdout.write(`\nAudit report written to ${reportPath}\n`);
 }

@@ -76,7 +76,7 @@ export function InternshipCard({ internship }: InternshipCardProps) {
           </div>
 
           {internship.is_sample && (
-             <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border border-amber-200/50 dark:border-amber-900/30 mb-2 inline-block">
+             <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/40 mb-2 inline-block">
               Sample
             </span>
           )}
@@ -86,8 +86,8 @@ export function InternshipCard({ internship }: InternshipCardProps) {
                 className={cn(
                   "px-2 py-0.5 rounded text-[9px] font-medium",
                   internship.is_paid === "Paid"
-                    ? "bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400"
-                    : "bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400"
+                    ? "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300"
+                    : "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
                 )}
               >
                 {internship.is_paid}
@@ -131,12 +131,12 @@ export function InternshipCard({ internship }: InternshipCardProps) {
               className={cn(
                 "px-2 py-0.5 rounded font-bold tabular-nums",
                 isExpired
-                  ? "bg-destructive/10 text-destructive dark:text-destructive/40"
+                  ? "bg-destructive/20 text-destructive dark:text-destructive/30"
                   : isCritical
-                  ? "bg-accent/10 text-accent dark:text-accent/90"
+                  ? "bg-accent/20 text-accent dark:text-accent/80"
                   : isUrgent
-                    ? "bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400"
-                    : "bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400"
+                    ? "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
+                    : "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300"
               )}
             >
               {isExpired ? "Expired" : isCritical ? "3 days" : isUrgent ? "7 days" : `${daysLeft} days`}

@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -11,6 +12,8 @@ import { CommandPalette } from "@/components/CommandPalette";
 
 export default function ThemeWrapper({ children }: { children: React.ReactNode }) {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith('/admin');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -19,7 +22,6 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
         setCommandPaletteOpen(true);
       }
       if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        // Only trigger if not in an input
         const target = e.target as HTMLElement;
         if (target.tagName !== "INPUT" && target.tagName !== "TEXTAREA" && !(target as HTMLElement).isContentEditable) {
           e.preventDefault();
@@ -34,7 +36,7 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
 
   return (
     <NextThemesProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="internbd-theme">
-      <Navbar />
+      {!isAdminRoute && <Navbar />}
       <AdSlot />
       <main>{children}</main>
       <Footer />

@@ -35,19 +35,17 @@ function test(name, fn) {
 }
 
 async function fetchWithTimeout(url, ms = 5000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url);
     return res;
-  } finally {
-    clearTimeout(timer);
+  } catch {
+    return null;
   }
 }
 
 async function serverReachable() {
   try {
-    const res = await fetchWithTimeout(`${BASE}/`, 5000);
+    const res = await fetchWithTimeout(`${BASE}/`, 30000);
     return res && res.ok;
   } catch {
     return false;

@@ -44,8 +44,9 @@ export default function ReportPage() {
           <input type="hidden" name="post_url" value={typeof window !== "undefined" ? window.location.href : ""} />
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">Reason</label>
+            <label htmlFor="reason" className="text-sm font-medium text-foreground">Reason</label>
             <select
+              id="reason"
               name="reason"
               required
               className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"

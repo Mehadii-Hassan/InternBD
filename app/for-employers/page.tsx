@@ -121,8 +121,9 @@ export default function ForEmployersPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-1">Amount</label>
+                  <label htmlFor="amount" className="block text-sm font-medium text-foreground mb-1">Amount</label>
                   <input
+                    id="amount"
                     type="number"
                     name="amount"
                     value="500"

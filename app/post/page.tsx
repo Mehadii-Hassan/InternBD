@@ -256,8 +256,9 @@ export default function PostPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground">Application Deadline</label>
+                <label htmlFor="deadline" className="text-sm font-medium text-foreground">Application Deadline</label>
                 <input
+                  id="deadline"
                   name="deadline"
                   type="date"
                   required
