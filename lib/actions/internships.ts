@@ -1038,3 +1038,73 @@ export async function subscribeEmail(formData: FormData) {
 
   return { success: true };
 }
+
+export async function submitContactMessage(formData: FormData) {
+  const headersList = await headers();
+  const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headersList.get("x-real-ip") ||
+    "unknown";
+
+  const rateLimitResult = await rateLimit(ip);
+  if (!rateLimitResult.allowed) {
+    return { success: false, error: "Too many requests. Please try again later." };
+  }
+
+  const supabase = createServiceClient();
+
+  const name = formData.get("name") as string;
+  const email = formData.get("email") as string;
+  const subject = formData.get("subject") as string;
+  const message = formData.get("message") as string;
+
+  if (!name || !email || !message) {
+    return { success: false, error: "Required fields missing" };
+  }
+
+  const { error } = await supabase
+    .from("contact_messages")
+    .insert([
+      {
+        name,
+        email,
+        subject,
+        message,
+        status: "new",
+      },
+    ]);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  // Send welcome email via Resend
+  const resendApiKey = process.env.RESEND_API_KEY;
+  if (resendApiKey) {
+    try {
+      await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: "InternBD <onboarding@resend.dev>",
+          to: [email],
+          subject: "Welcome to InternBD Job Alerts 🎉",
+          html: `
+            <h2>Welcome to InternBD!</h2>
+            <p>Hi there,</p>
+            <p>You've successfully subscribed to job alerts. We'll notify you when new internships matching your preferences are posted.</p>
+            <p>Category: ${formData.get("category") || 'Any'} | Location: ${formData.get("location") || 'Any'}</p>
+            <p>Start browsing: <a href="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/internships">Browse Internships</a></p>
+            <p>Best regards,<br>The InternBD Team</p>
+          `,
+        }),
+      });
+    } catch (e) {
+      console.error("Resend email error:", e);
+    }
+  }
+
+  return { success: true };
+}

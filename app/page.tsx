@@ -12,12 +12,21 @@ import type { Internship } from "@/lib/types";
 import { FramerMotion } from "@/components/FramerMotion";
 
 export default async function HomePage() {
-  const [stats, featuredResult] = await Promise.all([
-    getStats(),
-    getInternships({ limit: 3, sort: "newest" }),
-  ]);
+  const [stats, featuredResult, closingSoonResult, newestTodayResult] =
+    await Promise.all([
+      getStats(),
+      getInternships({ limit: 3, sort: "newest" }),
+      getInternships({
+        limit: 6,
+        sort: "newest",
+        deadline: "week",
+      }),
+      getInternships({ limit: 6, sort: "newest", deadline: "week" }),
+    ]);
 
   const featured: Internship[] = featuredResult.internships || [];
+  const closingSoon: Internship[] = closingSoonResult.internships || [];
+  const newestToday: Internship[] = newestTodayResult.internships || [];
 
   return (
     <main className="min-h-screen bg-background">
@@ -116,10 +125,46 @@ export default async function HomePage() {
               </FramerMotion>
             ))}
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* Browse by Category */}
+        {/* Closing Soon */}
+        {closingSoon.length > 0 && (
+          <section className="py-12 bg-amber-50 dark:bg-amber-900/10">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-2xl font-bold text-foreground text-bangla">Closing Soon</h2>
+                <p className="text-sm text-muted-foreground">
+                  Apply before these deadlines pass
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {closingSoon.map((internship) => (
+                  <InternshipCard key={internship.id} internship={internship} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Newest Today */}
+        {newestToday.length > 0 && (
+          <section className="py-12">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-2xl font-bold text-foreground text-bangla">Newest Today</h2>
+                <p className="text-sm text-muted-foreground">
+                  Fresh opportunities posted today
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {newestToday.map((internship) => (
+                  <InternshipCard key={internship.id} internship={internship} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       <section className="py-12 bg-secondary/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">

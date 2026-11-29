@@ -10,6 +10,18 @@ import { TrackInternshipView } from "@/components/TrackInternshipView";
 
 export const revalidate = 1800;
 
+function sanitizeHtml(html: string): string {
+  if (!html) return "";
+  return html
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
+    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const resolvedParams = await params;
   const { internship, error } = await getInternshipById(resolvedParams.id);
@@ -179,7 +191,7 @@ export default async function InternshipDetailPage({ params }: { params: Promise
               <h2 className="text-xl font-bold text-foreground mb-4 text-bangla">Description</h2>
               <div className="prose prose-sm max-w-none text-muted-foreground">
                 {internship.description.split("\n").map((para, i) => (
-                  <p key={i} className="mb-3 leading-relaxed">{para}</p>
+                  <p key={i} className="mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHtml(para) }} />
                 ))}
               </div>
             </section>

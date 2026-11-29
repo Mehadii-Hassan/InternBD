@@ -30,6 +30,43 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable}>
       <body className={`${hindSiliguri.variable} font-sans antialiased`}>
         <ThemeWrapper>{children}</ThemeWrapper>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "InternBD",
+                "url": "https://internbd.com",
+                "logo": "https://internbd.com/images/og-image.png",
+                "sameAs": [
+                  "https://facebook.com/internbd",
+                  "https://linkedin.com/company/internbd",
+                  "https://twitter.com/internbd",
+                ],
+                "description": "Bangladesh's trusted platform for discovering verified internships.",
+                "contactPoint": {
+                  "@type": "ContactPoint",
+                  "telephone": "+880-1XXX-XXXXXX",
+                  "contactType": "customer service",
+                  "email": "hello@internbd.com",
+                },
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "url": "https://internbd.com",
+                "name": "InternBD",
+                "potentialAction": {
+                  "@type": "SearchAction",
+                  "target": "https://internbd.com/internships?q={search_term_string}",
+                  "query-input": "required name=search_term_string",
+                },
+              },
+            ]),
+          }}
+        ></script>
       </body>
     </html>
   );

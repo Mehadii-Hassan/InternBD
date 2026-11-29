@@ -2,6 +2,7 @@
 
 import { getAdminStats } from "@/lib/actions/admin";
 import { RemoveSampleButton } from "@/components/admin/RemoveSampleButton";
+import Link from "next/link";
 import { Users, Shield, Clock, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -63,6 +64,22 @@ export default function AdminDashboard() {
 
       {/* Remove sample data action */}
       <RemoveSampleButton total={s.total} />
+
+      {/* Contact Messages */}
+      <div className="bg-card border border-input rounded-xl p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-foreground mb-1">Contact Messages</h2>
+            <p className="text-sm text-muted-foreground">View and respond to contact form submissions</p>
+          </div>
+          <Link
+            href="/admin/contact-messages"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:bg-primary/90 transition-colors"
+          >
+            View Messages <Mail className="w-4 h-4 ml-1" />
+          </Link>
+        </div>
+      </div>
 
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

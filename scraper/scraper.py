@@ -731,6 +731,33 @@ def main():
                 if inv['source_url']:
                     existing_urls.add(inv['source_url'])
 
+        # Telegram auto-post for new internships
+        TELEGRAM_BOT_TOKEN = ENV.get('TELEGRAM_BOT_TOKEN')
+        TELEGRAM_CHANNEL_ID = ENV.get('TELEGRAM_CHANNEL_ID')
+        if TELEGRAM_BOT_TOKEN and TELEGRAM_CHANNEL_ID and inserted > 0:
+            try:
+                import requests
+                for inv in approved[:5]:  # Post up to 5 new internships
+                    message = f"""🆕 <b>{inv.get('title', 'Internship')}</b>
+🏢 {inv.get('company_name', 'Unknown Company')}
+📍 {inv.get('location', 'Bangladesh')}
+💰 {inv.get('stipend', 'Not specified')}
+🔗 Apply: {inv.get('apply_link', inv.get('source_url', ''))}
+
+#Internship #Bangladesh #InternBD"""
+                    requests.post(
+                        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+                        json={
+                            "chat_id": TELEGRAM_CHANNEL_ID,
+                            "text": message,
+                            "parse_mode": "HTML",
+                            "disable_web_page_preview": False,
+                        },
+                        timeout=10,
+                    )
+            except Exception as e:
+                print(f"    Telegram post error: {e}")
+
         status = 'completed' if not errors else 'completed_with_errors'
         record_scrape_run(source_name, started, finished, found, inserted, skipped, len(errors), status)
 

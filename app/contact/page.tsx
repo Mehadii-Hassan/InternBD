@@ -1,15 +1,51 @@
 "use client";
 
+import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
+import { submitContactMessage } from "@/lib/actions/internships";
 
 export default function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
-    setTimeout(() => setSubmitting(false), 1500);
+    try {
+      const formData = new FormData(e.target as HTMLFormElement);
+      const result = await submitContactMessage(formData);
+      if (result.error) {
+        alert("Error: " + result.error);
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      alert("Failed to send message. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (submitted) {
+    return (
+      <main className="min-h-screen bg-background py-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-12">
+            <div className="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
+              <Mail className="w-5 h-5 text-white" />
+            </div>
+            <h2 className="text-2xl font-bold text-foreground mb-2">Message Sent</h2>
+            <p className="text-muted-foreground">
+              Thank you for contacting us. We'll get back to you soon.
+            </p>
+            <Link href="/" className="mt-4 text-primary hover:text-primary/90 font-medium">
+              Back to home
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -30,6 +66,7 @@ export default function ContactPage() {
                   <label htmlFor="name" className="text-sm font-medium text-foreground">Name</label>
                   <input
                     id="name"
+                    name="name"
                     type="text"
                     required
                     className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus-ring-primary outline-none"
@@ -39,6 +76,7 @@ export default function ContactPage() {
                   <label htmlFor="email" className="text-sm font-medium text-foreground">Email</label>
                   <input
                     id="email"
+                    name="email"
                     type="email"
                     required
                     className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus-ring-primary outline-none"
@@ -49,6 +87,7 @@ export default function ContactPage() {
                 <label htmlFor="subject" className="text-sm font-medium text-foreground">Subject</label>
                 <input
                   id="subject"
+                  name="subject"
                   type="text"
                   className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus-ring-primary outline-none"
                 />
@@ -57,6 +96,7 @@ export default function ContactPage() {
                 <label htmlFor="message" className="text-sm font-medium text-foreground">Message</label>
                 <textarea
                   id="message"
+                  name="message"
                   rows={5}
                   required
                   className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus-ring-primary outline-none"
