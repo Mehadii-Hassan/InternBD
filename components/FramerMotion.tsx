@@ -9,7 +9,7 @@ interface FramerMotionProps {
   delay?: number;
 }
 
-export function FramerMotion({ children, className, delay = 0 }: FramerMotionProps) {
+export default function FramerMotion({ children, className, delay = 0 }: FramerMotionProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}

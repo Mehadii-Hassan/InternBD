@@ -1,4 +1,4 @@
-import { FramerMotion } from "@/components/FramerMotion";
+import FramerMotion from "@/components/FramerMotion";
 import { Building2, Users, ShieldCheck, Clock, MapPin, Mail } from "lucide-react";
 
 export default function AboutPage() {

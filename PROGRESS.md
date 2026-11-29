@@ -13,7 +13,7 @@
 | Phase | Status | Details |
 |-------|--------|---------|
 | Phase 1: Audit and fix everything | ✅ COMPLETE | All real issues fixed. Audit clean (High 0). E2E 39/39 passing. |
-| Phase 2: Design improvements | IN PROGRESS | Home page enhanced with new sections |
+| Phase 2: Design improvements | IN PROGRESS | Home page enhanced. InternshipCardV2 created with enhanced card anatomy. |
 | Phase 3: Production hardening | PENDING | |
 | Phase 4: Earning and growth features | PENDING | |
 | Phase 5: Data quality and scraper | PENDING | |
@@ -67,34 +67,62 @@
 | Dark mode toggle persistence | FAIL | ✅ PASS |
 | **Total** | **34/39** | **39/39** |
 
-### Files Changed (Phase 1)
-- `app/admin/layout.tsx` - Admin layout with responsive nav
-- `app/admin/login/page.tsx` - Form label fix
-- `app/categories/page.tsx` - Badge contrast fix
-- `app/categories/[slug]/page.tsx` - Slug mapping for Software/IT
-- `app/company/[slug]/page.tsx` - New company detail page
-- `app/for-employers/page.tsx` - Form label fix
-- `app/globals.css` - Removed overflow-x-hidden band-aid
-- `app/internship/[id]/page.tsx` - Responsive header, badge contrast fixes
-- `app/layout.tsx` - suppressHydrationWarning
-- `app/locations/page.tsx` - Badge contrast fix
-- `app/locations/[slug]/page.tsx` - Slug mapping
-- `app/page.tsx` - Added export const dynamic = 'force-dynamic'; enhanced home page
-- `app/post/page.tsx` - Form label fix
-- `app/report/page.tsx` - Form label fix, button contrast fix
-- `components/InternshipCard.tsx` - Badge contrast fixes
-- `components/ShareButtons.tsx` - Buttons instead of links, darker green/blue
-- `components/ThemeWrapper.tsx` - Hide navbar on admin routes
-- `scripts/audit.mjs` - Comprehensive audit with filtering
-- `scripts/e2e.mjs` - Fixed fetch timeouts
-- `PROGRESS.md`, `REPORT.md`, `audit-report.md` - Documentation
+### Phase 2 Progress - Design Improvements
 
-### Next Actions (Phase 2)
-1. Design polish: Home hero, search bar, stats strip, category/location/department sections
-2. Card anatomy improvements: initial badge, meta row, stipend, deadline pill, trust badge, bookmark, vote summary
-3. Listings with sticky sidebar, chips, layout animations, empty states, skeletons
-4. Detail page: two-column layout, sticky apply card, countdown, related posts
-5. Command palette (Ctrl+K), recent searches, recently viewed
-6. Screenshots at 375, 768, 1280 widths
+#### Completed
+1. **Home page enhancements**:
+   - Hero section: Left-aligned bold headline, elevated search bar with keyword/location/department filters, quick-pick chips, live stats strip (animated counters)
+   - Newest Today section: Shows internships posted today with animated cards
+   - Closing Soon section: Amber background, shows internships ending this week
+   - Browse by Category/Location/Department: Grid with live counts from database
+   - How it works: 3 steps with line SVG illustrations and connecting line
+   - Why trust InternBD: 4 trust badges (Community Verified, No Fake Listings, Bangladesh Focused, Free Forever)
+   - For employers CTA: Primary background, centered, clear value proposition
+   - FAQ Preview: 4 common questions with link to full FAQ page
+
+2. **New Components Created**:
+   - `components/HowItWorksStep.tsx` - Step component with numbered circle, connecting line, icon
+   - `components/TrustBadge.tsx` - Trust badge with icon, title, description
+
+3. **New Server Actions** (in `lib/actions/internships.ts`):
+   - `getCategoriesWithCounts()` - Returns categories with internship counts
+   - `getLocationsWithCounts()` - Returns locations with internship counts
+   - `getDepartmentsWithCounts()` - Returns departments with internship counts
+
+4. **InternshipCardV2** - Enhanced card with:
+   - Company initial badge with hash-based color
+   - Posted time (relative format: "2h ago", "Yesterday", "3d ago")
+   - Verified/Likely Fake/Sample badges
+   - Paid/Unpaid badge with improved contrast
+   - Meta row with icons (location, department, duration)
+   - Vote summary bar (visual green/red bar with counts)
+   - Improved deadline pill (green/amber/red/Expired)
+   - Stipend display
+   - CSS-based entrance animation (fade-in-up with stagger)
+
+5. **CSS Animations** (in `app/globals.css`):
+   - `@keyframes fade-in-up` for entrance animation
+   - `.animate-fade-in-up` utility class
+   - Staggered delays via inline style
+
+#### Files Changed (Phase 2 so far)
+- `app/page.tsx` - Enhanced home page with all new sections, added `export const dynamic = 'force-dynamic'`
+- `app/internships/page.tsx` - Updated to use InternshipCardV2
+- `app/saved/page.tsx` - Updated to use InternshipCardV2
+- `app/categories/[slug]/page.tsx` - (inline JSX, no change needed)
+- `app/locations/[slug]/page.tsx` - (inline JSX, no change needed)
+- `components/InternshipCardV2.tsx` - New enhanced card component (replaces InternshipCard)
+- `components/HowItWorksStep.tsx` - New component
+- `components/TrustBadge.tsx` - New component
+- `components/FramerMotion.tsx` - Changed to default export
+- `app/globals.css` - Added fade-in-up animation
+- `lib/actions/internships.ts` - Added three new count functions
+
+### Next Actions (Phase 2 Continuation)
+1. Detail page: two-column layout, sticky apply card (sticky bottom bar on mobile), countdown, "Never pay to apply" notice, related posts
+2. Listings with sticky sidebar, chips, layout animations, empty states, skeletons, mobile bottom sheet
+3. Command palette (Ctrl+K), recent searches, recently viewed
+4. Designed empty, loading, error states
+5. Screenshots at 375, 768, 1280 widths
 
 (End of file - total 75 lines)

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getSavedIds } from "@/lib/storage";
-import { InternshipCard } from "@/components/InternshipCard";
+import { InternshipCardV2 as InternshipCard } from "@/components/InternshipCardV2";
 import { Bookmark } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { getInternshipById } from "@/lib/actions/internships";

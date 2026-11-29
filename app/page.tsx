@@ -2,14 +2,14 @@ import Link from "next/link";
 import { Search, Building2, ArrowRight, Play, Clock, Shield, Users, MapPin } from "lucide-react";
 import { Counter } from "@/components/Counter";
 import { CategoryChip } from "@/components/CategoryChip";
-import { InternshipCard } from "@/components/InternshipCard";
+import { InternshipCardV2 as InternshipCard } from "@/components/InternshipCardV2";
 import { AdSlot } from "@/components/AdSlot";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CATEGORIES, LOCATIONS, DEPARTMENTS } from "@/data/internships";
 import { getStats, getInternships, getCategoriesWithCounts, getLocationsWithCounts, getDepartmentsWithCounts } from "@/lib/actions/internships";
 import type { Internship } from "@/lib/types";
-import { FramerMotion } from "@/components/FramerMotion";
+import FramerMotion from "@/components/FramerMotion";
 import { HowItWorksStep } from "@/components/HowItWorksStep";
 import { TrustBadge } from "@/components/TrustBadge";
 

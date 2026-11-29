@@ -1,6 +1,6 @@
 "use client";
 
-import { FramerMotion } from "@/components/FramerMotion";
+import FramerMotion from "@/components/FramerMotion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Search, Filter, X } from "lucide-react";
-import { InternshipCard } from "@/components/InternshipCard";
+import { InternshipCardV2 as InternshipCard } from "@/components/InternshipCardV2";
 import { getInternships } from "@/lib/actions/internships";
 import {
   CATEGORIES,

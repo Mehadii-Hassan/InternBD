@@ -2,14 +2,14 @@
 
 ## Summary
 
-InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. **Phase 2 (Design Improvements) IN PROGRESS** - Home page enhanced with new sections.
+InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**, **Phase 2 (Design Improvements) IN PROGRESS**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. Home page enhanced with new sections, InternshipCardV2 created with enhanced card anatomy.
 
 ## Phase Status Table
 
 | Phase | Status | Details |
 |-------|--------|---------|
 | **1. Audit and Fix Everything** | ✅ COMPLETE | Audit script created and working. Fixed: duplicate navbar, missing form labels, color contrast issues, hydration mismatch, horizontal overflow. Audit found 596 initial findings (many dev overlay false positives). Final: Critical 4 (test route only), High 0, Medium 88 (minor). |
-| **2. Design Improvements** | IN PROGRESS | Home page enhanced with: Newest Today, Closing Soon, Browse by Category/Location/Department with counts, How it works with line SVG illustrations, Why trust InternBD, For employers CTA, FAQ preview. |
+| **2. Design Improvements** | IN PROGRESS | Home page enhanced: Newest Today, Closing Soon, Category/Location/Department sections, How it works, Trust badges, Employer CTA, FAQ preview. InternshipCardV2 created with enhanced anatomy (posted time, vote summary bar, improved badges, CSS animations). |
 | **3. Production Hardening** | PENDING | |
 | **4. Earning and Growth Features** | PENDING | |
 | **5. Data Quality and Scraper** | PENDING | |
@@ -93,10 +93,33 @@ All 39 e2e tests now pass.
 - `getLocationsWithCounts()` - Returns locations with internship counts
 - `getDepartmentsWithCounts()` - Returns departments with internship counts
 
+### InternshipCardV2 - Enhanced Card Anatomy
+- Company initial badge with hash-based muted color
+- Posted time (relative format: "2h ago", "Yesterday", "3d ago")
+- Verified/Likely Fake/Sample badges with proper contrast
+- Paid/Unpaid badge with improved contrast (green/amber)
+- Meta row with icons (location, department, duration)
+- Vote summary bar (visual green/red bar with counts)
+- Improved deadline pill (green/amber/red/Expired with proper contrast)
+- Stipend display
+- CSS-based entrance animation (fade-in-up with stagger via inline delay)
+
+### CSS Animations
+- `@keyframes fade-in-up` for entrance animation
+- `.animate-fade-in-up` utility class
+- Staggered delays via inline style (`animationDelay`)
+
 ### Files Changed (Phase 2 so far)
 - `app/page.tsx` - Enhanced home page with all new sections, added `export const dynamic = 'force-dynamic'`
+- `app/internships/page.tsx` - Updated to use InternshipCardV2
+- `app/saved/page.tsx` - Updated to use InternshipCardV2
+- `app/categories/[slug]/page.tsx` - (inline JSX, no change needed)
+- `app/locations/[slug]/page.tsx` - (inline JSX, no change needed)
+- `components/InternshipCardV2.tsx` - New enhanced card component (replaces InternshipCard)
 - `components/HowItWorksStep.tsx` - New component
 - `components/TrustBadge.tsx` - New component
+- `components/FramerMotion.tsx` - Changed to default export
+- `app/globals.css` - Added fade-in-up animation
 - `lib/actions/internships.ts` - Added three new count functions
 
 ## What Cannot Be Run Automatically
@@ -126,11 +149,10 @@ All changes committed to `origin/main`. Working tree clean.
 
 ## Next Steps (Phase 2 Continuation)
 
-1. Card anatomy improvements: initial badge, meta row with icons, stipend, deadline pill (neutral/amber/red/Expired), trust badge, bookmark, vote summary
+1. Detail page: two-column layout, sticky apply card (sticky bottom bar on mobile), countdown, "Never pay to apply" notice, related posts
 2. Listings with sticky sidebar, chips, layout animations, empty states, skeletons, mobile bottom sheet
-3. Detail page: two-column layout, sticky apply card (sticky bottom bar on mobile), countdown, "Never pay to apply" notice, related posts
-4. Command palette (Ctrl+K), recent searches, recently viewed
-5. Designed empty, loading, error states
-6. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
+3. Command palette (Ctrl+K), recent searches, recently viewed
+4. Designed empty, loading, error states
+5. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
 
 (End of file - total 95 lines)
