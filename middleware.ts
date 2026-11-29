@@ -1,27 +1,117 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { validateEnv } from "@/lib/env";
 
-// Validate env on module load
-validateEnv();
+// Rate limiting store (in-memory, for single instance)
+// In production, use Redis or similar
+const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
 
-export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+function getClientIp(request: NextRequest): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const realIp = request.headers.get("x-real-ip");
+  return forwarded?.split(",")[0]?.trim() || realIp || "unknown";
+}
 
-  // Protect admin routes (except login page)
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    const cookieStore = await cookies();
-    const admin = cookieStore.get("internbd_admin");
+function checkRateLimit(ip: string, limit: number, windowMs: number): { allowed: boolean; remaining: number; resetTime: number } {
+  const now = Date.now();
+  const record = rateLimitStore.get(ip);
+  
+  if (!record || now > record.resetTime) {
+    rateLimitStore.set(ip, { count: 1, resetTime: now + windowMs });
+    return { allowed: true, remaining: limit - 1, resetTime: now + windowMs };
+  }
+  
+  if (record.count >= limit) {
+    return { allowed: false, remaining: 0, resetTime: record.resetTime };
+  }
+  
+  record.count++;
+  return { allowed: true, remaining: limit - record.count, resetTime: record.resetTime };
+}
 
-    if (admin?.value !== "1") {
-      return NextResponse.redirect(new URL("/admin/login", request.url));
+function sanitizeInput(input: string): string {
+  return input
+    .replace(/[<>]/g, "")
+    .replace(/javascript:/gi, "")
+    .replace(/on\w+=/gi, "")
+    .trim();
+}
+
+export function middleware(request: NextRequest) {
+  const response = NextResponse.next();
+  const ip = getClientIp(request);
+  const path = request.nextUrl.pathname;
+  
+  // Security headers
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set("X-XSS-Protection", "1; mode=block");
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  
+  // CSP header
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https:",
+    "connect-src 'self' https://api.resend.com https://api.telegram.org",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join("; ");
+  
+  response.headers.set("Content-Security-Policy", csp);
+  
+  // Rate limiting for specific routes
+  const rateLimitRoutes = [
+    { path: "/api/", limit: 60, windowMs: 60000 }, // 60 req/min for API
+    { path: "/post", limit: 10, windowMs: 3600000 }, // 10 posts/hour
+    { path: "/report", limit: 20, windowMs: 3600000 }, // 20 reports/hour
+    { path: "/contact", limit: 20, windowMs: 3600000 }, // 20 contacts/hour
+    { path: "/admin/login", limit: 5, windowMs: 900000 }, // 5 login attempts/15min
+  ];
+  
+  for (const route of rateLimitRoutes) {
+    if (path.startsWith(route.path)) {
+      const { allowed, remaining, resetTime } = checkRateLimit(ip, route.limit, route.windowMs);
+      
+      response.headers.set("X-RateLimit-Limit", String(route.limit));
+      response.headers.set("X-RateLimit-Remaining", String(remaining));
+      response.headers.set("X-RateLimit-Reset", String(Math.ceil(resetTime / 1000)));
+      
+      if (!allowed) {
+        return new NextResponse(
+          JSON.stringify({ error: "Too many requests. Please try again later." }),
+          {
+            status: 429,
+            headers: {
+              "Content-Type": "application/json",
+              "Retry-After": String(Math.ceil((resetTime - Date.now()) / 1000)),
+            },
+          }
+        );
+      }
+      break;
     }
   }
-
-  return NextResponse.next();
+  
+  // Admin routes - additional security
+  if (path.startsWith("/admin") && !path.startsWith("/admin/login")) {
+    // Check for admin session cookie
+    const adminSession = request.cookies.get("admin_session");
+    if (!adminSession) {
+      const loginUrl = new URL("/admin/login", request.url);
+      loginUrl.searchParams.set("redirect", path);
+      return NextResponse.redirect(loginUrl);
+    }
+  }
+  
+  return response;
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
-};
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|images).*)",
+  ],
+}

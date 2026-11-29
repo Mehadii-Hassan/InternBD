@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import Link from "next/link";
 import { Search, Filter, X } from "lucide-react";
 import { InternshipCardV2 as InternshipCard } from "@/components/InternshipCardV2";

@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -8,6 +10,7 @@ import { ShareButtons } from "@/components/ShareButtons";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { TrackInternshipView } from "@/components/TrackInternshipView";
 import { DeadlineBadge, DeadlineCountdown } from "@/components/DeadlineCountdown";
+import { JobPostingJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { formatTimeLeft } from "@/lib/utils";
 
 export const revalidate = 1800;
@@ -350,6 +353,44 @@ export default async function InternshipDetailPage({ params }: { params: Promise
             ))}
           </div>
         </div>
+
+        {/* JSON-LD Structured Data */}
+        <JobPostingJsonLd
+          title={internship.title}
+          companyName={internship.company_name}
+          location={internship.location}
+          description={internship.description}
+          datePosted={internship.created_at}
+          validThrough={internship.deadline}
+          employmentType="INTERN"
+          baseSalary={internship.stipend && internship.stipend !== "Negotiable" ? {
+            value: parseFloat(internship.stipend.replace(/[^\d.]/g, "")),
+            unitText: "MONTH",
+            currency: "BDT",
+          } : undefined}
+          hiringOrganization={{
+            name: internship.company_name,
+            logo: `https://internbd.com/logo.png`,
+            sameAs: [`https://internbd.com/company/${internship.company_name.toLowerCase().replace(/\s+/g, "-")}`],
+          }}
+          jobLocation={{
+            address: {
+              addressLocality: internship.location,
+              addressCountry: "BD",
+            },
+          }}
+          identifier={{
+            name: "InternBD",
+            value: internship.id,
+          }}
+        />
+        <BreadcrumbJsonLd
+          items={[
+            { name: "Home", url: "https://internbd.com" },
+            { name: "Internships", url: "https://internbd.com/internships" },
+            { name: internship.title, url: `https://internbd.com/internship/${internship.id}` },
+          ]}
+        />
       </div>
 
       {/* Mobile sticky apply bar */}

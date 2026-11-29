@@ -2,41 +2,95 @@ import { MetadataRoute } from "next";
 import { getInternships } from "@/lib/actions/internships";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://internbd.com";
-
   const staticPages = [
-    "/",
-    "/internships",
-    "/post",
-    "/about",
-    "/contact",
-    "/privacy",
-    "/terms",
-    "/disclaimer",
-    "/faq",
-    "/for-employers",
-    "/safety-tips",
-    "/companies",
-    "/categories",
-    "/locations",
-    "/admin/login",
-    "/report",
-    "/saved",
-  ].map((url) => ({
-    url: `${baseUrl}${url}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: "daily" as "daily" | "weekly" | "always" | "hourly" | "monthly" | "yearly" | "never",
-    priority: url === "/" ? 1 : 0.8,
+    {
+      url: "https://internbd.com",
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 1,
+    },
+    {
+      url: "https://internbd.com/internships",
+      lastModified: new Date(),
+      changeFrequency: "hourly",
+      priority: 0.9,
+    },
+    {
+      url: "https://internbd.com/post",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: "https://internbd.com/companies",
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    {
+      url: "https://internbd.com/categories",
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    {
+      url: "https://internbd.com/locations",
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    {
+      url: "https://internbd.com/about",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: "https://internbd.com/contact",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: "https://internbd.com/faq",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
+      url: "https://internbd.com/privacy",
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: "https://internbd.com/terms",
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: "https://internbd.com/disclaimer",
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: "https://internbd.com/for-employers",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
+
+  const { internships } = await getInternships({ limit: 10000, sort: "newest" });
+  
+  const internshipPages = internships.map((internship) => ({
+    url: `https://internbd.com/internship/${internship.id}`,
+    lastModified: new Date(internship.created_at),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
   }));
 
-  const { internships } = await getInternships({ limit: 1000, sort: "newest" });
-
-  const internshipUrls = (internships || []).map((internship) => ({
-    url: `${baseUrl}/internship/${internship.id}`,
-    lastModified: internship.created_at || new Date().toISOString(),
-    changeFrequency: "weekly" as "daily" | "weekly" | "always" | "hourly" | "monthly" | "yearly" | "never",
-    priority: 0.8,
-  }));
-
-  return [...staticPages, ...internshipUrls];
+  return [...staticPages, ...internshipPages] as MetadataRoute.Sitemap;
 }

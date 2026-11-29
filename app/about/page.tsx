@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import FramerMotion from "@/components/FramerMotion";
 import { Building2, Users, ShieldCheck, Clock, MapPin, Mail } from "lucide-react";
 

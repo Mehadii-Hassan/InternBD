@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
+
 import { useState } from "react";
 import { toggleCompanyTrust } from "@/lib/actions/admin";
 import { Shield, Plus } from "lucide-react";

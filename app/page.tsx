@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import Link from "next/link";
 import { Search, Building2, ArrowRight, Play, Clock, Shield, Users, MapPin } from "lucide-react";
 import { Counter } from "@/components/Counter";
@@ -12,8 +14,6 @@ import type { Internship } from "@/lib/types";
 import FramerMotion from "@/components/FramerMotion";
 import { HowItWorksStep } from "@/components/HowItWorksStep";
 import { TrustBadge } from "@/components/TrustBadge";
-
-export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const [

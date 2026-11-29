@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
+
 import { getAdminStats } from "@/lib/actions/admin";
 import { RemoveSampleButton } from "@/components/admin/RemoveSampleButton";
 import Link from "next/link";

@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 export default function DisclaimerPage() {
   return (
     <div className="min-h-screen bg-background">

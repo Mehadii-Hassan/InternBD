@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { getCompanies } from "@/lib/actions/internships";
 import Link from "next/link";
 import { Building2 } from "lucide-react";

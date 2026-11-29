@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
+
 import { useState, useEffect } from "react";
 import { getPendingInternships, moderateInternship } from "@/lib/actions/admin";
 import { Shield, X, Trash2, Check, ChevronRight } from "lucide-react";

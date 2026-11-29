@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { getFilterCounts } from "@/lib/actions/internships";
 import Link from "next/link";
 
