@@ -7,6 +7,8 @@ import { FakeReportWidget } from "@/components/FakeReportWidget";
 import { ShareButtons } from "@/components/ShareButtons";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { TrackInternshipView } from "@/components/TrackInternshipView";
+import { DeadlineBadge, DeadlineCountdown } from "@/components/DeadlineCountdown";
+import { formatTimeLeft } from "@/lib/utils";
 
 export const revalidate = 1800;
 
@@ -17,9 +19,9 @@ function sanitizeHtml(html: string): string {
     .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, "")
     .replace(/<[^>]*>/g, "")
     .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
+    .replace(/&/g, "&")
+    .replace(/</g, "<")
+    .replace(/>/g, ">");
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -66,6 +68,9 @@ export default async function InternshipDetailPage({ params }: { params: Promise
   const fakeShare = totalVotes > 0 ? internship.fake_votes / totalVotes : 0;
   const isLikelyFake = totalVotes >= 5 && fakeShare >= 0.6;
   const isVerified = internship.is_verified;
+
+  // Initial time left for server-side rendering
+  const initialTimeLeft = formatTimeLeft(internship.deadline);
 
   return (
     <div className="min-h-screen bg-background">
@@ -171,19 +176,7 @@ export default async function InternshipDetailPage({ params }: { params: Promise
                   </div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
                     <span className="text-sm font-medium text-foreground">{internship.deadline}</span>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                        isExpired
-                          ? "bg-destructive/20 text-destructive dark:text-destructive/30"
-                          : isCritical
-                          ? "bg-accent/20 text-accent dark:text-accent/80"
-                          : isUrgent
-                          ? "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
-                          : "bg-green-200 dark:bg-green-800/50 text-green-900 dark:text-green-100"
-                      }`}
-                    >
-                      {isExpired ? "Expired" : isCritical ? "3 days" : isUrgent ? "7 days" : `${daysLeft} days left`}
-                    </span>
+                    <DeadlineBadge deadline={internship.deadline} initialTimeLeft={initialTimeLeft} />
                   </div>
                 </div>
               </div>
@@ -312,6 +305,7 @@ export default async function InternshipDetailPage({ params }: { params: Promise
                   Community Flagged as Potentially Fake
                 </p>
               )}
+              <DeadlineCountdown deadline={internship.deadline} initialTimeLeft={initialTimeLeft} />
               <div className="mt-6 space-y-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-foreground/60">Deadline</span>

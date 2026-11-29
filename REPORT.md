@@ -2,14 +2,14 @@
 
 ## Summary
 
-InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**, **Phase 2 (Design Improvements) IN PROGRESS**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. Home page enhanced with new sections, InternshipCardV2 created with enhanced card anatomy.
+InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**, **Phase 2 (Design Improvements) IN PROGRESS**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. Home page enhanced with new sections, InternshipCardV2 created with enhanced card anatomy, Detail page enhanced with live countdown timers and sticky apply card.
 
 ## Phase Status Table
 
 | Phase | Status | Details |
 |-------|--------|---------|
 | **1. Audit and Fix Everything** | ✅ COMPLETE | Audit script created and working. Fixed: duplicate navbar, missing form labels, color contrast issues, hydration mismatch, horizontal overflow. Audit found 596 initial findings (many dev overlay false positives). Final: Critical 4 (test route only), High 0, Medium 88 (minor). |
-| **2. Design Improvements** | IN PROGRESS | Home page enhanced: Newest Today, Closing Soon, Category/Location/Department sections, How it works, Trust badges, Employer CTA, FAQ preview. InternshipCardV2 created with enhanced anatomy (posted time, vote summary bar, improved badges, CSS animations). |
+| **2. Design Improvements** | IN PROGRESS | Home page enhanced: Newest Today, Closing Soon, Category/Location/Department sections, How it works, Trust badges, Employer CTA, FAQ preview. InternshipCardV2 created with enhanced anatomy (posted time, vote summary bar, improved badges, CSS animations). Detail page enhanced with live countdown timers, sticky apply card, mobile sticky bar. |
 | **3. Production Hardening** | PENDING | |
 | **4. Earning and Growth Features** | PENDING | |
 | **5. Data Quality and Scraper** | PENDING | |
@@ -87,11 +87,13 @@ All 39 e2e tests now pass.
 ### New Components Created
 - `components/HowItWorksStep.tsx` - Step component with numbered circle, connecting line, icon
 - `components/TrustBadge.tsx` - Trust badge with icon, title, description
+- `components/DeadlineCountdown.tsx` - Client components: DeadlineBadge (header badge), DeadlineCountdown (sticky card countdown)
 
 ### New Server Actions
 - `getCategoriesWithCounts()` - Returns categories with internship counts
 - `getLocationsWithCounts()` - Returns locations with internship counts
 - `getDepartmentsWithCounts()` - Returns departments with internship counts
+- `formatTimeLeft()` in `lib/utils.ts` - Utility for countdown calculations
 
 ### InternshipCardV2 - Enhanced Card Anatomy
 - Company initial badge with hash-based muted color
@@ -102,25 +104,47 @@ All 39 e2e tests now pass.
 - Vote summary bar (visual green/red bar with counts)
 - Improved deadline pill (green/amber/red/Expired with proper contrast)
 - Stipend display
-- CSS-based entrance animation (fade-in-up with stagger via inline delay)
+- CSS-based entrance animation (fade-in-up with stagger)
+
+### Detail Page Enhancements (`app/internship/[id]/page.tsx`)
+- Two-column layout with sticky apply card (top-24)
+- Live countdown timer in header badge (DeadlineBadge client component)
+- Live countdown timer in sticky apply card (DeadlineCountdown client component)
+- Countdown shows days/hours/minutes/seconds, updates every second
+- Critical deadline warning (≤3 days) with accent color
+- Mobile sticky bottom apply bar
+- "Never pay to apply" safety notice
+- Related internships section
+
+### New Components Created
+- `components/HowItWorksStep.tsx` - Step component with numbered circle, connecting line, icon
+- `components/TrustBadge.tsx` - Trust badge with icon, title, description
+- `components/DeadlineCountdown.tsx` - Client components: DeadlineBadge (header badge), DeadlineCountdown (sticky card countdown)
+
+### New Server Actions
+- `getCategoriesWithCounts()` - Returns categories with internship counts
+- `getLocationsWithCounts()` - Returns locations with internship counts
+- `getDepartmentsWithCounts()` - Returns departments with internship counts
+- `formatTimeLeft()` in `lib/utils.ts` - Utility for countdown calculations
 
 ### CSS Animations
 - `@keyframes fade-in-up` for entrance animation
 - `.animate-fade-in-up` utility class
-- Staggered delays via inline style (`animationDelay`)
+- Staggered delays via inline style
 
 ### Files Changed (Phase 2 so far)
 - `app/page.tsx` - Enhanced home page with all new sections, added `export const dynamic = 'force-dynamic'`
+- `app/internship/[id]/page.tsx` - Enhanced detail page with countdown, sticky apply card
 - `app/internships/page.tsx` - Updated to use InternshipCardV2
 - `app/saved/page.tsx` - Updated to use InternshipCardV2
-- `app/categories/[slug]/page.tsx` - (inline JSX, no change needed)
-- `app/locations/[slug]/page.tsx` - (inline JSX, no change needed)
 - `components/InternshipCardV2.tsx` - New enhanced card component (replaces InternshipCard)
+- `components/DeadlineCountdown.tsx` - New client components for countdown
 - `components/HowItWorksStep.tsx` - New component
 - `components/TrustBadge.tsx` - New component
 - `components/FramerMotion.tsx` - Changed to default export
 - `app/globals.css` - Added fade-in-up animation
-- `lib/actions/internships.ts` - Added three new count functions
+- `lib/actions/internships.ts` - Added three new count functions + formatTimeLeft utility
+- `lib/utils.ts` - Added formatTimeLeft utility
 
 ## What Cannot Be Run Automatically
 
@@ -149,10 +173,9 @@ All changes committed to `origin/main`. Working tree clean.
 
 ## Next Steps (Phase 2 Continuation)
 
-1. Detail page: two-column layout, sticky apply card (sticky bottom bar on mobile), countdown, "Never pay to apply" notice, related posts
-2. Listings with sticky sidebar, chips, layout animations, empty states, skeletons, mobile bottom sheet
-3. Command palette (Ctrl+K), recent searches, recently viewed
-4. Designed empty, loading, error states
-5. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
+1. Listings page (`/internships`) with sticky sidebar, chips, layout animations, empty states, skeletons, mobile bottom sheet
+2. Command palette (Ctrl+K), recent searches, recently viewed
+3. Designed empty, loading, error states
+4. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
 
 (End of file - total 95 lines)
