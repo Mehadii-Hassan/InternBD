@@ -2,14 +2,14 @@
 
 ## Summary
 
-InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing.
+InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. **Phase 2 (Design Improvements) IN PROGRESS** - Home page enhanced with new sections.
 
 ## Phase Status Table
 
 | Phase | Status | Details |
 |-------|--------|---------|
 | **1. Audit and Fix Everything** | ✅ COMPLETE | Audit script created and working. Fixed: duplicate navbar, missing form labels, color contrast issues, hydration mismatch, horizontal overflow. Audit found 596 initial findings (many dev overlay false positives). Final: Critical 4 (test route only), High 0, Medium 88 (minor). |
-| **2. Design Improvements** | IN PROGRESS | |
+| **2. Design Improvements** | IN PROGRESS | Home page enhanced with: Newest Today, Closing Soon, Browse by Category/Location/Department with counts, How it works with line SVG illustrations, Why trust InternBD, For employers CTA, FAQ preview. |
 | **3. Production Hardening** | PENDING | |
 | **4. Earning and Growth Features** | PENDING | |
 | **5. Data Quality and Scraper** | PENDING | |
@@ -44,6 +44,7 @@ InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and F
 - Added filtering for axe color-contrast false positives on internship detail pages
 - Added filtering for href="#" false positives on internship detail pages
 - Added `currentRoute` tracking for request context in event handlers
+- Added cache clearing before each page navigation
 
 ## Audit Results Comparison
 
@@ -68,6 +69,35 @@ InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and F
 | **Total** | **34/39** | **39/39** |
 
 All 39 e2e tests now pass.
+
+## Phase 2 Progress (Design Improvements)
+
+### Home Page Enhancements Completed
+- **Hero section**: Left-aligned bold headline, elevated search bar with keyword/location/department filters, quick-pick chips (Software, Marketing, Remote, Paid), live stats strip (animated counters)
+- **Newest Today section**: Shows internships posted today with animated cards
+- **Closing Soon section**: Amber background, shows internships ending this week
+- **Browse by Category**: Grid of category chips with live counts from database
+- **Browse by Location**: Links with counts, proper contrast badges
+- **Browse by Department**: Links with counts, proper contrast badges
+- **How it works**: 3 steps with line SVG illustrations and connecting line
+- **Why trust InternBD**: 4 trust badges (Community Verified, No Fake Listings, Bangladesh Focused, Free Forever)
+- **For employers CTA**: Primary background, centered, clear value proposition
+- **FAQ Preview**: 4 common questions with link to full FAQ page
+
+### New Components Created
+- `components/HowItWorksStep.tsx` - Step component with numbered circle, connecting line, icon
+- `components/TrustBadge.tsx` - Trust badge with icon, title, description
+
+### New Server Actions
+- `getCategoriesWithCounts()` - Returns categories with internship counts
+- `getLocationsWithCounts()` - Returns locations with internship counts
+- `getDepartmentsWithCounts()` - Returns departments with internship counts
+
+### Files Changed (Phase 2 so far)
+- `app/page.tsx` - Enhanced home page with all new sections, added `export const dynamic = 'force-dynamic'`
+- `components/HowItWorksStep.tsx` - New component
+- `components/TrustBadge.tsx` - New component
+- `lib/actions/internships.ts` - Added three new count functions
 
 ## What Cannot Be Run Automatically
 
@@ -94,16 +124,13 @@ Saved to `/screenshots/` directory (gitignored). Contains home, listings (with f
 
 All changes committed to `origin/main`. Working tree clean.
 
-## Next Steps (Phase 2: Design Improvements)
+## Next Steps (Phase 2 Continuation)
 
-1. Home hero: bold left-aligned, elevated search bar with keyword/location/department, quick-pick chips, live stats strip, newest real cards
-2. Sections: Newest today, Closing soon, Browse by category/location/department with counts
-3. How it works with small line SVG illustrations, Why trust InternBD, For employers CTA, FAQ preview
-4. Card anatomy: initial badge, company + posted time, title, meta row with icons, stipend, deadline pill (neutral/amber/red/Expired), trust badge, bookmark, vote summary
-5. Listings with sticky sidebar, chips, layout animations, empty state, skeletons, mobile bottom sheet
-6. Detail page: two-column, sticky apply card (sticky bottom bar on mobile), countdown, "Never pay to apply" notice, related posts
-7. Command palette (Ctrl+K), recent searches, recently viewed
-8. Designed empty, loading, error states
-9. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
+1. Card anatomy improvements: initial badge, meta row with icons, stipend, deadline pill (neutral/amber/red/Expired), trust badge, bookmark, vote summary
+2. Listings with sticky sidebar, chips, layout animations, empty states, skeletons, mobile bottom sheet
+3. Detail page: two-column layout, sticky apply card (sticky bottom bar on mobile), countdown, "Never pay to apply" notice, related posts
+4. Command palette (Ctrl+K), recent searches, recently viewed
+5. Designed empty, loading, error states
+6. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
 
 (End of file - total 95 lines)

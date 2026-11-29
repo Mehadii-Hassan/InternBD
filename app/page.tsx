@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search, Building2, ArrowRight, Play, Clock } from "lucide-react";
+import { Search, Building2, ArrowRight, Play, Clock, Shield, Users, MapPin } from "lucide-react";
 import { Counter } from "@/components/Counter";
 import { CategoryChip } from "@/components/CategoryChip";
 import { InternshipCard } from "@/components/InternshipCard";
@@ -7,22 +7,32 @@ import { AdSlot } from "@/components/AdSlot";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CATEGORIES, LOCATIONS, DEPARTMENTS } from "@/data/internships";
-import { getStats, getInternships } from "@/lib/actions/internships";
+import { getStats, getInternships, getCategoriesWithCounts, getLocationsWithCounts, getDepartmentsWithCounts } from "@/lib/actions/internships";
 import type { Internship } from "@/lib/types";
 import { FramerMotion } from "@/components/FramerMotion";
+import { HowItWorksStep } from "@/components/HowItWorksStep";
+import { TrustBadge } from "@/components/TrustBadge";
+
+export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [stats, featuredResult, closingSoonResult, newestTodayResult] =
-    await Promise.all([
-      getStats(),
-      getInternships({ limit: 3, sort: "newest" }),
-      getInternships({
-        limit: 6,
-        sort: "newest",
-        deadline: "week",
-      }),
-      getInternships({ limit: 6, sort: "newest", deadline: "week" }),
-    ]);
+  const [
+    stats,
+    featuredResult,
+    closingSoonResult,
+    newestTodayResult,
+    categoriesWithCounts,
+    locationsWithCounts,
+    departmentsWithCounts,
+  ] = await Promise.all([
+    getStats(),
+    getInternships({ limit: 3, sort: "newest" }),
+    getInternships({ limit: 6, sort: "deadline", deadline: "week" }),
+    getInternships({ limit: 6, sort: "newest", posted: "today" }),
+    getCategoriesWithCounts(),
+    getLocationsWithCounts(),
+    getDepartmentsWithCounts(),
+  ]);
 
   const featured: Internship[] = featuredResult.internships || [];
   const closingSoon: Internship[] = closingSoonResult.internships || [];
@@ -31,8 +41,9 @@ export default async function HomePage() {
   return (
     <main className="min-h-screen bg-background">
       <a href="#content" className="skip-link">Skip to content</a>
-        {/* Hero Section - Left aligned */}
-      <section className="relative bg-background border-b border-border py-12 lg:py-24 overflow-hidden dot-grid">
+      
+      {/* Hero Section - Left aligned */}
+      <section className="relative bg-background border-b border-border py-12 lg:py-24 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight mb-6 leading-[1.1]" id="content">
@@ -100,79 +111,89 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Latest Internships */}
+      {/* Latest Internships - Featured/Top */}
       <section className="py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-2xl font-bold text-foreground text-bangla mb-1">Latest Internships</h2>
               <p className="text-sm text-muted-foreground">
-                {featured.length} new opportunity available
+                {featured.length} new opportunit{featured.length === 1 ? "y" : "ies"} available
               </p>
             </div>
             <Link
               href="/internships"
-              className="text-sm font-medium text-primary hover:text-primary/90 transition-colors flex items-center gap-1"
+              className="text-sm font-medium bg-primary text-primary-foreground px-3 py-1.5 rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-1"
             >
               Browse all <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featured.map((internship) => (
-              <FramerMotion key={internship.id}>
+            {featured.map((internship, index) => (
+              <FramerMotion key={internship.id} delay={index * 0.1}>
                 <InternshipCard internship={internship} />
               </FramerMotion>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Closing Soon */}
+      {closingSoon.length > 0 && (
+        <section className="py-12 bg-amber-50 dark:bg-amber-900/10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="text-2xl font-bold text-foreground text-bangla mb-1">Closing Soon</h2>
+                <p className="text-sm text-muted-foreground">
+                  {closingSoon.length} opportunit{closingSoon.length === 1 ? "y" : "ies"} ending this week
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {closingSoon.map((internship, index) => (
+                <FramerMotion key={internship.id} delay={index * 0.1}>
+                  <InternshipCard internship={internship} />
+                </FramerMotion>
+              ))}
+            </div>
           </div>
         </section>
+      )}
 
-        {/* Closing Soon */}
-        {closingSoon.length > 0 && (
-          <section className="py-12 bg-amber-50 dark:bg-amber-900/10">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-foreground text-bangla">Closing Soon</h2>
+      {/* Newest Today */}
+      {newestToday.length > 0 && (
+        <section className="py-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h2 className="text-2xl font-bold text-foreground text-bangla mb-1">Newest Today</h2>
                 <p className="text-sm text-muted-foreground">
-                  Apply before these deadlines pass
+                  {newestToday.length} fresh opportunit{newestToday.length === 1 ? "y" : "ies"} posted today
                 </p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {closingSoon.map((internship) => (
-                  <InternshipCard key={internship.id} internship={internship} />
-                ))}
-              </div>
             </div>
-          </section>
-        )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {newestToday.map((internship, index) => (
+                <FramerMotion key={internship.id} delay={index * 0.1}>
+                  <InternshipCard internship={internship} />
+                </FramerMotion>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
-        {/* Newest Today */}
-        {newestToday.length > 0 && (
-          <section className="py-12">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-foreground text-bangla">Newest Today</h2>
-                <p className="text-sm text-muted-foreground">
-                  Fresh opportunities posted today
-                </p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {newestToday.map((internship) => (
-                  <InternshipCard key={internship.id} internship={internship} />
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
+      {/* Browse by Category */}
       <section className="py-12 bg-secondary/50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-2xl font-bold text-foreground text-bangla">Browse by Category</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {CATEGORIES.map((cat) => (
-              <CategoryChip key={cat} category={cat} />
+            {categoriesWithCounts.map((cat) => (
+              <CategoryChip key={cat.name} category={cat.name} count={cat.count} />
             ))}
           </div>
         </div>
@@ -185,14 +206,16 @@ export default async function HomePage() {
             <h2 className="text-2xl font-bold text-foreground text-bangla">Browse by Location</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {LOCATIONS.map((loc) => (
+            {locationsWithCounts.map((loc) => (
               <Link
-                key={loc}
-                href={`/internships?location=${encodeURIComponent(loc)}`}
+                key={loc.name}
+                href={`/internships?location=${encodeURIComponent(loc.name)}`}
                 className="flex items-center justify-between px-4 py-3 rounded-lg border border-input bg-card hover:bg-secondary hover:border-primary transition-colors group"
               >
-                <span className="text-sm font-medium text-foreground text-bangla">{loc}</span>
-                <ArrowRight className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
+                <span className="text-sm font-medium text-foreground text-bangla">{loc.name}</span>
+                <span className="text-xs font-medium bg-primary text-primary-foreground px-2 py-0.5 rounded group-hover:bg-primary/90 transition-colors">
+                  {loc.count}
+                </span>
               </Link>
             ))}
           </div>
@@ -206,61 +229,85 @@ export default async function HomePage() {
             <h2 className="text-2xl font-bold text-foreground text-bangla">Browse by Department</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {DEPARTMENTS.map((dept) => (
+            {departmentsWithCounts.map((dept) => (
               <Link
-                key={dept}
-                href={`/internships?department=${encodeURIComponent(dept)}`}
+                key={dept.name}
+                href={`/internships?department=${encodeURIComponent(dept.name)}`}
                 className="flex items-center justify-between px-4 py-3 rounded-lg border border-input bg-card hover:bg-secondary hover:border-primary transition-colors group"
               >
-                <span className="text-sm font-medium text-foreground text-bangla">{dept}</span>
-                <ArrowRight className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
+                <span className="text-sm font-medium text-foreground text-bangla">{dept.name}</span>
+                <span className="text-xs font-medium bg-primary text-primary-foreground px-2 py-0.5 rounded group-hover:bg-primary/90 transition-colors">
+                  {dept.count}
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* How it works */}
+      {/* How it works - with line SVG illustrations */}
       <section className="py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
+          <div className="mb-8 text-center">
             <h2 className="text-2xl font-bold text-foreground text-bangla mb-3">How it works</h2>
-            <p className="text-muted-foreground">Simple steps to find your internship</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Simple steps to find your internship</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Search",
-                desc: "Find internships by category, location, or department.",
-              },
-              {
-                title: "Apply",
-                desc: "Click through to the company website to apply directly.",
-              },
-              {
-                title: "Track",
-                desc: "Save internships you like and track deadlines.",
-              },
-            ].map((step, i) => (
-              <div key={step.title} className="text-center">
-                <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center mx-auto mb-4 text-foreground/60">
-                  {i === 0 ? (
-                    <Search className="w-5 h-5" />
-                  ) : i === 1 ? (
-                    <Building2 className="w-5 h-5" />
-                  ) : (
-                    <Clock className="w-5 h-5" />
-                  )}
-                </div>
-                <h3 className="font-semibold text-foreground mb-2">{step.title}</h3>
-                <p className="text-sm text-muted-foreground">{step.desc}</p>
-              </div>
-            ))}
+            <HowItWorksStep
+              number={1}
+              title="Search"
+              desc="Find internships by category, location, department, or keyword."
+              icon={<Search className="w-6 h-6" />}
+            />
+            <HowItWorksStep
+              number={2}
+              title="Apply"
+              desc="Click through to the company website to apply directly."
+              icon={<Building2 className="w-6 h-6" />}
+            />
+            <HowItWorksStep
+              number={3}
+              title="Track"
+              desc="Save internships you like and track deadlines in your dashboard."
+              icon={<Clock className="w-6 h-6" />}
+            />
           </div>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Why trust InternBD */}
+      <section className="py-12 bg-secondary/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl font-bold text-foreground text-bangla mb-3">Why trust InternBD</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Built for Bangladeshi students with transparency first</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <TrustBadge
+              icon={<Shield className="w-6 h-6" />}
+              title="Community Verified"
+              desc="Real/Fake votes from students flag suspicious posts."
+            />
+            <TrustBadge
+              icon={<Users className="w-6 h-6" />}
+              title="No Fake Listings"
+              desc="Admin reviews every submission before publishing."
+            />
+            <TrustBadge
+              icon={<MapPin className="w-6 h-6" />}
+              title="Bangladesh Focused"
+              desc="Local companies, local opportunities, local context."
+            />
+            <TrustBadge
+              icon={<Shield className="w-6 h-6" />}
+              title="Free Forever"
+              desc="No fees for students. Employers post free too."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* For employers CTA */}
       <section className="py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-lg bg-primary p-8 md:p-12 text-center">
@@ -280,7 +327,35 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* FAQ Preview */}
+      <section className="py-12 bg-secondary/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <h2 className="text-2xl font-bold text-foreground text-bangla mb-3">Common Questions</h2>
+            <p className="text-muted-foreground">Everything you need to know</p>
+          </div>
+          <dl className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            {[
+              { q: "Is InternBD free to use?", a: "Yes, completely free for students. No hidden fees, no premium tiers." },
+              { q: "Are internships verified?", a: "Admin reviews every post. Community Real/Fake votes add another layer of trust." },
+              { q: "How do I apply?", a: "Click 'Apply' on any listing to visit the company's application page directly." },
+              { q: "Can I save internships?", a: "Yes, click the bookmark icon to save. View saved items from your dashboard." },
+            ].map((faq, i) => (
+              <div key={i} className="space-y-2">
+                <dt className="font-semibold text-foreground">{faq.q}</dt>
+                <dd className="text-sm text-muted-foreground">{faq.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 text-center">
+            <Link href="/faq" className="text-sm font-medium text-primary hover:text-primary/90 transition-colors flex items-center gap-1 justify-center">
+              View all FAQs <ArrowRight className="w-3 h-3" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <AdSlot />
-      </main>
+    </main>
   );
 }

@@ -6,14 +6,15 @@ import type { ReactNode } from "react";
 interface FramerMotionProps {
   children: ReactNode;
   className?: string;
+  delay?: number;
 }
 
-export function FramerMotion({ children, className }: FramerMotionProps) {
+export function FramerMotion({ children, className, delay = 0 }: FramerMotionProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
+      transition={{ duration: 0.4, ease: "easeOut", delay }}
       className={className}
     >
       {children}

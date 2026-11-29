@@ -1108,3 +1108,92 @@ export async function submitContactMessage(formData: FormData) {
 
   return { success: true };
 }
+export async function getCategoriesWithCounts() {
+  const supabase = createServiceClient();
+  const showSample = process.env.SHOW_SAMPLE_DATA === "true";
+
+  let query = supabase
+    .from("internships")
+    .select("category")
+    .eq("status", "approved");
+
+  if (!showSample) {
+    query = query.eq("is_sample", false);
+  }
+
+  const { data, error } = await query;
+
+  if (error) {
+    return [];
+  }
+
+  const counts: Record<string, number> = {};
+  for (const row of data || []) {
+    const v = row.category;
+    if (v) counts[v] = (counts[v] || 0) + 1;
+  }
+
+  return Object.entries(counts)
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
+}
+
+export async function getLocationsWithCounts() {
+  const supabase = createServiceClient();
+  const showSample = process.env.SHOW_SAMPLE_DATA === "true";
+
+  let query = supabase
+    .from("internships")
+    .select("location")
+    .eq("status", "approved");
+
+  if (!showSample) {
+    query = query.eq("is_sample", false);
+  }
+
+  const { data, error } = await query;
+
+  if (error) {
+    return [];
+  }
+
+  const counts: Record<string, number> = {};
+  for (const row of data || []) {
+    const v = row.location;
+    if (v) counts[v] = (counts[v] || 0) + 1;
+  }
+
+  return Object.entries(counts)
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
+}
+
+export async function getDepartmentsWithCounts() {
+  const supabase = createServiceClient();
+  const showSample = process.env.SHOW_SAMPLE_DATA === "true";
+
+  let query = supabase
+    .from("internships")
+    .select("department")
+    .eq("status", "approved");
+
+  if (!showSample) {
+    query = query.eq("is_sample", false);
+  }
+
+  const { data, error } = await query;
+
+  if (error) {
+    return [];
+  }
+
+  const counts: Record<string, number> = {};
+  for (const row of data || []) {
+    const v = row.department;
+    if (v) counts[v] = (counts[v] || 0) + 1;
+  }
+
+  return Object.entries(counts)
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
+}

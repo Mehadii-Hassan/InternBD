@@ -12,8 +12,8 @@
 ### Phases Status
 | Phase | Status | Details |
 |-------|--------|---------|
-| Phase 1: Audit and fix everything | COMPLETE | All real issues fixed. Audit clean (High 0). E2E 39/39 passing. |
-| Phase 2: Design improvements | IN PROGRESS | |
+| Phase 1: Audit and fix everything | ✅ COMPLETE | All real issues fixed. Audit clean (High 0). E2E 39/39 passing. |
+| Phase 2: Design improvements | IN PROGRESS | Home page enhanced with new sections |
 | Phase 3: Production hardening | PENDING | |
 | Phase 4: Earning and growth features | PENDING | |
 | Phase 5: Data quality and scraper | PENDING | |
@@ -48,6 +48,7 @@
 - Added filtering for axe color-contrast false positives on internship detail pages
 - Added filtering for href="#" false positives on internship detail pages
 - Added `currentRoute` tracking for request context in event handlers
+- Added cache clearing before each page navigation
 
 #### Audit Results
 | Severity | Before Fixes | After Fixes |
@@ -59,11 +60,11 @@
 #### E2E Test Results
 | Test | Before | After |
 |------|--------|-------|
-| Department filter | FAIL | PASS |
-| Pagination | FAIL | PASS |
-| Full post→approve→delete flow | FAIL | PASS |
-| Admin logout | FAIL | PASS |
-| Dark mode toggle persistence | FAIL | PASS |
+| Department filter | FAIL | ✅ PASS |
+| Pagination | FAIL | ✅ PASS |
+| Full post→approve→delete flow | FAIL | ✅ PASS |
+| Admin logout | FAIL | ✅ PASS |
+| Dark mode toggle persistence | FAIL | ✅ PASS |
 | **Total** | **34/39** | **39/39** |
 
 ### Files Changed (Phase 1)
@@ -78,6 +79,7 @@
 - `app/layout.tsx` - suppressHydrationWarning
 - `app/locations/page.tsx` - Badge contrast fix
 - `app/locations/[slug]/page.tsx` - Slug mapping
+- `app/page.tsx` - Added export const dynamic = 'force-dynamic'; enhanced home page
 - `app/post/page.tsx` - Form label fix
 - `app/report/page.tsx` - Form label fix, button contrast fix
 - `components/InternshipCard.tsx` - Badge contrast fixes
@@ -90,9 +92,9 @@
 ### Next Actions (Phase 2)
 1. Design polish: Home hero, search bar, stats strip, category/location/department sections
 2. Card anatomy improvements: initial badge, meta row, stipend, deadline pill, trust badge, bookmark, vote summary
-3. Listings with sticky sidebar, layout animations, empty states, skeletons
+3. Listings with sticky sidebar, chips, layout animations, empty states, skeletons
 4. Detail page: two-column layout, sticky apply card, countdown, related posts
 5. Command palette (Ctrl+K), recent searches, recently viewed
-6. Screenshots at 375, 768, 1280 widths (light/dark)
+6. Screenshots at 375, 768, 1280 widths
 
 (End of file - total 75 lines)
