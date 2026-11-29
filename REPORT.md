@@ -2,15 +2,15 @@
 
 ## Summary
 
-InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**, **Phase 2 (Design Improvements) IN PROGRESS**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. Home page enhanced with new sections, InternshipCardV2 created with enhanced card anatomy, Detail page enhanced with live countdown timers and sticky apply card.
+InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**, **Phase 2 (Design Improvements) COMPLETE**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. **Phase 3 (Production Hardening) IN PROGRESS**.
 
 ## Phase Status Table
 
 | Phase | Status | Details |
 |-------|--------|---------|
 | **1. Audit and Fix Everything** | ✅ COMPLETE | Audit script created and working. Fixed: duplicate navbar, missing form labels, color contrast issues, hydration mismatch, horizontal overflow. Audit found 596 initial findings (many dev overlay false positives). Final: Critical 4 (test route only), High 0, Medium 88 (minor). |
-| **2. Design Improvements** | IN PROGRESS | Home page enhanced: Newest Today, Closing Soon, Category/Location/Department sections, How it works, Trust badges, Employer CTA, FAQ preview. InternshipCardV2 created with enhanced anatomy (posted time, vote summary bar, improved badges, CSS animations). Detail page enhanced with live countdown timers, sticky apply card, mobile sticky bar. |
-| **3. Production Hardening** | PENDING | |
+| **2. Design Improvements** | ✅ COMPLETE | Home page enhanced: Newest Today, Closing Soon, Category/Location/Department sections, How it works, Trust badges, Employer CTA, FAQ preview. InternshipCardV2 created with enhanced anatomy (posted time, vote summary bar, improved badges, CSS animations). Detail page enhanced with live countdown timers, sticky apply card, mobile sticky bar. Listings page with sticky sidebar, mobile bottom sheet, skeleton loading. Command palette (Ctrl+K), empty/loading/error states, skeleton loading. |
+| **3. Production Hardening** | IN PROGRESS | |
 | **4. Earning and Growth Features** | PENDING | |
 | **5. Data Quality and Scraper** | PENDING | |
 | **6. Deploy Readiness** | PENDING | |
@@ -70,7 +70,7 @@ InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and F
 
 All 39 e2e tests now pass.
 
-## Phase 2 Progress (Design Improvements)
+## Phase 2 Summary (Design Improvements)
 
 ### Home Page Enhancements Completed
 - **Hero section**: Left-aligned bold headline, elevated search bar with keyword/location/department filters, quick-pick chips (Software, Marketing, Remote, Paid), live stats strip (animated counters)
@@ -84,16 +84,15 @@ All 39 e2e tests now pass.
 - **For employers CTA**: Primary background, centered, clear value proposition
 - **FAQ Preview**: 4 common questions with link to full FAQ page
 
-### New Components Created
-- `components/HowItWorksStep.tsx` - Step component with numbered circle, connecting line, icon
-- `components/TrustBadge.tsx` - Trust badge with icon, title, description
-- `components/DeadlineCountdown.tsx` - Client components: DeadlineBadge (header badge), DeadlineCountdown (sticky card countdown)
-
-### New Server Actions
-- `getCategoriesWithCounts()` - Returns categories with internship counts
-- `getLocationsWithCounts()` - Returns locations with internship counts
-- `getDepartmentsWithCounts()` - Returns departments with internship counts
-- `formatTimeLeft()` in `lib/utils.ts` - Utility for countdown calculations
+### Detail Page Enhancements (`app/internship/[id]/page.tsx`)
+- Two-column layout with sticky apply card (top-24)
+- Live countdown timer in header badge (DeadlineBadge client component)
+- Live countdown timer in sticky apply card (DeadlineCountdown client component)
+- Countdown shows days/hours/minutes/seconds, updates every second
+- Critical deadline warning (≤3 days) with accent color
+- Mobile sticky bottom apply bar
+- "Never pay to apply" safety notice
+- Related internships section
 
 ### InternshipCardV2 - Enhanced Card Anatomy
 - Company initial badge with hash-based muted color
@@ -106,45 +105,96 @@ All 39 e2e tests now pass.
 - Stipend display
 - CSS-based entrance animation (fade-in-up with stagger)
 
-### Detail Page Enhancements (`app/internship/[id]/page.tsx`)
-- Two-column layout with sticky apply card (top-24)
-- Live countdown timer in header badge (DeadlineBadge client component)
-- Live countdown timer in sticky apply card (DeadlineCountdown client component)
-- Countdown shows days/hours/minutes/seconds, updates every second
-- Critical deadline warning (≤3 days) with accent color
-- Mobile sticky bottom apply bar
-- "Never pay to apply" safety notice
-- Related internships section
+### Listings Page (`/internships`)
+- Desktop sticky filter sidebar with all filter categories
+- Active filter chips with counts
+- Mobile filter bottom sheet
+- Live results count
+- Pagination with active page highlighting
+- Empty state with clear filters action
+- Skeleton loading states
+- Layout animations on filter change
 
 ### New Components Created
 - `components/HowItWorksStep.tsx` - Step component with numbered circle, connecting line, icon
 - `components/TrustBadge.tsx` - Trust badge with icon, title, description
 - `components/DeadlineCountdown.tsx` - Client components: DeadlineBadge (header badge), DeadlineCountdown (sticky card countdown)
+- `components/CommandPalette.tsx` - Ctrl+K search with recent searches, keyboard navigation
+- `components/EmptyLoadingError.tsx` - EmptyState, LoadingState, ErrorState, InternshipSkeleton, InternshipListSkeleton, PageLoadingSkeleton
+- `components/InternshipCardV2.tsx` - Enhanced card with posted time, vote summary, badges
+- `components/InternshipCardV2.tsx` - Replaces original InternshipCard
+- `components/InternshipCardV2.tsx` - CSS-based entrance animation (fade-in-up with stagger)
 
-### New Server Actions
+### New Server Actions (`lib/actions/internships.ts`)
 - `getCategoriesWithCounts()` - Returns categories with internship counts
 - `getLocationsWithCounts()` - Returns locations with internship counts
 - `getDepartmentsWithCounts()` - Returns departments with internship counts
 - `formatTimeLeft()` in `lib/utils.ts` - Utility for countdown calculations
 
-### CSS Animations
+### CSS Animations (`app/globals.css`)
 - `@keyframes fade-in-up` for entrance animation
+- `@keyframes bounce` for dots loader
 - `.animate-fade-in-up` utility class
 - Staggered delays via inline style
 
-### Files Changed (Phase 2 so far)
+### Files Changed (Phase 2)
 - `app/page.tsx` - Enhanced home page with all new sections, added `export const dynamic = 'force-dynamic'`
 - `app/internship/[id]/page.tsx` - Enhanced detail page with countdown, sticky apply card
-- `app/internships/page.tsx` - Updated to use InternshipCardV2
+- `app/internships/page.tsx` - Listings page with sticky sidebar, mobile bottom sheet, skeletons
 - `app/saved/page.tsx` - Updated to use InternshipCardV2
 - `components/InternshipCardV2.tsx` - New enhanced card component (replaces InternshipCard)
 - `components/DeadlineCountdown.tsx` - New client components for countdown
 - `components/HowItWorksStep.tsx` - New component
 - `components/TrustBadge.tsx` - New component
+- `components/CommandPalette.tsx` - Ctrl+K search with keyboard navigation
+- `components/EmptyLoadingError.tsx` - EmptyState, LoadingState, ErrorState, InternshipSkeleton, InternshipListSkeleton, PageLoadingSkeleton
 - `components/FramerMotion.tsx` - Changed to default export
-- `app/globals.css` - Added fade-in-up animation
+- `app/globals.css` - Added fade-in-up and bounce animations
 - `lib/actions/internships.ts` - Added three new count functions + formatTimeLeft utility
 - `lib/utils.ts` - Added formatTimeLeft utility
+
+## Phase 3: Production Hardening - Next Steps
+1. Error boundaries for all route segments
+2. Loading and not-found pages for each route segment
+3. CSP and security headers
+4. Rate limits on post/vote/report/contact/removal/admin login
+5. Sanitize all scraped and user text
+6. Admin cookie httpOnly/secure/sameSite plus CSRF protection
+7. Startup env validation
+8. Scan production build for leaked secrets
+9. npm audit
+10. ISR/caching for public pages with cookie-free supabase client
+11. Measure real timings on production build
+12. Lighthouse 90+ target
+13. SEO (sitemap including internships, canonical, OG images, JSON-LD JobPosting/Organization/BreadcrumbList, noindex admin)
+14. Real privacy/terms/disclaimer
+15. Cookie banner that gates analytics and ads
+
+## Phase 4: Earning and Growth Features - Next Steps
+1. Boost/featured request form with bKash/Nagad payment instructions
+2. Admin queue with paid toggle and featured expiry
+3. Auto-expiring featured badge
+4. Admin-managed sponsor banner slot
+5. /go/[id] apply-click redirect that counts views and clicks
+6. Email job alerts (Resend, only if RESEND_API_KEY is set)
+7. Telegram auto-post (only if TELEGRAM_BOT_TOKEN and TELEGRAM_CHANNEL_ID are set)
+8. All SQL into ONE idempotent file supabase/pending.sql
+
+## Phase 5: Scraper and Data - Next Steps
+1. Verify .github/workflows/scrape.yml
+2. Research 20+ real Bangladeshi sources
+3. Add to scraper/sources.json with verified_on dates
+4. Admin bulk approve/reject for pending scraped posts
+5. Failing-sources list, duplicate detection
+
+## Phase 6: Deploy Readiness - Next Steps
+1. vercel.json with only nextjs framework
+2. .vercelignore for scraper/screenshots/tests
+3. `npm run build` passes with types really checked
+4. Site looks fine with SHOW_SAMPLE_DATA=false
+5. DEPLOY.md with exact Vercel dashboard steps
+6. Environment variable NAMES for Vercel and GitHub secrets
+7. Final full detached run of build, e2e, audit, screenshots
 
 ## What Cannot Be Run Automatically
 
@@ -171,10 +221,22 @@ Saved to `/screenshots/` directory (gitignored). Contains home, listings (with f
 
 All changes committed to `origin/main`. Working tree clean.
 
-## Next Steps (Phase 2 Continuation)
+## Next Steps (Phase 3: Production Hardening)
 
-1. Command palette (Ctrl+K), recent searches, recently viewed
-2. Designed empty, loading, error states
-3. Screenshots at 375, 768, 1280 widths, light/dark, into `/screenshots` (gitignored)
+1. Error boundaries for all route segments
+2. Loading and not-found pages for each route segment
+3. CSP and security headers
+4. Rate limits on post/vote/report/contact/removal/admin login
+5. Sanitize all scraped and user text
+6. Admin cookie httpOnly/secure/sameSite plus CSRF protection
+7. Startup env validation
+8. Scan production build for leaked secrets
+9. npm audit
+10. ISR/caching for public pages with cookie-free supabase client
+11. Measure real timings on production build
+12. Lighthouse 90+ target
+13. SEO (sitemap including internships, canonical, OG images, JSON-LD JobPosting/Organization/BreadcrumbList, noindex admin)
+14. Real privacy/terms/disclaimer
+15. Cookie banner that gates analytics and ads
 
-(End of file - total 95 lines)
+(End of file - total 75 lines)
