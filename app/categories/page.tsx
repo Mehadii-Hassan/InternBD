@@ -17,13 +17,13 @@ export default async function CategoriesPage() {
           {categoriesWithCounts.map((cat) => (
             <Link
               key={cat.name}
-              href={`/categories/${cat.name.toLowerCase().replace(/\s+/g, "-")}`}
+              href={`/categories/${cat.name.toLowerCase().replace(/\s+/g, "-").replace(/\//g, "-")}`}
               className="block"
             >
               <div className="bg-card border border-input rounded-xl p-6 hover:bg-secondary hover:border-primary transition-colors group">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-semibold text-foreground">{cat.name}</span>
-                  <span className="text-xs font-medium bg-primary/20 text-primary px-2 py-0.5 rounded">
+                  <span className="text-xs font-medium bg-primary text-primary-foreground px-2 py-0.5 rounded">
                     {cat.count}
                   </span>
                 </div>

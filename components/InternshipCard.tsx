@@ -86,8 +86,8 @@ export function InternshipCard({ internship }: InternshipCardProps) {
                 className={cn(
                   "px-2 py-0.5 rounded text-[9px] font-medium",
                   internship.is_paid === "Paid"
-                    ? "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300"
-                    : "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
+                    ? "bg-green-200 dark:bg-green-800/50 text-green-900 dark:text-green-100"
+                    : "bg-amber-200 dark:bg-amber-800/50 text-amber-900 dark:text-amber-100"
                 )}
               >
                 {internship.is_paid}

@@ -21,7 +21,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <span className="text-inter">Admin</span>
           </Link>
 
-          <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4">
             <Link href="/admin/dashboard" className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">
               Dashboard
             </Link>
@@ -33,9 +33,18 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             </Link>
             <button
               onClick={handleLogout}
-              className="text-sm font-medium text-destructive hover:text-destructive/90 transition-colors"
+              className="px-3 py-1.5 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
             >
               <LogOut className="w-4 h-4 mr-1" /> Sign Out
+            </button>
+          </div>
+          
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              onClick={handleLogout}
+              className="px-3 py-1.5 text-xs font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+            >
+              <LogOut className="w-3 h-3 mr-1" /> Sign Out
             </button>
           </div>
         </div>

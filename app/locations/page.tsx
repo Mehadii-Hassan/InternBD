@@ -23,7 +23,7 @@ export default async function LocationsPage() {
               <div className="bg-card border border-input rounded-xl p-6 hover:bg-secondary hover:border-primary transition-colors group">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-semibold text-foreground">{loc.name}</span>
-                  <span className="text-xs font-medium bg-primary/20 text-primary px-2 py-0.5 rounded">
+                  <span className="text-xs font-medium bg-primary text-primary-foreground px-2 py-0.5 rounded">
                     {loc.count}
                   </span>
                 </div>

@@ -3,7 +3,11 @@ import { getInternships } from "@/lib/actions/internships";
 
 export default async function LocationPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
-  const locationName = resolvedParams.slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  const slug = resolvedParams.slug;
+  
+  const slugToLocation: Record<string, string> = {};
+  
+  const locationName = slugToLocation[slug] || slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   const { internships } = await getInternships({ location: locationName });
 
   if (!internships || internships.length === 0) {
@@ -33,7 +37,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           {internships.map((internship) => (
             <div key={internship.id} className="bg-card border border-input rounded-xl p-4 hover:bg-secondary hover:border-primary transition-colors group">
               <div className="flex items-center gap-2 mb-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400">
+                <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-green-200 dark:bg-green-800/50 text-green-900 dark:text-green-100">
                   {internship.is_paid}
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-secondary text-foreground/60">

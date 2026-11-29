@@ -272,7 +272,7 @@ export default async function HomePage() {
             </p>
             <Link
               href="/post"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary rounded-lg font-semibold text-sm hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary-foreground text-primary rounded-lg font-semibold text-sm hover:bg-primary-foreground/90 transition-colors"
             >
               <Play className="w-4 h-4" /> Post a Free Internship
             </Link>

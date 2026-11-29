@@ -62,6 +62,7 @@ export default function AdminLogin() {
             <label htmlFor="password" className="text-sm font-medium text-foreground">Admin Password</label>
             <input
               id="password"
+              name="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

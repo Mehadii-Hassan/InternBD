@@ -79,14 +79,14 @@ export function Footer() {
             <h2 className="text-sm font-semibold text-foreground mb-3 uppercase tracking-wider">
               Connect
             </h2>
-            <div className="flex gap-3">
-              <a href="https://facebook.com/internbd" className="text-foreground hover:text-foreground transition-colors" target="_blank" rel="noopener noreferrer">
+            <div className="flex flex-wrap gap-2">
+              <a href="https://facebook.com/internbd" className="text-xs text-foreground hover:text-foreground transition-colors whitespace-nowrap" target="_blank" rel="noopener noreferrer">
                 Facebook
               </a>
-              <a href="https://linkedin.com/company/internbd" className="text-foreground hover:text-foreground transition-colors" target="_blank" rel="noopener noreferrer">
+              <a href="https://linkedin.com/company/internbd" className="text-xs text-foreground hover:text-foreground transition-colors whitespace-nowrap" target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
-              <a href="https://twitter.com/internbd" className="text-foreground hover:text-foreground transition-colors" target="_blank" rel="noopener noreferrer">
+              <a href="https://twitter.com/internbd" className="text-xs text-foreground hover:text-foreground transition-colors whitespace-nowrap" target="_blank" rel="noopener noreferrer">
                 Twitter
               </a>
             </div>

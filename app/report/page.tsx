@@ -74,7 +74,7 @@ export default function ReportPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-destructive text-destructive-foreground px-6 py-3 rounded-lg font-semibold hover:bg-destructive/90 disabled:opacity-60 transition-colors"
+            className="w-full bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 disabled:opacity-60 transition-colors"
           >
             {submitting ? "Submitting..." : "Submit Report"}
           </button>

@@ -81,21 +81,21 @@ export default async function InternshipDetailPage({ params }: { params: Promise
           </Link>
         </div>
 
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div>
-            <div className="flex items-center gap-1 mb-1">
+            <div className="flex flex-wrap items-center gap-1 mb-1">
               {internship.is_sample && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/40">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/40 whitespace-nowrap">
                   Sample
                 </span>
               )}
               {internship.is_verified && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-primary-foreground">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-primary-foreground whitespace-nowrap">
                   Verified
                 </span>
               )}
               {isLikelyFake && !isVerified && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-destructive text-destructive">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-destructive text-destructive whitespace-nowrap">
                   Community Flagged
                 </span>
               )}
@@ -104,15 +104,15 @@ export default async function InternshipDetailPage({ params }: { params: Promise
               {internship.title}
             </h1>
             <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground font-bold text-sm">
+              <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground font-bold text-sm shrink-0">
                 {internship.company_name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2)}
               </div>
-              <span className="text-lg font-semibold text-foreground">{internship.company_name}</span>
+              <span className="text-lg font-semibold text-foreground truncate">{internship.company_name}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <BookmarkButton internshipId={internship.id} className="p-1.5" />
+          <div className="flex items-center gap-2 flex-wrap">
+            <BookmarkButton internshipId={internship.id} className="p-1.5 shrink-0" />
             <ShareButtons
               url={typeof window !== "undefined" ? window.location.href : ""}
               title={internship.title}
@@ -179,7 +179,7 @@ export default async function InternshipDetailPage({ params }: { params: Promise
                           ? "bg-accent/20 text-accent dark:text-accent/80"
                           : isUrgent
                           ? "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
-                          : "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300"
+                          : "bg-green-200 dark:bg-green-800/50 text-green-900 dark:text-green-100"
                       }`}
                     >
                       {isExpired ? "Expired" : isCritical ? "3 days" : isUrgent ? "7 days" : `${daysLeft} days left`}
