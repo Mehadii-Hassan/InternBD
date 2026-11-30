@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Hind_Siliguri } from "next/font/google";
 import ThemeWrapper from "@/components/ThemeWrapper";
+import { CookieBanner } from "@/components/CookieBanner";
 import "@/app/globals.css";
 import { validateEnv } from "@/lib/env-validation";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className={`${hindSiliguri.variable} font-sans antialiased`}>
         <ThemeWrapper>{children}</ThemeWrapper>
+        <CookieBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
