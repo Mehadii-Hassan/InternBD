@@ -1,15 +1,10 @@
 export const dynamic = 'force-dynamic';
 
-import { getFilterCounts } from "@/lib/actions/internships";
+import { getPublicLocationsWithCounts } from "@/lib/actions/internships-public";
 import Link from "next/link";
 
 export default async function LocationsPage() {
-  const { locations } = await getFilterCounts();
-
-  const locationsWithCounts = Object.entries(locations).map(([name, count]) => ({
-    name,
-    count,
-  })).sort((a, b) => b.count - a.count);
+  const locationsWithCounts = await getPublicLocationsWithCounts();
 
   return (
     <div className="min-h-screen bg-background py-8">

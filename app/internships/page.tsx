@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic';
 import Link from "next/link";
 import { Search, Filter, X } from "lucide-react";
 import { InternshipCardV2 as InternshipCard } from "@/components/InternshipCardV2";
-import { getInternships } from "@/lib/actions/internships";
+import { getPublicInternships } from "@/lib/actions/internships-public";
 import {
   CATEGORIES,
   LOCATIONS,
@@ -54,7 +54,7 @@ export default async function InternshipsPage({
   const sort = getStr("sort") || "newest";
   const page = parseInt(getStr("page") || "1", 10);
 
-  const { internships, total } = await getInternships({
+  const { internships, total, totalPages } = await getPublicInternships({
     search: query || undefined,
     category: category || undefined,
     department: department || undefined,
@@ -69,8 +69,6 @@ export default async function InternshipsPage({
     page,
     limit: PAGE_SIZE,
   });
-
-  const totalPages = Math.ceil(total / PAGE_SIZE);
 
   const activeFilters = [
     { key: "category", label: "Category", value: category },

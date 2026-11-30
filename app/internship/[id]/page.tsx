@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Mail, MapPin, Clock, Play, CheckCircle, Loader2, AlertCircle } from "lucide-react";
-import { getInternshipById, getRelatedInternships } from "@/lib/actions/internships";
+import { getPublicInternshipById, getPublicRelatedInternships } from "@/lib/actions/internships-public";
 import { FakeReportWidget } from "@/components/FakeReportWidget";
 import { ShareButtons } from "@/components/ShareButtons";
 import { BookmarkButton } from "@/components/BookmarkButton";
@@ -12,8 +12,6 @@ import { TrackInternshipView } from "@/components/TrackInternshipView";
 import { DeadlineBadge, DeadlineCountdown } from "@/components/DeadlineCountdown";
 import { JobPostingJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { formatTimeLeft } from "@/lib/utils";
-
-export const revalidate = 1800;
 
 function sanitizeHtml(html: string): string {
   if (!html) return "";
@@ -29,7 +27,7 @@ function sanitizeHtml(html: string): string {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const resolvedParams = await params;
-  const { internship, error } = await getInternshipById(resolvedParams.id);
+  const { internship, error } = await getPublicInternshipById(resolvedParams.id);
   if (error || !internship) {
     return { title: "Internship Not Found | InternBD" };
   }
@@ -46,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function InternshipDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params;
-  const { internship, error } = await getInternshipById(resolvedParams.id);
+  const { internship, error } = await getPublicInternshipById(resolvedParams.id);
 
   if (error || !internship) {
     notFound();
@@ -55,7 +53,7 @@ export default async function InternshipDetailPage({ params }: { params: Promise
   const applyUrl = internship.apply_link || `mailto:${internship.apply_email}`;
   const isEmail = !!internship.apply_email && !internship.apply_link;
 
-  const { internships: related } = await getRelatedInternships(resolvedParams.id, internship.category, 3);
+  const related = await getPublicRelatedInternships(internship.category, internship.location, resolvedParams.id, 4);
 
   const deadlineDate = new Date(internship.deadline);
   const now = new Date();

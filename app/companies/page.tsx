@@ -1,11 +1,11 @@
 export const dynamic = 'force-dynamic';
 
-import { getCompanies } from "@/lib/actions/internships";
+import { getPublicCompanies } from "@/lib/actions/internships-public";
 import Link from "next/link";
 import { Building2 } from "lucide-react";
 
 export default async function CompaniesPage() {
-  const { companies } = await getCompanies();
+  const { companies } = await getPublicCompanies();
 
   return (
     <div className="min-h-screen bg-background py-8">

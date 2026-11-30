@@ -9,7 +9,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CATEGORIES, LOCATIONS, DEPARTMENTS } from "@/data/internships";
-import { getStats, getInternships, getCategoriesWithCounts, getLocationsWithCounts, getDepartmentsWithCounts } from "@/lib/actions/internships";
+import { getPublicInternships, getPublicCategoriesWithCounts, getPublicLocationsWithCounts, getPublicDepartmentsWithCounts, getPublicStats } from "@/lib/actions/internships-public";
 import type { Internship } from "@/lib/types";
 import FramerMotion from "@/components/FramerMotion";
 import { HowItWorksStep } from "@/components/HowItWorksStep";
@@ -25,13 +25,13 @@ export default async function HomePage() {
     locationsWithCounts,
     departmentsWithCounts,
   ] = await Promise.all([
-    getStats(),
-    getInternships({ limit: 3, sort: "newest" }),
-    getInternships({ limit: 6, sort: "deadline", deadline: "week" }),
-    getInternships({ limit: 6, sort: "newest", posted: "today" }),
-    getCategoriesWithCounts(),
-    getLocationsWithCounts(),
-    getDepartmentsWithCounts(),
+    getPublicStats(),
+    getPublicInternships({ limit: 3, sort: "newest" }),
+    getPublicInternships({ limit: 6, sort: "deadline", deadline: "week" }),
+    getPublicInternships({ limit: 6, sort: "newest", posted: "today" }),
+    getPublicCategoriesWithCounts(),
+    getPublicLocationsWithCounts(),
+    getPublicDepartmentsWithCounts(),
   ]);
 
   const featured: Internship[] = featuredResult.internships || [];
@@ -101,11 +101,11 @@ export default async function HomePage() {
 
             {/* Live stats strip */}
             <div className="mt-8 flex flex-wrap items-center gap-4 max-w-none border-t border-border pt-6">
-              <Counter value={stats.totalInternships} label="Total Internships" />
+              <Counter value={stats.total} label="Total Internships" />
               <span className="w-px h-4 bg-border mx-1" />
-              <Counter value={stats.totalCompanies} label="Companies" />
+              <Counter value={stats.byCategory?.length || 0} label="Categories" />
               <span className="w-px h-4 bg-border mx-1" />
-              <Counter value={stats.newToday} label="Added Today" />
+              <Counter value={stats.byLocation?.length || 0} label="Locations" />
             </div>
           </div>
         </div>
