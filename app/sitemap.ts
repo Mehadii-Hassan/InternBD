@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { getInternships } from "@/lib/actions/internships";
+import { getPublicInternships } from "@/lib/actions/internships-public";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
@@ -83,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const { internships } = await getInternships({ limit: 10000, sort: "newest" });
+  const { internships } = await getPublicInternships({ limit: 10000, sort: "newest" });
   
   const internshipPages = internships.map((internship) => ({
     url: `https://internbd.com/internship/${internship.id}`,
