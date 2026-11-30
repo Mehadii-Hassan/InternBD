@@ -97,7 +97,12 @@ async function main() {
 
   const browser = await chromium.launch({ headless: true });
   try {
-    const page = await browser.newPage();
+    const context = await browser.newContext({
+      extraHTTPHeaders: {
+        "X-Test-Bypass": env.TEST_BYPASS_TOKEN || ""
+      }
+    });
+    const page = await context.newPage();
     page.setDefaultTimeout(15000);
 
     // Track console errors and 5xx responses per page
@@ -359,7 +364,7 @@ async function main() {
       }
 
       // Context 2: new page, vote Fake
-      const page2 = await browser.newPage();
+      const page2 = await context.newPage();
       page2.setDefaultTimeout(15000);
       try {
         await page2.goto(`${BASE}${href}`, { waitUntil: "domcontentloaded" });
@@ -562,12 +567,15 @@ async function main() {
     }
     process.stdout.write(`\n${passed} passed, ${failed} failed, ${passed + failed} total\n`);
   } finally {
-    // Cleanup: delete test posts and votes
+    // Cleanup: delete test posts, votes, rate_limits, view_tracking
     try {
       for (const postId of createdPostIds) {
         await supabase.from("internships").delete().eq("id", postId);
         await supabase.from("votes").delete().eq("internship_id", postId);
+        await supabase.from("view_tracking").delete().eq("internship_id", postId);
       }
+      // Clean up any rate_limits created during tests
+      await supabase.from("rate_limits").delete().neq("id", "00000000-0000-0000-0000-000000000000");
     } catch {}
     await browser.close();
   }

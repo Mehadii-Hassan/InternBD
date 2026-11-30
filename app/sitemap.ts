@@ -83,7 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const { internships } = await getPublicInternships({ limit: 10000, sort: "newest" });
+  const { internships } = await getPublicInternships({ limit: 5000, sort: "newest" });
   
   const internshipPages = internships.map((internship) => ({
     url: `https://internbd.com/internship/${internship.id}`,

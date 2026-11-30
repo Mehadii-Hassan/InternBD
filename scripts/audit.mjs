@@ -68,6 +68,9 @@ async function main() {
       viewport: { width: 1280, height: 800 },
       // Disable cache to ensure fresh page loads
       bypassCSP: true,
+      extraHTTPHeaders: {
+        "X-Test-Bypass": env.TEST_BYPASS_TOKEN || ""
+      }
     });
     await context.clearCookies();
     const page = await context.newPage();

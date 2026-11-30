@@ -82,6 +82,7 @@ export async function logAdminAction(action: string, targetType: string, targetI
 }
 
 export async function getAdminStats() {
+  await requireAdmin();
   const supabase = createServiceClient();
 
   const [
@@ -166,6 +167,7 @@ export async function getAdminStats() {
 }
 
 export async function getPendingInternships() {
+  await requireAdmin();
   const supabase = createServiceClient();
 
   const { data, error } = await supabase
@@ -182,6 +184,7 @@ export async function getPendingInternships() {
 }
 
 export async function getRemovalRequests() {
+  await requireAdmin();
   const supabase = createServiceClient();
 
   const { data, error } = await supabase
@@ -198,6 +201,7 @@ export async function getRemovalRequests() {
 }
 
 export async function moderateInternship(formData: FormData) {
+  await requireAdmin();
   const supabase = createServiceClient();
 
   const internshipId = formData.get("internship_id") as string;
@@ -250,6 +254,7 @@ export async function moderateInternship(formData: FormData) {
 }
 
 export async function toggleCompanyTrust(formData: FormData) {
+  await requireAdmin();
   const supabase = createServiceClient();
 
   const companySlug = formData.get("company_slug") as string;
@@ -275,6 +280,7 @@ export async function toggleCompanyTrust(formData: FormData) {
 }
 
 export async function removeAllSampleData() {
+  await requireAdmin();
   const supabase = createServiceClient();
 
   const { error } = await supabase.from("internships").delete().eq("is_sample", true);
@@ -290,6 +296,7 @@ export async function removeAllSampleData() {
 }
 
 export async function getAdminActions() {
+  await requireAdmin();
   const supabase = createServiceClient();
 
   const { data, error } = await supabase
