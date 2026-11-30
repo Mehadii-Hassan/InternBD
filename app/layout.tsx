@@ -3,6 +3,12 @@ import { Inter } from "next/font/google";
 import { Hind_Siliguri } from "next/font/google";
 import ThemeWrapper from "@/components/ThemeWrapper";
 import "@/app/globals.css";
+import { validateEnv } from "@/lib/env-validation";
+
+// Validate environment variables at startup
+if (process.env.NODE_ENV === "production") {
+  validateEnv();
+}
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["300", "400", "500", "600", "700"] });
 const hindSiliguri = Hind_Siliguri({
