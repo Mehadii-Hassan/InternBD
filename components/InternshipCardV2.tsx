@@ -58,6 +58,7 @@ export function InternshipCardV2({ internship }: InternshipCardV2Props) {
   const fakeShare = totalVotes > 0 ? internship.fake_votes / totalVotes : 0;
   const isLikelyFake = totalVotes >= 5 && fakeShare >= 0.6;
   const isVerified = internship.is_verified;
+  const isFeatured = internship.is_featured;
 
   const badgeHue = badgeColorForCompany(internship.company_name);
 
@@ -89,6 +90,7 @@ export function InternshipCardV2({ internship }: InternshipCardV2Props) {
         </div>
 
         <div className="flex flex-wrap items-center gap-1 mb-2">
+          {isFeatured && <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 border border-yellow-200/50 dark:border-yellow-900/40">Featured</span>}
           {internship.is_sample && <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/40">Sample</span>}
           {isVerified && <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-primary text-primary-foreground">Verified</span>}
           {isLikelyFake && !isVerified && <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-destructive text-destructive">Likely Fake</span>}

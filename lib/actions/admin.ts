@@ -311,3 +311,74 @@ export async function getAdminActions() {
 
   return { actions: (data || []) as any[], error: null };
 }
+
+export async function getBoostRequests() {
+  await requireAdmin();
+  const supabase = createServiceClient();
+
+  const { data, error } = await supabase
+    .from("boost_requests")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    return { requests: [], error: error.message };
+  }
+
+  return { requests: (data || []) as any[], error: null };
+}
+
+export async function updateBoostRequest(formData: FormData) {
+  await requireAdmin();
+  const supabase = createServiceClient();
+
+  const id = formData.get("id") as string;
+  const status = formData.get("status") as "paid" | "rejected" | "expired";
+  const featuredExpiresAt = formData.get("featured_expires_at") as string | null;
+
+  if (!id || !status) {
+    return { success: false, error: "Missing required fields" };
+  }
+
+  const updates: any = { status, updated_at: new Date().toISOString() };
+  if (featuredExpiresAt) {
+    updates.featured_expires_at = featuredExpiresAt;
+  }
+
+  const { error } = await supabase
+    .from("boost_requests")
+    .update(updates)
+    .eq("id", id);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  await logAdminAction("update_boost_request", "boost_request", id, `Status changed to ${status}`);
+
+  return { success: true };
+}
+
+export async function deleteBoostRequest(formData: FormData) {
+  await requireAdmin();
+  const supabase = createServiceClient();
+
+  const id = formData.get("id") as string;
+
+  if (!id) {
+    return { success: false, error: "Missing ID" };
+  }
+
+  const { error } = await supabase
+    .from("boost_requests")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  await logAdminAction("delete_boost_request", "boost_request", id, "Deleted boost request");
+
+  return { success: true };
+}
