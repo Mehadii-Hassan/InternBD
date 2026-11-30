@@ -4,6 +4,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { rateLimit } from "@/lib/actions/rateLimit";
 import { headers } from "next/headers";
 import type { Internship } from "@/lib/types";
+import { sanitizeText, sanitizeHtml, sanitizeEmail, sanitizeUrl, sanitizeNumber } from "@/lib/sanitize";
 
 export async function getInternships({
   search,
@@ -278,26 +279,27 @@ export async function createInternship(formData: FormData) {
 
   const supabase = createServiceClient();
 
-  const title = formData.get("title") as string;
-  const companyName = formData.get("company_name") as string;
-  const companyEmail = formData.get("company_email") as string;
-  const companyLogoUrl = formData.get("company_logo_url") as string;
-  const category = formData.get("category") as string;
-  const location = formData.get("location") as string;
-  const department = formData.get("department") as string;
-  const paidStatus = formData.get("paid_status") as string;
-  const workMode = formData.get("work_mode") as string;
-  const duration = formData.get("duration") as string;
-  const stipend = formData.get("stipend") as string;
-  const deadline = formData.get("deadline") as string;
-  const description = formData.get("description") as string;
-  const requirements = formData.get("requirements") as string;
-  const responsibilities = formData.get("responsibilities") as string;
-  const applyLink = formData.get("apply_link") as string;
-  const applyEmail = formData.get("apply_email") as string;
-  const submitterType = formData.get("submitter_type") as string;
-  const submitterEmail = formData.get("submitter_email") as string;
-  const voterHash = formData.get("voter_hash") as string;
+  // Sanitize all user inputs
+  const title = sanitizeText(formData.get("title") as string);
+  const companyName = sanitizeText(formData.get("company_name") as string);
+  const companyEmail = sanitizeEmail(formData.get("company_email") as string);
+  const companyLogoUrl = sanitizeUrl(formData.get("company_logo_url") as string);
+  const category = sanitizeText(formData.get("category") as string);
+  const location = sanitizeText(formData.get("location") as string);
+  const department = sanitizeText(formData.get("department") as string);
+  const paidStatus = sanitizeText(formData.get("paid_status") as string);
+  const workMode = sanitizeText(formData.get("work_mode") as string);
+  const duration = sanitizeText(formData.get("duration") as string);
+  const stipend = sanitizeText(formData.get("stipend") as string);
+  const deadline = sanitizeText(formData.get("deadline") as string);
+  const description = sanitizeHtml(formData.get("description") as string);
+  const requirements = sanitizeText(formData.get("requirements") as string);
+  const responsibilities = sanitizeText(formData.get("responsibilities") as string);
+  const applyLink = sanitizeUrl(formData.get("apply_link") as string);
+  const applyEmail = sanitizeEmail(formData.get("apply_email") as string);
+  const submitterType = sanitizeText(formData.get("submitter_type") as string);
+  const submitterEmail = sanitizeEmail(formData.get("submitter_email") as string);
+  const voterHash = sanitizeText(formData.get("voter_hash") as string);
   const honeypot = formData.get("honeypot") as string;
 
   // Honeypot check - if filled, it's a bot
@@ -447,10 +449,10 @@ export async function createRemovalRequest(formData: FormData) {
 
   const supabase = createServiceClient();
 
-  const internshipId = formData.get("internship_id") as string;
-  const postUrl = formData.get("post_url") as string;
-  const reason = formData.get("reason") as string;
-  const requesterEmail = formData.get("requester_email") as string;
+  const internshipId = sanitizeText(formData.get("internship_id") as string);
+  const postUrl = sanitizeUrl(formData.get("post_url") as string);
+  const reason = sanitizeText(formData.get("reason") as string);
+  const requesterEmail = sanitizeEmail(formData.get("requester_email") as string);
 
   if (!internshipId || !postUrl || !reason) {
     return { success: false, error: "Required fields missing" };
@@ -488,10 +490,10 @@ export async function voteOnInternship(formData: FormData) {
 
   const supabase = createServiceClient();
 
-  const internshipId = formData.get("internship_id") as string;
-  const vote = formData.get("vote") as string;
-  const reason = formData.get("reason") as string || null;
-  const voterHash = formData.get("voter_hash") as string;
+  const internshipId = sanitizeText(formData.get("internship_id") as string);
+  const vote = sanitizeText(formData.get("vote") as string);
+  const reason = formData.get("reason") ? sanitizeText(formData.get("reason") as string) : null;
+  const voterHash = sanitizeText(formData.get("voter_hash") as string);
 
   if (!internshipId || !vote || !voterHash) {
     return { success: false, error: "Missing required fields" };
@@ -1045,17 +1047,17 @@ export async function submitContactMessage(formData: FormData) {
     headersList.get("x-real-ip") ||
     "unknown";
 
-  const rateLimitResult = await rateLimit(ip);
+  const rateLimitResult = await rateLimit(ip, "contact");
   if (!rateLimitResult.allowed) {
     return { success: false, error: "Too many requests. Please try again later." };
   }
 
   const supabase = createServiceClient();
 
-  const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
-  const subject = formData.get("subject") as string;
-  const message = formData.get("message") as string;
+  const name = sanitizeText(formData.get("name") as string);
+  const email = sanitizeEmail(formData.get("email") as string);
+  const subject = sanitizeText(formData.get("subject") as string);
+  const message = sanitizeText(formData.get("message") as string);
 
   if (!name || !email || !message) {
     return { success: false, error: "Required fields missing" };
