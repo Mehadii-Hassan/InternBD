@@ -1197,3 +1197,60 @@ export async function getDepartmentsWithCounts() {
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count);
 }
+
+export async function getContactMessages() {
+  const supabase = createServiceClient();
+
+  const { data, error } = await supabase
+    .from("contact_messages")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    return { messages: [], error: error.message };
+  }
+
+  return { messages: data || [], error: null };
+}
+
+export async function markContactMessageRead(formData: FormData) {
+  const supabase = createServiceClient();
+
+  const id = formData.get("id") as string;
+
+  if (!id) {
+    return { success: false, error: "Message ID required" };
+  }
+
+  const { error } = await supabase
+    .from("contact_messages")
+    .update({ status: "read" })
+    .eq("id", id);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  return { success: true };
+}
+
+export async function deleteContactMessage(formData: FormData) {
+  const supabase = createServiceClient();
+
+  const id = formData.get("id") as string;
+
+  if (!id) {
+    return { success: false, error: "Message ID required" };
+  }
+
+  const { error } = await supabase
+    .from("contact_messages")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  return { success: true };
+}
