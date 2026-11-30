@@ -1,8 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createBoostRequest } from "@/lib/actions/internships";
+import { rateLimit } from "@/lib/actions/rateLimit";
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+    
+    const rl = await rateLimit(ip, "boost");
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again later." },
+        { status: 429, headers: { "Retry-After": Math.ceil((rl.resetTime - Date.now()) / 1000).toString() } }
+      );
+    }
+
     const requestFormData = await request.formData();
 
     const company_name = requestFormData.get("company_name") as string;

@@ -1,8 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { submitContactMessage } from "@/lib/actions/internships";
+import { rateLimit } from "@/lib/actions/rateLimit";
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+    
+    const rl = await rateLimit(ip, "contact");
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests. Please try again later." },
+        { status: 429, headers: { "Retry-After": Math.ceil((rl.resetTime - Date.now()) / 1000).toString() } }
+      );
+    }
+
     const body = await request.json();
     const { name, email, subject, message } = body;
 

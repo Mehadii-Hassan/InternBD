@@ -35,8 +35,12 @@ const nextConfig = {
             value: "DENY",
           },
           {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
             key: "Content-Security-Policy",
-            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.googlesyndication.com https://*.google.com https://vercel.live; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://vercel.live https://*.google-analytics.com https://www.google-analytics.com; frame-src https://*.googlesyndication.com https://www.google.com;",
+            value: "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://*.googlesyndication.com https://*.google.com https://vercel.live; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://vercel.live https://*.google-analytics.com https://www.google-analytics.com; frame-src https://*.googlesyndication.com https://www.google.com; base-uri 'self'; form-action 'self';",
           },
         ],
       },

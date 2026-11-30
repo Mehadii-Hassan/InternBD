@@ -271,7 +271,7 @@ export async function createInternship(formData: FormData) {
              headersList.get("x-real-ip") || 
              "unknown";
 
-  const rateLimitResult = await rateLimit(ip);
+  const rateLimitResult = await rateLimit(ip, "post");
   if (!rateLimitResult.allowed) {
     return { success: false, error: "Too many requests. Please try again later." };
   }
@@ -440,7 +440,7 @@ export async function createRemovalRequest(formData: FormData) {
              headersList.get("x-real-ip") || 
              "unknown";
 
-  const rateLimitResult = await rateLimit(ip);
+  const rateLimitResult = await rateLimit(ip, "removal");
   if (!rateLimitResult.allowed) {
     return { success: false, error: "Too many requests. Please try again later." };
   }
@@ -481,7 +481,7 @@ export async function voteOnInternship(formData: FormData) {
              headersList.get("x-real-ip") || 
              "unknown";
 
-  const rateLimitResult = await rateLimit(ip);
+  const rateLimitResult = await rateLimit(ip, "vote");
   if (!rateLimitResult.allowed) {
     return { success: false, error: "Too many requests. Please try again later." };
   }
