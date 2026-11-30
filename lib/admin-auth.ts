@@ -10,8 +10,8 @@ export async function adminAuthMiddleware(request: NextRequest) {
   }
   
   // Check admin session cookie
-  const adminSession = request.cookies.get("admin_session");
-  if (!adminSession) {
+  const adminSession = request.cookies.get("internbd_admin");
+  if (!adminSession || adminSession.value !== "1") {
     const loginUrl = new URL("/admin/login", request.url);
     loginUrl.searchParams.set("redirect", request.nextUrl.pathname);
     return NextResponse.redirect(loginUrl);

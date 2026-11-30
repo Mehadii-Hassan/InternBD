@@ -32,7 +32,7 @@ export async function verifyAdminPassword(formData: FormData) {
   cookieStore.set("internbd_admin", "1", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "strict",
     maxAge: 60 * 60 * 24 * 7, // 7 days
     path: "/",
   });
@@ -45,7 +45,7 @@ export async function logoutAdmin() {
   cookieStore.set("internbd_admin", "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: "strict",
     maxAge: 0,
     path: "/",
   });

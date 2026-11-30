@@ -99,8 +99,8 @@ export function middleware(request: NextRequest) {
   // Admin routes - additional security
   if (path.startsWith("/admin") && !path.startsWith("/admin/login")) {
     // Check for admin session cookie
-    const adminSession = request.cookies.get("admin_session");
-    if (!adminSession) {
+    const adminSession = request.cookies.get("internbd_admin");
+    if (!adminSession || adminSession.value !== "1") {
       const loginUrl = new URL("/admin/login", request.url);
       loginUrl.searchParams.set("redirect", path);
       return NextResponse.redirect(loginUrl);
