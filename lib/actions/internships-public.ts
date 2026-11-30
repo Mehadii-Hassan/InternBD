@@ -335,3 +335,25 @@ export async function getPublicCompanies() {
 
   return { companies, error: null };
 }
+
+export async function getActiveSponsorBanners(position: "listings" | "detail") {
+  const supabase = createPublicClient();
+
+  const now = new Date().toISOString();
+
+  const { data, error } = await supabase
+    .from("sponsor_banners")
+    .select("*")
+    .eq("is_active", true)
+    .lte("start_date", now)
+    .gte("end_date", now)
+    .or(`position.eq.${position},position.eq.both`)
+    .order("created_at", { ascending: false })
+    .limit(1);
+
+  if (error) {
+    return { banner: null, error: error.message };
+  }
+
+  return { banner: (data && data[0]) as any, error: null };
+}

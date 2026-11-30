@@ -382,3 +382,116 @@ export async function deleteBoostRequest(formData: FormData) {
 
   return { success: true };
 }
+
+export async function getSponsorBanners() {
+  await requireAdmin();
+  const supabase = createServiceClient();
+
+  const { data, error } = await supabase
+    .from("sponsor_banners")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    return { banners: [], error: error.message };
+  }
+
+  return { banners: (data || []) as any[], error: null };
+}
+
+export async function createSponsorBanner(formData: FormData) {
+  await requireAdmin();
+  const supabase = createServiceClient();
+
+  const image_url = formData.get("image_url") as string;
+  const link_url = formData.get("link_url") as string;
+  const start_date = formData.get("start_date") as string;
+  const end_date = formData.get("end_date") as string;
+  const is_active = formData.get("is_active") === "true";
+  const position = formData.get("position") as "listings" | "detail" | "both";
+
+  if (!image_url || !link_url || !start_date || !end_date || !position) {
+    return { success: false, error: "Missing required fields" };
+  }
+
+  const { error } = await supabase
+    .from("sponsor_banners")
+    .insert({
+      image_url,
+      link_url,
+      start_date: `${start_date}T00:00:00Z`,
+      end_date: `${end_date}T23:59:59Z`,
+      is_active,
+      position,
+    });
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  await logAdminAction("create_sponsor_banner", "sponsor_banner", null, "Created sponsor banner");
+
+  return { success: true };
+}
+
+export async function updateSponsorBanner(formData: FormData) {
+  await requireAdmin();
+  const supabase = createServiceClient();
+
+  const id = formData.get("id") as string;
+  const image_url = formData.get("image_url") as string;
+  const link_url = formData.get("link_url") as string;
+  const start_date = formData.get("start_date") as string;
+  const end_date = formData.get("end_date") as string;
+  const is_active = formData.get("is_active") === "true";
+  const position = formData.get("position") as "listings" | "detail" | "both";
+
+  if (!id) {
+    return { success: false, error: "Missing ID" };
+  }
+
+  const updates: any = { updated_at: new Date().toISOString() };
+  if (image_url) updates.image_url = image_url;
+  if (link_url) updates.link_url = link_url;
+  if (start_date) updates.start_date = `${start_date}T00:00:00Z`;
+  if (end_date) updates.end_date = `${end_date}T23:59:59Z`;
+  if (is_active !== undefined) updates.is_active = is_active;
+  if (position) updates.position = position;
+
+  const { error } = await supabase
+    .from("sponsor_banners")
+    .update(updates)
+    .eq("id", id);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  await logAdminAction("update_sponsor_banner", "sponsor_banner", id, "Updated sponsor banner");
+
+  return { success: true };
+}
+
+export async function deleteSponsorBanner(formData: FormData) {
+  await requireAdmin();
+  const supabase = createServiceClient();
+
+  const id = formData.get("id") as string;
+
+  if (!id) {
+    return { success: false, error: "Missing ID" };
+  }
+
+  const { error } = await supabase
+    .from("sponsor_banners")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  await logAdminAction("delete_sponsor_banner", "sponsor_banner", id, "Deleted sponsor banner");
+
+  return { success: true };
+}

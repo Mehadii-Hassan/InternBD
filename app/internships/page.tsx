@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Search, Filter, X } from "lucide-react";
 import { InternshipCardV2 as InternshipCard } from "@/components/InternshipCardV2";
 import { getPublicInternships } from "@/lib/actions/internships-public";
+import { SponsorBannerSlot } from "@/components/SponsorBannerSlot";
 import {
   CATEGORIES,
   LOCATIONS,
@@ -366,6 +367,7 @@ export default async function InternshipsPage({
           </aside>
 
           <div className="flex-1">
+            <SponsorBannerSlot position="listings" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {internships.length > 0 ? (
                 internships.map((internship) => (

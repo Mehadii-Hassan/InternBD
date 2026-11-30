@@ -11,6 +11,7 @@ import { BookmarkButton } from "@/components/BookmarkButton";
 import { TrackInternshipView } from "@/components/TrackInternshipView";
 import { DeadlineBadge, DeadlineCountdown } from "@/components/DeadlineCountdown";
 import { JobPostingJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
+import { SponsorBannerSlot } from "@/components/SponsorBannerSlot";
 import { formatTimeLeft } from "@/lib/utils";
 
 function sanitizeHtml(html: string): string {
@@ -139,6 +140,8 @@ export default async function InternshipDetailPage({ params }: { params: Promise
             </div>
           </div>
         )}
+
+        <SponsorBannerSlot position="detail" />
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Left column: Content */}
