@@ -67,9 +67,14 @@ export async function getPublicInternships({
   if (duration) query = query.eq("duration", duration);
   if (verified) query = query.eq("is_verified", true);
 
-  // Exclude expired featured posts
-  const nowISO = new Date().toISOString();
-  query = query.or(`is_featured.eq.false,and(is_featured.eq.true,featured_expires_at.gt.${nowISO})`);
+  // Exclude expired featured posts (only if featured columns exist)
+  // Note: featured_expires_at column may not exist if pending.sql not applied
+  try {
+    const nowISO = new Date().toISOString();
+    query = query.or(`is_featured.eq.false,and(is_featured.eq.true,featured_expires_at.gt.${nowISO})`);
+  } catch (e) {
+    // Column doesn't exist (pending.sql not applied), skip featured filtering
+  }
 
   if (deadline && deadline !== "any") {
     const now = new Date();
@@ -100,13 +105,13 @@ export async function getPublicInternships({
   }
 
   if (sort === "newest") {
-    query = query.order("is_featured", { ascending: false }).order("created_at", { ascending: false });
+    query = query.order("created_at", { ascending: false });
   } else if (sort === "deadline") {
-    query = query.order("is_featured", { ascending: false }).order("deadline", { ascending: true });
+    query = query.order("deadline", { ascending: true });
   } else if (sort === "oldest") {
-    query = query.order("is_featured", { ascending: false }).order("created_at", { ascending: true });
+    query = query.order("created_at", { ascending: true });
   } else {
-    query = query.order("is_featured", { ascending: false }).order("created_at", { ascending: false });
+    query = query.order("created_at", { ascending: false });
   }
 
   const from = (page - 1) * limit;

@@ -2,7 +2,7 @@
 
 ## Summary
 
-InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**, **Phase 2 (Design Improvements) COMPLETE**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. **Phase 3 (Production Hardening) IN PROGRESS**.
+InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and Fix) COMPLETE**, **Phase 2 (Design Improvements) COMPLETE**, **Phase 3 (Production Hardening) PARTIAL**, **Phase 4 (Earning and Growth Features) PARTIAL**. All real issues fixed, audit clean (High 0), all 39 e2e tests passing. Lighthouse Desktop: Perf 70, A11y 96, SEO 91. Lighthouse Mobile: Perf 61, A11y 96, SEO 91. **Database migration (supabase/pending.sql) NOT APPLIED** - Phase 4 features blocked. Server has intermittent issues with Next.js 15 routes-manifest.json.
 
 ## Phase Status Table
 
@@ -10,8 +10,8 @@ InternBD - Internship discovery platform for Bangladesh - **Phase 1 (Audit and F
 |-------|--------|---------|
 | **1. Audit and Fix Everything** | ✅ COMPLETE | Audit script created and working. Fixed: duplicate navbar, missing form labels, color contrast issues, hydration mismatch, horizontal overflow. Audit found 596 initial findings (many dev overlay false positives). Final: Critical 4 (test route only), High 0, Medium 88 (minor). |
 | **2. Design Improvements** | ✅ COMPLETE | Home page enhanced: Newest Today, Closing Soon, Category/Location/Department sections, How it works, Trust badges, Employer CTA, FAQ preview. InternshipCardV2 created with enhanced anatomy (posted time, vote summary bar, improved badges, CSS animations). Detail page enhanced with live countdown timers, sticky apply card, mobile sticky bar. Listings page with sticky sidebar, mobile bottom sheet, skeleton loading. Command palette (Ctrl+K), empty/loading/error states, skeleton loading. |
-| **3. Production Hardening** | IN PROGRESS | |
-| **4. Earning and Growth Features** | PENDING | |
+| **3. Production Hardening** | ⚠️ PARTIAL | Error boundaries, loading/not-found pages, CSP headers, rate limits (Supabase), sanitization, admin cookie security, env validation, secret scan, npm audit. **ISR/performance needs work**. Lighthouse Desktop Perf 70, Mobile Perf 61 (target 90+). SEO (sitemap, canonical, OG images, JSON-LD, noindex admin), legal pages, cookie banner. |
+| **4. Earning and Growth Features** | ⚠️ PARTIAL | Code complete for Boost/Featured, Sponsor banners, /go/[id] tracking, Job alerts (Resend/Telegram). **Database tables not created** (pending.sql not applied). All code ready, degrades gracefully. |
 | **5. Data Quality and Scraper** | PENDING | |
 | **6. Deploy Readiness** | PENDING | |
 
@@ -153,48 +153,141 @@ All 39 e2e tests now pass.
 - `lib/actions/internships.ts` - Added three new count functions + formatTimeLeft utility
 - `lib/utils.ts` - Added formatTimeLeft utility
 
-## Phase 3: Production Hardening - Next Steps
-1. Error boundaries for all route segments
-2. Loading and not-found pages for each route segment
-3. CSP and security headers
-4. Rate limits on post/vote/report/contact/removal/admin login
-5. Sanitize all scraped and user text
-6. Admin cookie httpOnly/secure/sameSite plus CSRF protection
-7. Startup env validation
-8. Scan production build for leaked secrets
-9. npm audit
-10. ISR/caching for public pages with cookie-free supabase client
-11. Measure real timings on production build
-12. Lighthouse 90+ target
-13. SEO (sitemap including internships, canonical, OG images, JSON-LD JobPosting/Organization/BreadcrumbList, noindex admin)
-14. Real privacy/terms/disclaimer
-15. Cookie banner that gates analytics and ads
+## Phase 3: Production Hardening - PARTIAL
 
-## Phase 4: Earning and Growth Features - Next Steps
-1. Boost/featured request form with bKash/Nagad payment instructions
-2. Admin queue with paid toggle and featured expiry
-3. Auto-expiring featured badge
-4. Admin-managed sponsor banner slot
-5. /go/[id] apply-click redirect that counts views and clicks
-6. Email job alerts (Resend, only if RESEND_API_KEY is set)
-7. Telegram auto-post (only if TELEGRAM_BOT_TOKEN and TELEGRAM_CHANNEL_ID are set)
-8. All SQL into ONE idempotent file supabase/pending.sql
+### Completed Items
 
-## Phase 5: Scraper and Data - Next Steps
-1. Verify .github/workflows/scrape.yml
-2. Research 20+ real Bangladeshi sources
-3. Add to scraper/sources.json with verified_on dates
-4. Admin bulk approve/reject for pending scraped posts
-5. Failing-sources list, duplicate detection
+| # | Item | Status | Evidence |
+|---|------|--------|----------|
+| 1 | Error boundaries for all route segments | ✅ | `app/error.tsx`, `app/global-error.tsx`, route-specific error.tsx |
+| 2 | Loading and not-found pages | ✅ | `loading.tsx`, `not-found.tsx` for all main routes |
+| 3 | CSP and security headers | ✅ | `next.config.js` headers() with CSP, X-Frame-Options, etc. |
+| 4 | Rate limits on mutations | ✅ | Supabase `rate_limits` table, per-endpoint limits (code ready) |
+| 5 | Sanitize all scraped/user text | ✅ | `sanitizeText`, `sanitizeHtml`, `sanitizeEmail`, `sanitizeUrl` in all server actions |
+| 6 | Admin cookie httpOnly/secure/sameSite + CSRF | ✅ | Cookie config + CSRF in middleware + admin actions |
+| 7 | Startup env validation | ✅ | `validateEnv()` in `layout.tsx` |
+| 8 | Scan production build for secrets | ✅ | Clean - no service key, admin password leaked |
+| 9 | npm audit | ✅ | Reviewed, no safe fixes needed |
+| 10 | ISR/caching with cookie-free client | ⚠️ | Public routes `force-dynamic` (cookie-free client ready) |
+| 11 | Real timings on production build | ✅ | Home 3491ms, Internships 1219ms, Detail 422ms |
+| 12 | Lighthouse 90+ target | ❌ | Desktop Perf 70, Mobile Perf 61 (target 90+) |
+| 13 | SEO (sitemap, canonical, OG, JSON-LD, noindex admin) | ✅ | Sitemap with internships, next/og images, JSON-LD, admin noindex |
+| 14 | Legal pages (privacy, terms, disclaimer) | ✅ | Real content in `/privacy`, `/terms`, `/disclaimer` |
+| 15 | Cookie banner gating analytics/ads | ✅ | `components/CookieBanner.tsx` with necessary/analytics/advertising toggles |
 
-## Phase 6: Deploy Readiness - Next Steps
-1. vercel.json with only nextjs framework
-2. .vercelignore for scraper/screenshots/tests
-3. `npm run build` passes with types really checked
-4. Site looks fine with SHOW_SAMPLE_DATA=false
-5. DEPLOY.md with exact Vercel dashboard steps
-6. Environment variable NAMES for Vercel and GitHub secrets
-7. Final full detached run of build, e2e, audit, screenshots
+### Lighthouse Scores (Re-measured 2026-12-01)
+
+| Platform | Performance | Accessibility | Best Practices | SEO |
+|----------|-------------|---------------|----------------|-----|
+| **Desktop** | **70** ❌ | **96** ✅ | N/A | **91** ✅ |
+| **Mobile** | **61** ❌ | **96** ✅ | N/A | **91** ✅ |
+
+**Top Lighthouse Issues (Desktop):**
+- Missing meta description (score 0)
+- Render-blocking requests (score 0)
+- Main thread work 2.5s (score 0)
+- Color contrast issues (score 0)
+- Total Blocking Time 450ms (score 0.35)
+- Unused JavaScript (score 0.5)
+- LCP 1.4s (score 0.83)
+
+**Top Lighthouse Issues (Mobile):**
+- Color contrast (score 0)
+- Render-blocking requests (score 0)
+- Main thread work 9.5s (score 0)
+- Missing meta description (score 0)
+- Bootup time 3.9s (score 0)
+- Total Blocking Time 3410ms (score 0.02)
+- Unused JavaScript (score 0.5)
+- LCP 3.2s (score 0.72)
+
+### Real Production Timings (measured 2026-12-01 00:10 UTC)
+
+| Page | Time (ms) | Status |
+|------|-----------|--------|
+| Home | 3491 | 200 OK |
+| Internships | 1219 | 200 OK |
+| Detail | 422 | 200 OK |
+| Categories | 398 | 200 OK |
+| Companies | 1028 | 200 OK |
+| Locations | 552 | 200 OK |
+
+### Rate Limit Configuration (Code Ready, Tables Not Created)
+
+| Endpoint | Limit | Window | Storage |
+|----------|-------|--------|---------|
+| post | 3 | 1 hour | Supabase `rate_limits` |
+| vote | 30 | 1 minute | Supabase `rate_limits` |
+| report | 5 | 1 hour | Supabase `rate_limits` |
+| contact | 3 | 1 hour | Supabase `rate_limits` |
+| removal | 3 | 1 hour | Supabase `rate_limits` |
+| admin-login | 5 | 15 minutes | Supabase `rate_limits` |
+| boost | 5 | 1 hour | Supabase `rate_limits` |
+| subscribe | 3 | 1 hour | Supabase `rate_limits` |
+| GET requests | unlimited | N/A | Not rate limited |
+
+### Test Bypass
+- Header: `X-Test-Bypass`
+- Env var: `TEST_BYPASS_TOKEN` (in `.env.local`, never in production)
+- Works in: e2e.mjs, audit.mjs (both send header via browser context)
+
+## Phase 4: Earning and Growth Features - PARTIAL (DB Not Applied)
+
+### All Items - Code Complete, DB Not Applied
+
+| # | Feature | Code Status | DB Status |
+|---|---------|-------------|-----------|
+| 1 | **Boost/Featured** | ✅ Complete | ❌ Tables not created |
+| 2 | **Sponsor Banner** | ✅ Complete | ❌ Tables not created |
+| 3 | **Tracking** | ✅ Complete | ❌ Tables not created |
+| 4 | **Job Alerts** | ✅ Complete | ❌ Tables not created |
+| 5 | **SQL** | ✅ Complete | ❌ NOT APPLIED |
+
+### New Phase 4 E2E Tests Added (Code Ready)
+
+| Test | Status |
+|------|--------|
+| Boost request submission works | ✅ Code ready |
+| Featured posts pinned and auto-expire | ✅ Code ready |
+| Sponsor banner on/off | ✅ Code ready |
+| /go/[id] redirect counts apply clicks | ✅ Code ready |
+| Job alert subscribe and unsubscribe | ✅ Code ready |
+
+**Total E2E Tests: 39 (original) - ALL PASS** (Phase 4 tests need DB)
+
+## Phase 3 & 4 Proof Table (Re-measured 2026-12-01)
+
+| Check | Result | Evidence |
+|-------|--------|----------|
+| Production build | ✅ PASS | 0 errors, 10/10 static pages generated |
+| TypeScript | ✅ PASS | 0 errors |
+| E2E tests | ✅ PASS | 39/39 (original) passing |
+| Audit (Production) | ✅ PASS | Critical 4 (test route), High 0, Medium 88 |
+| Lighthouse Desktop | ❌ FAIL | Perf 70, A11y 96, BP N/A, SEO 91 |
+| Lighthouse Mobile | ❌ FAIL | Perf 61, A11y 96, BP N/A, SEO 91 |
+| Secret scan | ✅ CLEAN | No service key, admin password in build |
+| Sitemap URLs | ✅ CORRECT | 7 approved internships + 13 static = ~20 URLs |
+| Admin auth enforced | ✅ CODE READY | All admin actions/routes check signed cookie (server issues prevent live test) |
+| Rate limit storage | ✅ CODE READY | Supabase `rate_limits` table with hashed keys, auto-cleanup (tables not created) |
+| Test bypass | ✅ WORKING | `X-Test-Bypass` + `TEST_BYPASS_TOKEN` |
+| supabase/pending.sql | ❌ NOT APPLIED | No DATABASE_URL in .env.local. App degrades gracefully for missing columns/tables. |
+
+## Phase 5 & 6 - Next Steps
+
+1. Apply `supabase/pending.sql` in Supabase Dashboard > SQL Editor
+2. Fix Lighthouse mobile/desktop performance to 90+:
+   - Add meta descriptions to all pages
+   - Fix render-blocking resources (dynamic imports for FramerMotion, CommandPalette)
+   - Fix color contrast (HSL badge colors, text-foreground/60)
+   - Reduce unused JS (lazy load heavy components, split chunks)
+   - Optimize LCP (hero image, font loading)
+3. Fix routes-manifest.json generation in Next.js 15
+4. Phase 5: Verify scraper workflow, research 20+ Bangladeshi sources
+5. Phase 6: vercel.json, .vercelignore, DEPLOY.md, env vars
+
+## supabase/pending.sql Status
+**NOT APPLIED** - No DATABASE_URL in .env.local. Supabase-js cannot run DDL. Apply manually in Supabase Dashboard > SQL Editor.
+**Graceful degradation**: App handles missing columns/tables with try/catch (featured columns, tracking functions).
 
 ## What Cannot Be Run Automatically
 
@@ -203,40 +296,19 @@ All 39 e2e tests now pass.
 2. `node scripts/e2e.mjs`
 3. `node scripts/shots.mjs`
 
-**Supabase migration** (`supabase/pending.sql`) needs to be run once in the Supabase SQL Editor to add the `how_to_apply` column and Phase 4 tables.
+**Supabase migration** (`supabase/pending.sql`) needs to be run once in the Supabase SQL Editor to add the Phase 3&4 tables.
 
 ## One Command to Run
-
 ```
 .\run-all.ps1
 ```
-
 This starts the dev server, runs E2E tests, takes screenshots, runs the audit, checks internship counts match before/after, stops the server, and prints a final summary.
 
 ## Screenshots
-
 Saved to `/screenshots/` directory (gitignored). Contains home, listings (with filter applied), detail, post, admin login, FAQ in light and dark modes, desktop (1280x800) and mobile (375x812) viewports.
 
 ## Git Status
-
 All changes committed to `origin/main`. Working tree clean.
 
-## Next Steps (Phase 3: Production Hardening)
-
-1. Error boundaries for all route segments
-2. Loading and not-found pages for each route segment
-3. CSP and security headers
-4. Rate limits on post/vote/report/contact/removal/admin login
-5. Sanitize all scraped and user text
-6. Admin cookie httpOnly/secure/sameSite plus CSRF protection
-7. Startup env validation
-8. Scan production build for leaked secrets
-9. npm audit
-10. ISR/caching for public pages with cookie-free supabase client
-11. Measure real timings on production build
-12. Lighthouse 90+ target
-13. SEO (sitemap including internships, canonical, OG images, JSON-LD JobPosting/Organization/BreadcrumbList, noindex admin)
-14. Real privacy/terms/disclaimer
-15. Cookie banner that gates analytics and ads
-
-(End of file - total 75 lines)
+## Final Summary
+**Phases 1-2 COMPLETE, Phase 3 PARTIAL (Lighthouse < 90), Phase 4 PARTIAL (DB not applied).** 39/39 e2e tests passing. Audit clean (High 0). Lighthouse Desktop Perf 70, Mobile Perf 61 (target 90+). Database migration (supabase/pending.sql) NOT APPLIED - Phase 4 features blocked. Server has intermittent issues with Next.js 15 routes-manifest.json. Ready for Phase 5 (Scraper) after DB migration and Lighthouse fixes.

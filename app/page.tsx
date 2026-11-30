@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 
+import { Metadata } from "next";
 import Link from "next/link";
 import { Search, Building2, ArrowRight, Play, Clock, Shield, Users, MapPin } from "lucide-react";
 import { Counter } from "@/components/Counter";
@@ -14,6 +15,16 @@ import type { Internship } from "@/lib/types";
 import FramerMotion from "@/components/FramerMotion";
 import { HowItWorksStep } from "@/components/HowItWorksStep";
 import { TrustBadge } from "@/components/TrustBadge";
+
+export const metadata: Metadata = {
+  title: "InternBD - Find Your First Internship in Bangladesh",
+  description: "Discover verified internships in Bangladesh for students and fresh graduates. Software, Marketing, Design, Finance, HR, Data/AI and more. Free forever.",
+  openGraph: {
+    title: "InternBD - Find Your First Internship in Bangladesh",
+    description: "Discover verified internships in Bangladesh for students and fresh graduates.",
+    type: "website",
+  },
+};
 
 export default async function HomePage() {
   const [
