@@ -129,6 +129,29 @@ ALTER TABLE public.internships
   ADD COLUMN IF NOT EXISTS view_count INTEGER DEFAULT 0,
   ADD COLUMN IF NOT EXISTS apply_click_count INTEGER DEFAULT 0;
 
+-- Internship views table (for daily aggregated views)
+CREATE TABLE IF NOT EXISTS public.internship_views (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  internship_id UUID REFERENCES public.internships(id) ON DELETE CASCADE,
+  view_date DATE NOT NULL,
+  views INTEGER NOT NULL DEFAULT 0,
+  apply_clicks INTEGER NOT NULL DEFAULT 0,
+  UNIQUE(internship_id, view_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_internship_views_internship ON public.internship_views(internship_id);
+CREATE INDEX IF NOT EXISTS idx_internship_views_date ON public.internship_views(view_date);
+
+ALTER TABLE public.internship_views ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY IF NOT EXISTS "Service role manages internship views"
+  ON public.internship_views FOR ALL
+  TO service_role
+  USING (true)
+  WITH CHECK (true);
+
+GRANT ALL ON public.internship_views TO service_role;
+
 -- Function to increment view count (rate-limited per visitor hash)
 CREATE OR REPLACE FUNCTION public.increment_view_count(p_internship_id UUID, p_visitor_hash TEXT)
 RETURNS VOID

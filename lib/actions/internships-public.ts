@@ -357,3 +357,13 @@ export async function getActiveSponsorBanners(position: "listings" | "detail") {
 
   return { banner: (data && data[0]) as any, error: null };
 }
+
+export async function incrementApplyClickCount(internshipId: string) {
+  const supabase = createPublicClient();
+
+  const { error } = await supabase.rpc("increment_apply_click_count", { p_internship_id: internshipId });
+
+  if (error) {
+    console.error("Failed to increment apply click count:", error);
+  }
+}
