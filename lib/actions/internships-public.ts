@@ -367,3 +367,53 @@ export async function incrementApplyClickCount(internshipId: string) {
     console.error("Failed to increment apply click count:", error);
   }
 }
+
+export async function subscribeToJobAlerts(data: { email: string; categories: string[]; locations: string[] }) {
+  const supabase = createPublicClient();
+
+  const { email, categories, locations } = data;
+
+  if (!email) {
+    return { error: "Email is required" };
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return { error: "Invalid email format" };
+  }
+
+  const confirmToken = crypto.randomUUID();
+  const unsubscribeToken = crypto.randomUUID();
+
+  const { error } = await supabase.from("subscribers").insert({
+    email,
+    categories: categories.length > 0 ? categories : null,
+    locations: locations.length > 0 ? locations : null,
+    confirm_token: confirmToken,
+    unsubscribe_token: unsubscribeToken,
+    confirmed: false,
+  });
+
+  if (error) {
+    if (error.code === "23505") {
+      return { error: "This email is already subscribed" };
+    }
+    return { error: error.message };
+  }
+
+  // TODO: Send confirmation email if RESEND_API_KEY is set
+
+  return { success: true, message: "Please check your email to confirm your subscription" };
+}
+
+export async function unsubscribeFromJobAlerts(token: string) {
+  const supabase = createPublicClient();
+
+  const { error } = await supabase.from("subscribers").delete().eq("unsubscribe_token", token);
+
+  if (error) {
+    return { error: "Invalid unsubscribe link" };
+  }
+
+  return { success: true, message: "You have been unsubscribed from job alerts" };
+}
