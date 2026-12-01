@@ -159,11 +159,12 @@ CREATE TABLE IF NOT EXISTS public.view_tracking (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   internship_id UUID REFERENCES public.internships(id) ON DELETE CASCADE,
   visitor_hash TEXT NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT NOW()
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  view_date DATE GENERATED ALWAYS AS ((created_at AT TIME ZONE 'UTC')::date) STORED
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_view_tracking_hour ON public.view_tracking
-  (internship_id, visitor_hash, date_trunc('hour', created_at));
+  (internship_id, visitor_hash, view_date);
 
 CREATE INDEX IF NOT EXISTS idx_view_tracking_internship ON public.view_tracking(internship_id);
 CREATE INDEX IF NOT EXISTS idx_view_tracking_created_at ON public.view_tracking(created_at);
