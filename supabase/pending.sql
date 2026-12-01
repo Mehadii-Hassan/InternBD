@@ -8,10 +8,10 @@
 
 CREATE TABLE IF NOT EXISTS public.rate_limits (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  key_hash TEXT NOT NULL,           -- SHA256 hash of "endpoint:ip"
-  endpoint TEXT NOT NULL,           -- e.g., 'post', 'vote', 'report', 'contact', 'removal', 'admin-login', 'boost', 'subscribe'
-  window_start TIMESTAMPTZ NOT NULL, -- Start of the rate limit window
-  count INTEGER NOT NULL DEFAULT 1,  -- Request count in this window
+  key_hash TEXT NOT NULL,
+  endpoint TEXT NOT NULL,
+  window_start TIMESTAMPTZ NOT NULL,
+  count INTEGER NOT NULL DEFAULT 1,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -20,8 +20,8 @@ CREATE INDEX IF NOT EXISTS idx_rate_limits_window_start ON public.rate_limits(wi
 
 ALTER TABLE public.rate_limits ENABLE ROW LEVEL SECURITY;
 
--- Only service role can read/write rate limits
-CREATE POLICY IF NOT EXISTS "Service role manages rate limits"
+DROP POLICY IF EXISTS "Service role manages rate limits" ON public.rate_limits;
+CREATE POLICY "Service role manages rate limits"
   ON public.rate_limits FOR ALL
   TO service_role
   USING (true)
@@ -29,10 +29,11 @@ CREATE POLICY IF NOT EXISTS "Service role manages rate limits"
 
 GRANT ALL ON public.rate_limits TO service_role;
 
--- Function to clean up expired rate limit entries
 CREATE OR REPLACE FUNCTION public.cleanup_rate_limits()
 RETURNS INTEGER
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
 AS $$
 DECLARE
   deleted_count INTEGER;
@@ -68,14 +69,14 @@ CREATE INDEX IF NOT EXISTS idx_boost_requests_created_at ON public.boost_request
 
 ALTER TABLE public.boost_requests ENABLE ROW LEVEL SECURITY;
 
--- Public can insert boost requests
-CREATE POLICY IF NOT EXISTS "Public can insert boost requests"
+DROP POLICY IF EXISTS "Public can insert boost requests" ON public.boost_requests;
+CREATE POLICY "Public can insert boost requests"
   ON public.boost_requests FOR INSERT
   TO anon, authenticated
   WITH CHECK (true);
 
--- Service role manages all
-CREATE POLICY IF NOT EXISTS "Service role manages boost requests"
+DROP POLICY IF EXISTS "Service role manages boost requests" ON public.boost_requests;
+CREATE POLICY "Service role manages boost requests"
   ON public.boost_requests FOR ALL
   TO service_role
   USING (true)
@@ -104,14 +105,14 @@ CREATE INDEX IF NOT EXISTS idx_sponsor_banners_active ON public.sponsor_banners(
 
 ALTER TABLE public.sponsor_banners ENABLE ROW LEVEL SECURITY;
 
--- Public can read active sponsor banners
-CREATE POLICY IF NOT EXISTS "Public can read active sponsor banners"
+DROP POLICY IF EXISTS "Public can read active sponsor banners" ON public.sponsor_banners;
+CREATE POLICY "Public can read active sponsor banners"
   ON public.sponsor_banners FOR SELECT
   TO anon, authenticated
   USING (is_active = true AND start_date <= NOW() AND end_date >= NOW());
 
--- Service role manages all
-CREATE POLICY IF NOT EXISTS "Service role manages sponsor banners"
+DROP POLICY IF EXISTS "Service role manages sponsor banners" ON public.sponsor_banners;
+CREATE POLICY "Service role manages sponsor banners"
   ON public.sponsor_banners FOR ALL
   TO service_role
   USING (true)
@@ -121,7 +122,7 @@ GRANT SELECT ON public.sponsor_banners TO anon;
 GRANT ALL ON public.sponsor_banners TO service_role;
 
 -- ============================================================
--- 4. TRACKING COLUMNS & FUNCTIONS (Phase 4: Earning & Growth)
+-- 4. TRACKING COLUMNS & TABLES (Phase 4: Earning & Growth)
 -- ============================================================
 
 -- Add tracking columns to internships
@@ -144,7 +145,8 @@ CREATE INDEX IF NOT EXISTS idx_internship_views_date ON public.internship_views(
 
 ALTER TABLE public.internship_views ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY IF NOT EXISTS "Service role manages internship views"
+DROP POLICY IF EXISTS "Service role manages internship views" ON public.internship_views;
+CREATE POLICY "Service role manages internship views"
   ON public.internship_views FOR ALL
   TO service_role
   USING (true)
@@ -152,25 +154,49 @@ CREATE POLICY IF NOT EXISTS "Service role manages internship views"
 
 GRANT ALL ON public.internship_views TO service_role;
 
+-- View tracking table (for rate limiting views) - MUST BE CREATED BEFORE FUNCTIONS
+CREATE TABLE IF NOT EXISTS public.view_tracking (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  internship_id UUID REFERENCES public.internships(id) ON DELETE CASCADE,
+  visitor_hash TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_view_tracking_hour ON public.view_tracking
+  (internship_id, visitor_hash, date_trunc('hour', created_at));
+
+CREATE INDEX IF NOT EXISTS idx_view_tracking_internship ON public.view_tracking(internship_id);
+CREATE INDEX IF NOT EXISTS idx_view_tracking_created_at ON public.view_tracking(created_at);
+
+ALTER TABLE public.view_tracking ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Service role manages view tracking" ON public.view_tracking;
+CREATE POLICY "Service role manages view tracking"
+  ON public.view_tracking FOR ALL
+  TO service_role
+  USING (true)
+  WITH CHECK (true);
+
+GRANT ALL ON public.view_tracking TO service_role;
+
 -- Function to increment view count (rate-limited per visitor hash)
 CREATE OR REPLACE FUNCTION public.increment_view_count(p_internship_id UUID, p_visitor_hash TEXT)
 RETURNS VOID
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
 AS $$
 BEGIN
-  -- Check if this visitor has already been counted in the last hour
   IF NOT EXISTS (
     SELECT 1 FROM public.view_tracking
     WHERE internship_id = p_internship_id
       AND visitor_hash = p_visitor_hash
       AND created_at > NOW() - INTERVAL '1 hour'
   ) THEN
-    -- Insert tracking record
     INSERT INTO public.view_tracking (internship_id, visitor_hash)
     VALUES (p_internship_id, p_visitor_hash)
     ON CONFLICT DO NOTHING;
     
-    -- Increment view count
     UPDATE public.internships
     SET view_count = view_count + 1
     WHERE id = p_internship_id;
@@ -182,6 +208,8 @@ $$;
 CREATE OR REPLACE FUNCTION public.increment_apply_click_count(p_internship_id UUID)
 RETURNS VOID
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
 AS $$
 BEGIN
   UPDATE public.internships
@@ -190,32 +218,12 @@ BEGIN
 END;
 $$;
 
--- View tracking table (for rate limiting views)
-CREATE TABLE IF NOT EXISTS public.view_tracking (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  internship_id UUID REFERENCES public.internships(id) ON DELETE CASCADE,
-  visitor_hash TEXT NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  UNIQUE(internship_id, visitor_hash, date_trunc('hour', created_at))
-);
-
-CREATE INDEX IF NOT EXISTS idx_view_tracking_internship ON public.view_tracking(internship_id);
-CREATE INDEX IF NOT EXISTS idx_view_tracking_created_at ON public.view_tracking(created_at);
-
-ALTER TABLE public.view_tracking ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY IF NOT EXISTS "Service role manages view tracking"
-  ON public.view_tracking FOR ALL
-  TO service_role
-  USING (true)
-  WITH CHECK (true);
-
-GRANT ALL ON public.view_tracking TO service_role;
-
 -- Function to clean up old view tracking entries
 CREATE OR REPLACE FUNCTION public.cleanup_view_tracking()
 RETURNS INTEGER
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
 AS $$
 DECLARE
   deleted_count INTEGER;
@@ -250,20 +258,20 @@ CREATE INDEX IF NOT EXISTS idx_subscribers_unsubscribe_token ON public.subscribe
 
 ALTER TABLE public.subscribers ENABLE ROW LEVEL SECURITY;
 
--- Public can insert subscribers (subscribe)
-CREATE POLICY IF NOT EXISTS "Public can insert subscribers"
+DROP POLICY IF EXISTS "Public can insert subscribers" ON public.subscribers;
+CREATE POLICY "Public can insert subscribers"
   ON public.subscribers FOR INSERT
   TO anon, authenticated
   WITH CHECK (true);
 
--- Public can read their own subscription status via unsubscribe token (for unsubscribe page)
-CREATE POLICY IF NOT EXISTS "Public can read own subscription by unsubscribe token"
+DROP POLICY IF EXISTS "Public can read own subscription by unsubscribe token" ON public.subscribers;
+CREATE POLICY "Public can read own subscription by unsubscribe token"
   ON public.subscribers FOR SELECT
   TO anon, authenticated
   USING (unsubscribe_token IS NOT NULL);
 
--- Service role manages all
-CREATE POLICY IF NOT EXISTS "Service role manages subscribers"
+DROP POLICY IF EXISTS "Service role manages subscribers" ON public.subscribers;
+CREATE POLICY "Service role manages subscribers"
   ON public.subscribers FOR ALL
   TO service_role
   USING (true)
@@ -281,8 +289,9 @@ ALTER TABLE public.internships
   ADD COLUMN IF NOT EXISTS is_featured BOOLEAN DEFAULT FALSE,
   ADD COLUMN IF NOT EXISTS featured_expires_at TIMESTAMPTZ;
 
-CREATE INDEX IF NOT EXISTS idx_internships_featured ON public.internships(is_featured, featured_expires_at) 
-  WHERE is_featured = TRUE AND featured_expires_at > NOW();
+-- Index without NOW() in predicate (NOW() is not immutable)
+CREATE INDEX IF NOT EXISTS idx_internships_featured ON public.internships(is_featured, featured_expires_at)
+  WHERE is_featured = TRUE;
 
 -- ============================================================
 -- 7. FUNCTION TO EXPIRE FEATURED POSTS
@@ -291,6 +300,8 @@ CREATE INDEX IF NOT EXISTS idx_internships_featured ON public.internships(is_fea
 CREATE OR REPLACE FUNCTION public.expire_featured_posts()
 RETURNS INTEGER
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
 AS $$
 DECLARE
   updated_count INTEGER;
@@ -307,21 +318,34 @@ $$;
 -- 8. GRANTS FOR NEW TABLES
 -- ============================================================
 
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;
+DO $$
+BEGIN
+  GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;
+EXCEPTION WHEN insufficient_privilege THEN
+  NULL;
+END;
+$$;
 
 -- ============================================================
--- VERIFICATION QUERIES
+-- 9. ADD INTERNSHIP VIEWS TABLE (moved after view_tracking for FK)
+-- ============================================================
+
+-- Already created above in section 4
+-- GRANT already handled
+
+-- ============================================================
+-- VERIFICATION QUERIES (run separately to verify)
 -- ============================================================
 
 -- Verify tables exist
-SELECT tablename FROM pg_tables 
-WHERE schemaname = 'public' 
-  AND tablename IN ('rate_limits', 'boost_requests', 'sponsor_banners', 'view_tracking', 'subscribers')
-ORDER BY tablename;
+-- SELECT tablename FROM pg_tables 
+-- WHERE schemaname = 'public' 
+--   AND tablename IN ('rate_limits', 'boost_requests', 'sponsor_banners', 'view_tracking', 'subscribers', 'internship_views')
+-- ORDER BY tablename;
 
 -- Verify RLS policies
-SELECT tablename, policyname, roles, cmd
-FROM pg_policies
-WHERE schemaname = 'public'
-  AND tablename IN ('rate_limits', 'boost_requests', 'sponsor_banners', 'view_tracking', 'subscribers', 'internships')
-ORDER BY tablename, policyname;
+-- SELECT tablename, policyname, roles, cmd
+-- FROM pg_policies
+-- WHERE schemaname = 'public'
+--   AND tablename IN ('rate_limits', 'boost_requests', 'sponsor_banners', 'view_tracking', 'subscribers', 'internship_views', 'internships')
+-- ORDER BY tablename, policyname;
