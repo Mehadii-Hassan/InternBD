@@ -287,7 +287,7 @@ export async function createInternship(formData: FormData) {
   const category = sanitizeText(formData.get("category") as string);
   const location = sanitizeText(formData.get("location") as string);
   const department = sanitizeText(formData.get("department") as string);
-  const paidStatus = sanitizeText(formData.get("paid_status") as string);
+  const paidStatus = sanitizeText(formData.get("is_paid") as string);
   const workMode = sanitizeText(formData.get("work_mode") as string);
   const duration = sanitizeText(formData.get("duration") as string);
   const stipend = sanitizeText(formData.get("stipend") as string);

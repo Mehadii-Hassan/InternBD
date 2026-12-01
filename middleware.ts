@@ -12,10 +12,11 @@ function getClientIp(request: NextRequest): string {
 }
 
 function checkRateLimit(ip: string, limit: number, windowMs: number, request?: NextRequest): { allowed: boolean; remaining: number; resetTime: number } {
-  // Test bypass: allow all requests in test mode with valid bypass token
-  if (process.env.NODE_ENV !== "production" && request) {
+  // Test bypass: allow all requests when TEST_BYPASS_TOKEN is provided and matches
+  const testBypassToken = process.env.TEST_BYPASS_TOKEN;
+  if (testBypassToken && request) {
     const bypassToken = request.headers.get("X-Test-Bypass");
-    if (bypassToken && bypassToken === process.env.TEST_BYPASS_TOKEN) {
+    if (bypassToken && bypassToken === testBypassToken) {
       return { allowed: true, remaining: limit, resetTime: Date.now() + windowMs };
     }
   }

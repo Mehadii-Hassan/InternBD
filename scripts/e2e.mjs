@@ -394,7 +394,7 @@ async function main() {
       await page.fill('input[name="title"]', "E2E Test Internship");
       await page.selectOption('select[name="category"]', "Software/IT");
       await page.selectOption('select[name="location"]', "Dhaka");
-      await page.selectOption('select[name="paid_status"]', "Paid");
+      await page.selectOption('select[name="is_paid"]', "Paid");
       await page.selectOption('select[name="work_mode"]', "On-site");
       await page.selectOption('select[name="duration"]', "3 months");
       await page.fill('input[name="stipend"]', "৳8,000 - ৳12,000");
@@ -658,7 +658,7 @@ async function main() {
           company_email: "featured@e2etest.example.com",
           category: "Software/IT",
           location: "Dhaka",
-          paid_status: "Paid",
+          is_paid: "Paid",
           work_mode: "On-site",
           duration: "3 months",
           stipend: "৳10,000",
@@ -750,7 +750,7 @@ async function main() {
           company_email: "go@e2etest.example.com",
           category: "Software/IT",
           location: "Dhaka",
-          paid_status: "Paid",
+          is_paid: "Paid",
           work_mode: "On-site",
           duration: "3 months",
           stipend: "৳10,000",
