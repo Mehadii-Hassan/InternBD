@@ -2,7 +2,6 @@
 
 import { createRemovalRequest } from "@/lib/actions/internships";
 import { useState } from "react";
-import { useParams } from "next/navigation";
 import { Flag, X } from "lucide-react";
 
 interface ReportFormProps {

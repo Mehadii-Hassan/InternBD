@@ -750,21 +750,23 @@ export async function createBoostRequest(formData: FormData) {
   const companyEmail = formData.get("company_email") as string;
   const amount = parseInt(formData.get("amount") as string) || 0;
 
-  if (!internshipId || !companyName || !companyEmail || !amount) {
+  if (!companyName || !companyEmail || !amount) {
     return { success: false, error: "Required fields missing" };
+  }
+
+  const insertData: Record<string, unknown> = {
+    company_name: companyName,
+    company_email: companyEmail,
+    amount: amount,
+    status: "pending",
+  };
+  if (internshipId) {
+    insertData.internship_id = internshipId;
   }
 
   const { error } = await supabase
     .from("boost_requests")
-    .insert([
-      {
-        internship_id: internshipId,
-        company_name: companyName,
-        company_email: companyEmail,
-        amount: amount,
-        status: "pending",
-      },
-    ]);
+    .insert([insertData]);
 
   if (error) {
     return { success: false, error: error.message };

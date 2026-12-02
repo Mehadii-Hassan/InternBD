@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createInternship } from "@/lib/actions/internships";
+import { CATEGORIES } from "@/lib/types";
 import { Loader2 } from "lucide-react";
 
 const LOCATIONS = ["Dhaka", "Chattogram", "Sylhet", "Rajshahi", "Khulna", "Barisal", "Rangpur", "Mymensingh", "Remote"];
@@ -21,6 +22,7 @@ export function PostForm({ onSuccess }: PostFormProps) {
     title: "",
     company_name: "",
     company_email: "",
+    category: "Software/IT",
     description: "",
     requirements: "",
     responsibilities: "",
@@ -61,6 +63,7 @@ export function PostForm({ onSuccess }: PostFormProps) {
           title: "",
           company_name: "",
           company_email: "",
+          category: "",
           description: "",
           requirements: "",
           responsibilities: "",
@@ -110,6 +113,24 @@ export function PostForm({ onSuccess }: PostFormProps) {
             className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
             placeholder="e.g., Frontend Developer Intern"
           />
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="category" className="text-sm font-medium text-foreground">
+            Category *
+          </label>
+          <select
+            id="category"
+            name="category"
+            value={formData.category}
+            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+            required
+            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+          >
+            {CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
+          </select>
         </div>
 
         <div className="space-y-2">

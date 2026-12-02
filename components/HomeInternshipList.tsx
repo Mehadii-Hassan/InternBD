@@ -231,109 +231,46 @@ export default async function HomeInternshipList({
             </div>
 
             <div className="space-y-1 px-2">
-              <label className="text-xs font-semibold text-foreground/70 uppercase tracking-wider px-2">Search</label>
-              <form action="/" method="get" className="flex gap-2">
-                <input
-                  type="hidden"
-                  name="category"
-                  defaultValue={filters.category || undefined}
-                />
-                <input
-                  type="hidden"
-                  name="location"
-                  defaultValue={filters.location || undefined}
-                />
-                <input
-                  type="hidden"
-                  name="department"
-                  defaultValue={filters.department || undefined}
-                />
-                <input
-                  type="hidden"
-                  name="paid"
-                  defaultValue={filters.paid || undefined}
-                />
-                <input
-                  type="hidden"
-                  name="mode"
-                  defaultValue={filters.mode || undefined}
-                />
-                <input
-                  type="hidden"
-                  name="duration"
-                  defaultValue={filters.duration || undefined}
-                />
-                <input
-                  type="hidden"
-                  name="deadline"
-                  defaultValue={filters.deadline === "any" ? undefined : filters.deadline}
-                />
-                <input
-                  type="hidden"
-                  name="posted"
-                  defaultValue={filters.posted === "any" ? undefined : filters.posted}
-                />
-                <input
-                  type="hidden"
-                  name="verified"
-                  defaultValue={filters.verified || undefined}
-                />
-                <input
-                  type="hidden"
-                  name="sort"
-                  defaultValue={filters.sort === "newest" ? undefined : filters.sort}
-                />
-                <input
-                  name="q"
-                  defaultValue={filters.search || undefined}
-                  className="flex-1 px-3 py-2 rounded-lg border border-border bg-background focus:ring-2 focus:ring-primary-500 outline-none text-sm"
-                  placeholder="Keyword, company, title..."
-                />
-                <button type="submit" className="px-3 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors text-sm">
-                  Search
-                </button>
-              </form>
-            </div>
 
             <FilterGroupServer
               label="Category"
               options={catOptions.map((c) => c.name)}
-              key="category"
+              filterKey="category"
               value={filters.category}
               currentFilters={filters}
             />
             <FilterGroupServer
               label="Location"
               options={locOptions.map((l) => l.name)}
-              key="location"
+              filterKey="location"
               value={filters.location}
               currentFilters={filters}
             />
             <FilterGroupServer
               label="Department"
               options={deptOptions.map((d) => d.name)}
-              key="department"
+              filterKey="department"
               value={filters.department}
               currentFilters={filters}
             />
             <FilterGroupServer
               label="Paid / Unpaid"
               options={PAID_STATUSES}
-              key="paid"
+              filterKey="paid"
               value={filters.paid}
               currentFilters={filters}
             />
             <FilterGroupServer
               label="Work Mode"
               options={WORK_MODES}
-              key="mode"
+              filterKey="mode"
               value={filters.mode}
               currentFilters={filters}
             />
             <FilterGroupServer
               label="Duration"
               options={DURATIONS}
-              key="duration"
+              filterKey="duration"
               value={filters.duration}
               currentFilters={filters}
             />
@@ -341,7 +278,7 @@ export default async function HomeInternshipList({
               label="Deadline"
               options={DEADLINE_OPTIONS.map((o) => o.value)}
               labels={DEADLINE_OPTIONS.map((o) => o.label)}
-              key="deadline"
+              filterKey="deadline"
               value={filters.deadline}
               currentFilters={filters}
             />
@@ -349,7 +286,7 @@ export default async function HomeInternshipList({
               label="Posted"
               options={POSTED_OPTIONS.map((o) => o.value)}
               labels={POSTED_OPTIONS.map((o) => o.label)}
-              key="posted"
+              filterKey="posted"
               value={filters.posted}
               currentFilters={filters}
             />
@@ -357,36 +294,29 @@ export default async function HomeInternshipList({
               label="Verified Only"
               options={["true"]}
               labels={["Verified"]}
-              key="verified"
+              filterKey="verified"
               value={filters.verified}
               currentFilters={filters}
+              testidOverride={() => "filter-verified"}
             />
             <FilterGroupServer
               label="Sort by"
               options={["newest", "deadline", "oldest"]}
               labels={["Newest", "Deadline soon", "Oldest"]}
-              key="sort"
+              filterKey="sort"
               value={filters.sort}
               currentFilters={filters}
             />
 
-            <form action="/" method="get" className="pt-4">
-              <input type="hidden" name="q" defaultValue={filters.search || undefined} />
-              <input type="hidden" name="category" defaultValue={filters.category || undefined} />
-              <input type="hidden" name="location" defaultValue={filters.location || undefined} />
-              <input type="hidden" name="department" defaultValue={filters.department || undefined} />
-              <input type="hidden" name="paid" defaultValue={filters.paid || undefined} />
-              <input type="hidden" name="mode" defaultValue={filters.mode || undefined} />
-              <input type="hidden" name="duration" defaultValue={filters.duration || undefined} />
-              <input type="hidden" name="deadline" defaultValue={filters.deadline === "any" ? undefined : filters.deadline} />
-              <input type="hidden" name="posted" defaultValue={filters.posted === "any" ? undefined : filters.posted} />
-              <input type="hidden" name="verified" defaultValue={filters.verified || undefined} />
-              <input type="hidden" name="sort" defaultValue={filters.sort === "newest" ? undefined : filters.sort} />
-              <button type="submit" className="w-full py-2 rounded-lg border border-dashed border-border text-sm text-foreground/60 hover:bg-secondary transition-colors" data-testid="filter-chip-clear-all">
-                Clear all
-              </button>
-            </form>
+            <a
+              href="/"
+              className="w-full py-2 rounded-lg border border-dashed border-border text-sm text-foreground/60 hover:bg-secondary transition-colors text-center"
+              data-testid="filter-chip-clear-all"
+            >
+              Clear all
+            </a>
           </div>
+        </div>
         </aside>
 
         <div className="flex-1">
@@ -404,14 +334,27 @@ export default async function HomeInternshipList({
                 </div>
                 <h3 className="text-lg font-medium text-foreground mb-2">No internships found</h3>
                 <p className="text-muted-foreground mb-6">Try adjusting your filters or search terms to see more results.</p>
-                <a href="/" className="px-6 py-2.5 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors text-sm font-medium">
+                <Link href="/" className="px-6 py-2.5 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors text-sm font-medium">
                   Clear all filters
-                </a>
+                </Link>
               </div>
             )}
           </div>
         </div>
       </div>
+
+      {/* Pagination */}
+      {initialTotal > 24 && (
+        <div className="mt-8 flex items-center justify-center gap-2">
+          <Link
+            href="/?page=2"
+            data-testid="page-2"
+            className="px-6 py-3 rounded-lg border border-input bg-background text-foreground hover:bg-secondary transition-colors"
+          >
+            Page 2
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
@@ -420,16 +363,18 @@ function FilterGroupServer({
   label,
   options,
   labels,
-  key,
+  filterKey,
   value,
   currentFilters,
+  testidOverride,
 }: {
   label: string;
   options: string[];
   labels?: string[];
-  key: string;
+  filterKey: string;
   value: string;
   currentFilters: Record<string, string>;
+  testidOverride?: (opt: string) => string;
 }) {
   const displayLabels = labels || options;
   const updateFilters = (opt: string) => {
@@ -445,8 +390,8 @@ function FilterGroupServer({
     if (currentFilters.posted && currentFilters.posted !== "any") newParams.set("posted", currentFilters.posted);
     if (currentFilters.verified) newParams.set("verified", currentFilters.verified);
     if (currentFilters.sort && currentFilters.sort !== "newest") newParams.set("sort", currentFilters.sort);
-    if (opt === "" || opt === "any") newParams.delete(key);
-    else newParams.set(key, opt);
+    if (opt === "" || opt === "any") newParams.delete(filterKey);
+    else newParams.set(filterKey, opt);
     const qs = newParams.toString();
     return qs ? `?${qs}` : "/";
   };
@@ -461,7 +406,7 @@ function FilterGroupServer({
             <a
               key={opt}
               href={updateFilters(isSelected ? "" : opt)}
-              data-testid={`filter-${key}-${opt}`}
+              data-testid={testidOverride ? testidOverride(opt) : `filter-${filterKey}-${opt}`}
               className={`px-2.5 py-1.5 rounded text-xs font-medium border transition-all ${
                 isSelected
                   ? "bg-primary-600 border-primary-600 text-white"

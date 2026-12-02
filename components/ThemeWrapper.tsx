@@ -41,15 +41,6 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
   return (
     <NextThemesProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="internbd-theme">
       {!isAdminRoute && <Navbar />}
-      {!isAdminRoute && (
-        <button
-          data-testid="theme-toggle"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          className="fixed top-4 right-4 z-50 p-2 rounded-lg bg-secondary text-foreground hover:bg-secondary/80 transition-colors"
-        >
-          {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-        </button>
-      )}
       <AdSlot />
       <main>{children}</main>
       <Footer />
