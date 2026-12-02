@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Trash2, Check, Clock } from "lucide-react";
-import { getContactMessages, markContactMessageRead, deleteContactMessage } from "@/lib/actions/internships";
+import { Mail } from "lucide-react";
+import { markContactMessageRead, deleteContactMessage } from "@/lib/actions/internships";
 
 interface ContactMessage {
   id: string;
@@ -16,23 +16,8 @@ interface ContactMessage {
 
 export default function ContactMessagesPage() {
   const [messages, setMessages] = useState<ContactMessage[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  async function fetchMessages() {
-    try {
-      const result = await getContactMessages();
-      if (result.error) {
-        setError(result.error);
-      } else {
-        setMessages(result.messages);
-      }
-    } catch (e) {
-      setError("Failed to load messages");
-    } finally {
-      setLoading(false);
-    }
-  }
 
   async function handleMarkAsRead(id: string) {
     const formData = new FormData();

@@ -3,11 +3,6 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
 const FAQS = [
   {
     question: "Is InternBD free to use?",

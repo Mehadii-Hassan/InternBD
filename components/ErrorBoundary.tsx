@@ -1,7 +1,6 @@
 "use client";
 
-import React, { Component, ErrorInfo, ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import React, { ErrorInfo } from "react";
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;

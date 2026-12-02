@@ -35,7 +35,7 @@ export function AdSlot() {
     <div className="bg-card border border-input rounded-xl p-6 my-6">
       <div className="flex items-start gap-3">
         <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground shrink-0">
-          <span className="text-xs font-bold">{ad.title.charAt(0)}</span>
+          <span className="text-xs font-bold">{ad.link_url.charAt(0)}</span>
         </div>
         <div className="flex-1">
           <a
@@ -44,8 +44,8 @@ export function AdSlot() {
             rel="noopener noreferrer"
             className="block"
           >
-            <h3 className="text-sm font-medium text-foreground mb-1">{ad.title}</h3>
-            <p className="text-xs text-muted-foreground">{ad.description || ""}</p>
+            <h3 className="text-sm font-medium text-foreground mb-1">Sponsored</h3>
+            <p className="text-xs text-muted-foreground">{ad.image_url}</p>
           </a>
         </div>
       </div>

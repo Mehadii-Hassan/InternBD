@@ -1,21 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { createInternship } from "@/lib/actions/internships";
 import { CATEGORIES } from "@/lib/types";
 import { Loader2 } from "lucide-react";
 
 const LOCATIONS = ["Dhaka", "Chattogram", "Sylhet", "Rajshahi", "Khulna", "Barisal", "Rangpur", "Mymensingh", "Remote"];
 const DEPARTMENTS = ["Software/IT", "Marketing", "Finance", "HR", "Design", "Data/AI", "Engineering", "Sales", "Operations", "Other"];
-const DURATIONS = ["1-3 months", "3-6 months", "6-12 months", "12+ months"];
+const DURATIONS = ["3 months", "3-6 months", "6-12 months", "12+ months"];
 const PAID_STATUSES = ["Paid", "Unpaid"];
 const WORK_MODES = ["On-site", "Remote", "Hybrid"];
 
-interface PostFormProps {
-  onSuccess?: () => void;
-}
-
-export function PostForm({ onSuccess }: PostFormProps) {
+export function PostForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
@@ -38,7 +33,7 @@ export function PostForm({ onSuccess }: PostFormProps) {
     is_sample: false,
   });
 
-  async function handleSubmit(e: React.MouseEvent<HTMLButtonElement>) {
+  async function handleSubmit() {
     setSubmitting(true);
     setError(null);
 

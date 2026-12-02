@@ -27,7 +27,6 @@ export function DeadlineBadge({ deadline, initialTimeLeft }: DeadlineBadgeProps)
     );
   }
 
-  const isUrgent = timeLeft.days <= 7 && timeLeft.days > 0;
   const isCritical = timeLeft.days <= 3 && timeLeft.days > 0;
 
   return (
@@ -70,7 +69,6 @@ export function DeadlineCountdown({ deadline, initialTimeLeft }: DeadlineCountdo
     );
   }
 
-  const isUrgent = timeLeft.days <= 7 && timeLeft.days > 0;
   const isCritical = timeLeft.days <= 3 && timeLeft.days > 0;
 
   return (

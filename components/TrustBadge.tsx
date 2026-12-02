@@ -1,7 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-
 interface TrustBadgeProps {
   icon?: React.ReactNode;
   title: string;

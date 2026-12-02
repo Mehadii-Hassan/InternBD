@@ -1,0 +1,13 @@
+Failed to compile.
+
+./app/admin/sponsor-banners/page.tsx:270:59
+Type error: Expected 0 arguments, but got 1.
+
+[0m [90m 268 |[39m                     [33m<[39m[33mdiv[39m className[33m=[39m[32m"flex items-center gap-2"[39m[33m>[39m
+ [90m 269 |[39m                       [33m<[39m[33mbutton[39m
+[31m[1m>[22m[39m[90m 270 |[39m                         onClick[33m=[39m{() [33m=>[39m handleToggleActive({ [33m...[39mbanner[33m,[39m is_active[33m:[39m [33m![39mbanner[33m.[39mis_active })}
+ [90m     |[39m                                                           [31m[1m^[22m[39m
+ [90m 271 |[39m                         className[33m=[39m[32m"px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded hover:bg-blue-200"[39m
+ [90m 272 |[39m                       [33m>[39m
+ [90m 273 |[39m                         {banner[33m.[39mis_active [33m?[39m [32m"Deactivate"[39m [33m:[39m [32m"Activate"[39m}[0m
+Next.js build worker exited with code: 1 and signal: null

@@ -4,7 +4,7 @@ import { getPublicInternshipById, incrementApplyClickCount } from "@/lib/actions
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+export async function generateMetadata(): Promise<Metadata> {
   return { title: "Redirecting... | InternBD" };
 }
 

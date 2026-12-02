@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
     const requestFormData = await request.formData();
 
     const company_name = requestFormData.get("company_name") as string;
-    const contact_email = requestFormData.get("contact_email") as string;
+    const company_email = requestFormData.get("company_email") as string;
     const contact_phone = requestFormData.get("contact_phone") as string;
     const listing_url = requestFormData.get("listing_url") as string;
     const amount = requestFormData.get("amount") as string;
@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
     // Create FormData for createBoostRequest
     const boostFormData = new FormData();
     boostFormData.append("company_name", company_name);
-    boostFormData.append("contact_email", contact_email);
+    boostFormData.append("company_email", company_email);
     if (contact_phone) boostFormData.append("contact_phone", contact_phone);
     boostFormData.append("listing_url", listing_url);
     boostFormData.append("amount", amount);

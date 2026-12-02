@@ -36,9 +36,6 @@ interface JobPostingJsonLdProps {
 
 export function JobPostingJsonLd({ 
   title, 
-  companyName, 
-  companyLogo, 
-  location, 
   description, 
   datePosted, 
   validThrough, 

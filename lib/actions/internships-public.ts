@@ -72,7 +72,7 @@ export async function getPublicInternships({
   try {
     const nowISO = new Date().toISOString();
     query = query.or(`is_featured.eq.false,and(is_featured.eq.true,featured_expires_at.gt.${nowISO})`);
-  } catch (e) {
+  } catch {
     // Column doesn't exist (pending.sql not applied), skip featured filtering
   }
 
@@ -125,8 +125,8 @@ export async function getPublicInternships({
     data = result.data || [];
     error = result.error;
     count = result.count;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error) {
@@ -162,8 +162,8 @@ export async function getPublicInternshipById(id: string) {
     const result = await query.single();
     data = result.data;
     error = result.error;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error || !data) {
@@ -192,8 +192,8 @@ export async function getPublicCategoriesWithCounts() {
     const result = await query;
     data = result.data || [];
     error = result.error;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error) {
@@ -230,8 +230,8 @@ export async function getPublicLocationsWithCounts() {
     const result = await query;
     data = result.data || [];
     error = result.error;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error) {
@@ -268,8 +268,8 @@ export async function getPublicDepartmentsWithCounts() {
     const result = await query;
     data = result.data || [];
     error = result.error;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error) {
@@ -306,8 +306,8 @@ export async function getPublicStats() {
     const result = await query;
     total = result.count;
     error = result.error;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error) {
@@ -372,8 +372,8 @@ export async function getPublicRelatedInternships(category: string, location: st
     const result = await query.limit(limit);
     data = result.data || [];
     error = result.error;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error) {
@@ -395,8 +395,8 @@ export async function getPublicCompanies() {
       .eq("status", "approved");
     data = result.data || [];
     error = result.error;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error) {
@@ -436,8 +436,8 @@ export async function getActiveSponsorBanners(position: "listings" | "detail") {
       .limit(1);
     data = result.data || [];
     error = result.error;
-  } catch (e) {
-    error = e;
+  } catch {
+    error = { message: "Unknown error" };
   }
 
   if (error) {

@@ -1,0 +1,72 @@
+   ▲ Next.js 15.5.29
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 5.3min
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/27) ...
+   Generating static pages (6/27) 
+   Generating static pages (13/27) 
+   Generating static pages (20/27) 
+ ✓ Generating static pages (27/27)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                    1.64 kB         155 kB
+├ ○ /_not-found                            173 B         103 kB
+├ ○ /about                                 331 B         139 kB
+├ ƒ /admin/boost-requests                2.24 kB         105 kB
+├ ƒ /admin/contact-messages              2.06 kB         105 kB
+├ ƒ /admin/dashboard                      3.3 kB         110 kB
+├ ƒ /admin/login                          1.4 kB         104 kB
+├ ƒ /admin/moderate                       2.9 kB         109 kB
+├ ƒ /admin/sources                        2.7 kB         106 kB
+├ ƒ /admin/sponsor-banners               3.03 kB         106 kB
+├ ƒ /api/admin/boost-requests/[id]         173 B         103 kB
+├ ƒ /api/admin/login                       173 B         103 kB
+├ ƒ /api/admin/logout                      173 B         103 kB
+├ ƒ /api/boost                             173 B         103 kB
+├ ƒ /api/contact                           173 B         103 kB
+├ ƒ /api/internships                       173 B         103 kB
+├ ƒ /api/internships/filters               173 B         103 kB
+├ ƒ /api/report                            173 B         103 kB
+├ ƒ /api/subscribe                         173 B         103 kB
+├ ○ /categories                            199 B         106 kB
+├ ƒ /categories/[slug]                     199 B         106 kB
+├ ○ /companies                             199 B         106 kB
+├ ƒ /companies/[slug]                      199 B         106 kB
+├ ƒ /company/[slug]                        199 B         106 kB
+├ ○ /contact                             1.49 kB         104 kB
+├ ○ /disclaimer                            173 B         103 kB
+├ ƒ /faq                                 1.52 kB         108 kB
+├ ƒ /for-employers                       1.61 kB         108 kB
+├ ƒ /go/[id]                               173 B         103 kB
+├ ƒ /internship/[id]                     72.3 kB         186 kB
+├ ƒ /internship/[id]/opengraph-image       173 B         103 kB
+├ ƒ /internships                         1.64 kB         155 kB
+├ ○ /locations                             199 B         106 kB
+├ ƒ /locations/[slug]                      199 B         106 kB
+├ ƒ /opengraph-image                       173 B         103 kB
+├ ○ /post                                2.95 kB         109 kB
+├ ○ /privacy                               199 B         106 kB
+├ ○ /report                              1.23 kB         107 kB
+├ ○ /robots.txt                            173 B         103 kB
+├ ○ /safety-tips                           199 B         106 kB
+├ ○ /saved                               1.21 kB         119 kB
+├ ○ /sitemap.xml                           173 B         103 kB
+├ ○ /terms                                 199 B         106 kB
+├ ○ /test                                  173 B         103 kB
+└ ƒ /unsubscribe                           199 B         106 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/1255-b84741b894bb9354.js      46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+  └ other shared chunks (total)          1.99 kB
+
+
+ƒ Middleware                             35.5 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

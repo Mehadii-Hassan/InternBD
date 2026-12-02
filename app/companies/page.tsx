@@ -1,7 +1,6 @@
 
 import { getPublicCompanies } from "@/lib/actions/internships-public";
 import Link from "next/link";
-import { Building2 } from "lucide-react";
 
 export default async function CompaniesPage() {
   const { companies } = await getPublicCompanies();

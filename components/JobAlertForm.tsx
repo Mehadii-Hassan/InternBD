@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, X, Check, Loader2, AlertCircle, Trash2 } from "lucide-react";
-import { subscribeToJobAlerts, unsubscribeFromJobAlerts } from "@/lib/actions/internships-public";
+import { Check, Loader2, AlertCircle } from "lucide-react";
+import { subscribeToJobAlerts } from "@/lib/actions/internships-public";
 
 interface JobAlertFormProps {
   onSuccess?: () => void;

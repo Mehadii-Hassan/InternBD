@@ -1,6 +1,6 @@
 
 import { PostForm } from "@/components/PostForm";
-import { Building2, Mail, ArrowRight, Play } from "lucide-react";
+import { Building2, Play } from "lucide-react";
 import Link from "next/link";
 
 export default function PostPage() {

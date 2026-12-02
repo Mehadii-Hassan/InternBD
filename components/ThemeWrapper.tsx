@@ -2,13 +2,12 @@
 
 import * as React from 'react';
 import { useState, useEffect } from 'react';
-import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
+import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieNotice } from "@/components/CookieNotice";
 import { AdSlot } from "@/components/AdSlot";
 import { CommandPalette } from "@/components/CommandPalette";
-import { Sun, Moon } from "lucide-react";
 
 export default function ThemeWrapper({ children }: { children: React.ReactNode }) {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
@@ -17,7 +16,6 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
     setPathname(window.location.pathname);
   }, []);
   const isAdminRoute = pathname.startsWith("/admin");
-  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, Building2, Link as LinkIcon, X, AlertCircle, FileText, RefreshCw } from "lucide-react";
+import { Search, Link as LinkIcon, AlertCircle, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {

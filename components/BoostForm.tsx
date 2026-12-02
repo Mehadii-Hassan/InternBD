@@ -1,13 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { createBoostRequest } from "@/lib/actions/internships";
 
-interface BoostFormProps {
-  onSuccess?: () => void;
-}
-
-export function BoostForm({ onSuccess }: BoostFormProps) {
+export function BoostForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({

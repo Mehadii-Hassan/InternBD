@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ReportForm } from "@/components/ReportForm";
 
 export default async function ReportPage({ params }: { params: Promise<{ id?: string }> }) {
-  const { id } = await params;
+  const paramsObj = await params || {};
+  const { id } = paramsObj;
 
   if (!id) {
     return (

@@ -4,7 +4,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 import { rateLimit } from "@/lib/actions/rateLimit";
 import { headers } from "next/headers";
 import type { Internship } from "@/lib/types";
-import { sanitizeText, sanitizeHtml, sanitizeEmail, sanitizeUrl, sanitizeNumber } from "@/lib/sanitize";
+import { sanitizeText, sanitizeHtml, sanitizeEmail, sanitizeUrl } from "@/lib/sanitize";
 
 export async function getInternships({
   search,
@@ -932,7 +932,7 @@ export async function getAdSlots() {
   const supabase = createServiceClient();
 
   const { data, error } = await supabase
-    .from("ad_slots")
+    .from("sponsor_banners")
     .select("*")
     .order("created_at", { ascending: false });
 

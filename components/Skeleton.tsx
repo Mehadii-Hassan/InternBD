@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export function Skeleton({ className = "", ...props }: { className?: string; [key: string]: any }) {
-  const [visible, setVisible] = useState(false);
+  const [, setVisible] = useState(false);
 
   useEffect(() => {
     setVisible(true);

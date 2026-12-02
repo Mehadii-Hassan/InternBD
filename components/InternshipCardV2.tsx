@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { VoteWidget } from "@/components/vote/VoteWidget";
-import { MapPin, Clock } from "lucide-react";
 import type { Internship } from "@/lib/types";
 import { cn } from "@/lib/utils";
 

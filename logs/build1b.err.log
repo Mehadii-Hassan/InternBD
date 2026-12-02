@@ -1,0 +1,13 @@
+Failed to compile.
+
+./lib/actions/internships-public.ts:129:13
+Type error: Cannot find name 'e'.
+
+[0m [90m 127 |[39m     count [33m=[39m result[33m.[39mcount[33m;[39m
+ [90m 128 |[39m   } [36mcatch[39m {
+[31m[1m>[22m[39m[90m 129 |[39m     error [33m=[39m e[33m;[39m
+ [90m     |[39m             [31m[1m^[22m[39m
+ [90m 130 |[39m   }
+ [90m 131 |[39m
+ [90m 132 |[39m   [36mif[39m (error) {[0m
+Next.js build worker exited with code: 1 and signal: null

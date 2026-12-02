@@ -1,12 +1,9 @@
 
 import Link from "next/link";
-import { Filter, X, Search as SearchIcon } from "lucide-react";
+import { Filter, Search as SearchIcon } from "lucide-react";
 import { InternshipCardV2 as InternshipCard } from "@/components/InternshipCardV2";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/Skeleton";
 import type { Internship } from "@/lib/types";
 import { CATEGORIES, DEPARTMENTS, LOCATIONS } from "@/data/internships";
-import { getPublicInternships } from "@/lib/actions/internships-public";
 
 const DEADLINE_OPTIONS = [
   { label: "This Week", value: "week" },
@@ -23,12 +20,6 @@ const POSTED_OPTIONS = [
 const PAID_STATUSES = ["Paid", "Unpaid"];
 const WORK_MODES = ["On-site", "Remote", "Hybrid"];
 const DURATIONS = ["1 month", "2 months", "3 months", "6 months", "12 months"];
-
-interface FilterOptions {
-  categories: Array<{ name: string; count: number }>;
-  locations: Array<{ name: string; count: number }>;
-  departments: Array<{ name: string; count: number }>;
-}
 
 export default async function HomeInternshipList({
   initialInternships,
@@ -204,7 +195,7 @@ export default async function HomeInternshipList({
             </span>
           )}
           <a
-            href={updateUrl({})}
+            href="/internships"
             data-testid="filter-chip-clear-all"
             className="ml-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
           >
@@ -308,13 +299,13 @@ export default async function HomeInternshipList({
               currentFilters={filters}
             />
 
-            <a
-              href="/"
+            <Link
+              href="/internships"
               className="w-full py-2 rounded-lg border border-dashed border-border text-sm text-foreground/60 hover:bg-secondary transition-colors text-center"
               data-testid="filter-chip-clear-all"
             >
               Clear all
-            </a>
+            </Link>
           </div>
         </div>
         </aside>

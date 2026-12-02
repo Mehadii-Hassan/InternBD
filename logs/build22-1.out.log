@@ -1,0 +1,193 @@
+   ▲ Next.js 15.5.29
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 7.0min
+   Linting and checking validity of types ...
+
+./app/about/page.tsx
+3:10  Warning: 'Building2' is defined but never used.  @typescript-eslint/no-unused-vars
+3:21  Warning: 'Users' is defined but never used.  @typescript-eslint/no-unused-vars
+3:28  Warning: 'ShieldCheck' is defined but never used.  @typescript-eslint/no-unused-vars
+3:41  Warning: 'Clock' is defined but never used.  @typescript-eslint/no-unused-vars
+3:48  Warning: 'MapPin' is defined but never used.  @typescript-eslint/no-unused-vars
+3:56  Warning: 'Mail' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/admin/boost-requests/page.tsx
+4:10  Warning: 'Check' is defined but never used.  @typescript-eslint/no-unused-vars
+4:17  Warning: 'X' is defined but never used.  @typescript-eslint/no-unused-vars
+4:20  Warning: 'Clock' is defined but never used.  @typescript-eslint/no-unused-vars
+5:48  Warning: 'deleteBoostRequest' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/admin/contact-messages/page.tsx
+4:16  Warning: 'Trash2' is defined but never used.  @typescript-eslint/no-unused-vars
+4:24  Warning: 'Check' is defined but never used.  @typescript-eslint/no-unused-vars
+4:31  Warning: 'Clock' is defined but never used.  @typescript-eslint/no-unused-vars
+22:18  Warning: 'fetchMessages' is defined but never used.  @typescript-eslint/no-unused-vars
+30:14  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/admin/error.tsx
+3:21  Warning: 'Home' is defined but never used.  @typescript-eslint/no-unused-vars
+7:3  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/admin/login/AdminLoginForm.tsx
+7:10  Warning: 'Lock' is defined but never used.  @typescript-eslint/no-unused-vars
+7:16  Warning: 'Mail' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/admin/sponsor-banners/page.tsx
+4:10  Warning: 'Check' is defined but never used.  @typescript-eslint/no-unused-vars
+4:17  Warning: 'X' is defined but never used.  @typescript-eslint/no-unused-vars
+4:20  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+4:26  Warning: 'Trash2' is defined but never used.  @typescript-eslint/no-unused-vars
+4:40  Warning: 'Edit' is defined but never used.  @typescript-eslint/no-unused-vars
+70:31  Warning: 'id' is defined but never used.  @typescript-eslint/no-unused-vars
+80:37  Warning: 'banner' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/categories/error.tsx
+7:3  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/companies/error.tsx
+7:3  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/companies/page.tsx
+4:10  Warning: 'Building2' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/companies/[slug]/page.tsx
+4:21  Warning: 'MapPin' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/global-error.tsx
+7:3  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/go/[id]/page.tsx
+7:42  Warning: 'params' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/internship/[id]/error.tsx
+3:21  Warning: 'Home' is defined but never used.  @typescript-eslint/no-unused-vars
+7:3  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/internship/[id]/page.tsx
+65:9  Warning: 'isUrgent' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+66:9  Warning: 'isCritical' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./app/internships/error.tsx
+7:3  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/locations/error.tsx
+7:3  Warning: 'error' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/page.tsx
+41:7  Warning: 'DEFAULT_FILTER' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+55:10  Warning: 'buildUrl' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/post/page.tsx
+3:21  Warning: 'Mail' is defined but never used.  @typescript-eslint/no-unused-vars
+3:27  Warning: 'ArrowRight' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/BoostForm.tsx
+4:10  Warning: 'createBoostRequest' is defined but never used.  @typescript-eslint/no-unused-vars
+10:29  Warning: 'onSuccess' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/ContactForm.tsx
+4:10  Warning: 'submitContactMessage' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/DeadlineCountdown.tsx
+30:9  Warning: 'isUrgent' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+73:9  Warning: 'isUrgent' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./components/EmptyLoadingError.tsx
+3:18  Warning: 'Building2' is defined but never used.  @typescript-eslint/no-unused-vars
+3:47  Warning: 'X' is defined but never used.  @typescript-eslint/no-unused-vars
+3:63  Warning: 'FileText' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/ErrorBoundary.tsx
+3:17  Warning: 'Component' is defined but never used.  @typescript-eslint/no-unused-vars
+3:39  Warning: 'ReactNode' is defined but never used.  @typescript-eslint/no-unused-vars
+4:10  Warning: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/FAQClient.tsx
+6:11  Warning: 'FAQItem' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/HomeInternshipList.tsx
+3:18  Warning: 'X' is defined but never used.  @typescript-eslint/no-unused-vars
+5:10  Warning: 'Button' is defined but never used.  @typescript-eslint/no-unused-vars
+6:10  Warning: 'Skeleton' is defined but never used.  @typescript-eslint/no-unused-vars
+9:10  Warning: 'getPublicInternships' is defined but never used.  @typescript-eslint/no-unused-vars
+27:11  Warning: 'FilterOptions' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/HowItWorksStep.tsx
+3:10  Warning: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/InternshipCardV2.tsx
+6:10  Warning: 'MapPin' is defined but never used.  @typescript-eslint/no-unused-vars
+6:18  Warning: 'Clock' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/JobAlertForm.tsx
+4:10  Warning: 'Mail' is defined but never used.  @typescript-eslint/no-unused-vars
+4:16  Warning: 'X' is defined but never used.  @typescript-eslint/no-unused-vars
+4:48  Warning: 'Trash2' is defined but never used.  @typescript-eslint/no-unused-vars
+5:32  Warning: 'unsubscribeFromJobAlerts' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/JsonLd.tsx
+39:3  Warning: 'companyName' is defined but never used.  @typescript-eslint/no-unused-vars
+40:3  Warning: 'companyLogo' is defined but never used.  @typescript-eslint/no-unused-vars
+41:3  Warning: 'location' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/PostForm.tsx
+4:10  Warning: 'createInternship' is defined but never used.  @typescript-eslint/no-unused-vars
+18:28  Warning: 'onSuccess' is defined but never used.  @typescript-eslint/no-unused-vars
+41:31  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/ReportForm.tsx
+3:10  Warning: 'createRemovalRequest' is defined but never used.  @typescript-eslint/no-unused-vars
+5:10  Warning: 'Flag' is defined but never used.  @typescript-eslint/no-unused-vars
+5:16  Warning: 'X' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/SavedInternshipsClient.tsx
+45:43  Warning: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/ShareButtons.tsx
+3:32  Warning: 'LinkIcon' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./components/Skeleton.tsx
+6:10  Warning: 'visible' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./components/ThemeWrapper.tsx
+11:10  Warning: 'Sun' is defined but never used.  @typescript-eslint/no-unused-vars
+11:15  Warning: 'Moon' is defined but never used.  @typescript-eslint/no-unused-vars
+20:11  Warning: 'theme' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+20:18  Warning: 'setTheme' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./components/TrustBadge.tsx
+3:10  Warning: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./lib/actions/internships-public.ts
+75:12  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./lib/actions/internships.ts
+7:66  Warning: 'sanitizeNumber' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./lib/csrf.ts
+5:7  Warning: 'CSRF_HEADER_NAME' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/27) ...
+   Generating static pages (1/27) 
+   Generating static pages (6/27) 
+Failed to build /_error: /404 (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /_error: /500 (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /api/admin/logout/route: /api/admin/logout (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /api/admin/login/route: /api/admin/login (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /api/boost/route: /api/boost (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /api/report/route: /api/report (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /api/subscribe/route: /api/subscribe (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /robots.txt/route: /robots.txt (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+   Generating static pages (13/27) 
+   Generating static pages (20/27) 
+Failed to build /terms/page: /terms (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /saved/page: /saved (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /disclaimer/page: /disclaimer (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+Failed to build /page: / (attempt 1 of 3) because it took more than 60 seconds. Retrying again shortly.
+ ✓ Generating static pages (27/27)
+   Finalizing page optimization ...
+   Collecting build traces ...

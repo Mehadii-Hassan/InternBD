@@ -1,0 +1,7 @@
+ ⚠ Using edge runtime on a page currently disables static generation for that page
+[Error: ENOENT: no such file or directory, open 'C:\Users\Mehedi\Desktop\InternBD\.next\server\app\_not-found\page.js.nft.json'] {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Mehedi\\Desktop\\InternBD\\.next\\server\\app\\_not-found\\page.js.nft.json'
+}

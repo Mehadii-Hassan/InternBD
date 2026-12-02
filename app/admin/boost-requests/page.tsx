@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Check, X, Clock, Shield } from "lucide-react";
-import { getBoostRequests, updateBoostRequest, deleteBoostRequest } from "@/lib/actions/admin";
+import { Shield } from "lucide-react";
+import { getBoostRequests, updateBoostRequest } from "@/lib/actions/admin";
 
 interface BoostRequest {
   id: string;

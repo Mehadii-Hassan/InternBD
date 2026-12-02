@@ -1,10 +1,9 @@
 "use client";
 
-import { RefreshCw, Home, Briefcase } from "lucide-react";
+import { RefreshCw, Briefcase } from "lucide-react";
 import Link from "next/link";
 
 export default function Error({
-  error,
   reset,
 }: {
   error: Error & { digest?: string };

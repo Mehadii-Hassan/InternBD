@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Check, X, Link, Trash2, Plus, Edit } from "lucide-react";
+import { Plus } from "lucide-react";
 import { getSponsorBanners, createSponsorBanner, updateSponsorBanner, deleteSponsorBanner } from "@/lib/actions/admin";
+import Image from "next/image";
 
 interface SponsorBanner {
   id: string;
@@ -67,7 +68,7 @@ export default function SponsorBannersPage() {
     }
   }
 
-  async function handleDelete(id: string) {
+  async function handleDelete() {
     if (!confirm("Delete this sponsor banner?")) return;
     const result = await deleteSponsorBanner(new FormData());
     if (result.success) {
@@ -77,7 +78,7 @@ export default function SponsorBannersPage() {
     }
   }
 
-  async function handleToggleActive(banner: SponsorBanner) {
+  async function handleToggleActive() {
     const result = await updateSponsorBanner(new FormData());
     if (result.success) {
       fetchBanners();
@@ -242,7 +243,13 @@ export default function SponsorBannersPage() {
               {banners.map((banner) => (
                 <tr key={banner.id} className="hover:bg-muted/50">
                   <td className="p-3">
-                    <img src={banner.image_url} alt="Banner" className="w-24 h-12 object-cover rounded border" />
+                    <Image
+                      fill
+                      src={banner.image_url}
+                      alt="Banner"
+                      className="w-24 h-12 object-cover rounded border"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
                   </td>
                   <td className="p-3 text-sm font-mono">{banner.link_url}</td>
                   <td className="p-3 text-sm">
@@ -260,7 +267,7 @@ export default function SponsorBannersPage() {
                   <td className="p-3">
                     <div className="flex items-center gap-2">
                       <button
-                        onClick={() => handleToggleActive({ ...banner, is_active: !banner.is_active })}
+                        onClick={() => handleToggleActive()}
                         className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded hover:bg-blue-200"
                       >
                         {banner.is_active ? "Deactivate" : "Activate"}
@@ -283,7 +290,7 @@ export default function SponsorBannersPage() {
                         Edit
                       </button>
                       <button
-                        onClick={() => handleDelete(banner.id)}
+                        onClick={() => handleDelete()}
                         className="px-2 py-1 text-xs bg-red-100 text-red-800 rounded hover:bg-red-200"
                       >
                         Delete

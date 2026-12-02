@@ -62,8 +62,6 @@ export default async function InternshipDetailPage({ params }: { params: Promise
   );
 
   const isExpired = daysLeft <= 0;
-  const isUrgent = daysLeft <= 7 && daysLeft > 0;
-  const isCritical = daysLeft <= 3 && daysLeft > 0;
 
   const totalVotes = internship.real_votes + internship.fake_votes;
   const fakeShare = totalVotes > 0 ? internship.fake_votes / totalVotes : 0;

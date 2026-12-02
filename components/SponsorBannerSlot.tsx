@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { getActiveSponsorBanners } from "@/lib/actions/internships-public";
+import Image from "next/image";
 
 interface SponsorBanner {
   id: string;
@@ -43,10 +44,12 @@ export function SponsorBannerSlot({ position }: SponsorBannerSlotProps) {
         rel="noopener noreferrer"
         className="block relative group"
       >
-        <img
+        <Image
+          fill
           src={banner.image_url}
           alt="Sponsor banner"
           className="w-full h-auto max-h-48 object-cover"
+          sizes="(max-width: 768px) 100vw, 50vw"
         />
         <div className="absolute top-2 right-2 flex gap-1">
           <a

@@ -1,8 +1,6 @@
 "use client";
 
-import { createRemovalRequest } from "@/lib/actions/internships";
 import { useState } from "react";
-import { Flag, X } from "lucide-react";
 
 interface ReportFormProps {
   internshipId: string;

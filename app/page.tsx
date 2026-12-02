@@ -14,55 +14,26 @@ import HomeInternshipList from "@/components/HomeInternshipList";
 
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-  title: "InternBD - Find Your First Internship in Bangladesh",
-  description: "Discover verified internships in Bangladesh for students and fresh graduates. Software, Marketing, Design, Finance, HR, Data/AI and more. Free forever.",
-  openGraph: {
+export async function metadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const category = params.get("category") || "";
+  const location = params.get("location") || "";
+  const descSuffix = category || location
+    ? ` in ${location || category}`
+    : "";
+  return {
     title: "InternBD - Find Your First Internship in Bangladesh",
-    description: "Discover verified internships in Bangladesh for students and fresh graduates.",
-    type: "website",
-  },
-};
-
-interface FilterState {
-  category: string;
-  location: string;
-  department: string;
-  paid: string;
-  mode: string;
-  duration: string;
-  deadline: string;
-  posted: string;
-  verified: string;
-  sort: string;
-  search: string;
-}
-
-const DEFAULT_FILTER: FilterState = {
-  category: "",
-  location: "",
-  department: "",
-  paid: "",
-  mode: "",
-  duration: "",
-  deadline: "any",
-  posted: "any",
-  verified: "",
-  sort: "newest",
-  search: "",
-};
-
-function buildUrl(baseSearch: string, overrides: Partial<FilterState>): string {
-  const params = new URLSearchParams(baseSearch);
-  for (const [key, value] of Object.entries(overrides)) {
-    if (value === undefined || value === "" || value === "any") {
-      params.delete(key);
-    } else {
-      params.set(key, value);
-    }
-  }
-  const qs = params.toString();
-  return qs ? `?${qs}` : "/";
+    description: `Discover verified internships in Bangladesh${descSuffix}. Software, Marketing, Design, Finance, HR, Data/AI and more. Free forever.`,
+    openGraph: {
+      title: "InternBD - Find Your First Internship in Bangladesh",
+      description: "Discover verified internships in Bangladesh for students and fresh graduates.",
+      type: "website",
+    },
+  };
 }
 
 export default async function HomePage({

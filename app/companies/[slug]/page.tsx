@@ -1,7 +1,7 @@
 
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Building2, MapPin, Clock } from "lucide-react";
+import { Building2, Clock } from "lucide-react";
 import { getInternships } from "@/lib/actions/internships";
 
 export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,0 +1,119 @@
+
+=== E2E Tests ===
+PASS: Home page loads
+PASS: Internships page loads
+FAIL: Internships Filtered page loads - page.goto: Timeout 15000ms exceeded.
+Call log:
+[2m  - navigating to "http://localhost:3000/internships?category=Software/IT", waiting until "domcontentloaded"[22m
+
+PASS: Post page loads
+PASS: About page loads
+PASS: Contact page loads
+PASS: Privacy page loads
+PASS: Terms page loads
+PASS: Disclaimer page loads
+PASS: FAQ page loads
+PASS: For Employers page loads
+PASS: Safety Tips page loads
+PASS: Companies page loads
+PASS: Categories page loads
+PASS: Locations page loads
+PASS: Admin Login page loads
+FAIL: Report page loads - Report: console errors: Error: An error occurred in the Server Components render. The specific message is omitted in production builds to avoid leaking sensitive details. A digest property is included on this error instance which may provide additional details about the nature of the error.
+PASS: Saved page loads
+PASS: 404 page returns 404
+PASS: Home search sends to /internships with filters
+PASS: Category filter changes results and URL
+PASS: Location filter changes results and URL
+PASS: Paid filter changes results and URL
+PASS: Department filter changes results and URL
+PASS: Work mode filter changes results and URL
+PASS: Duration filter changes results and URL
+PASS: Deadline filter changes results and URL
+PASS: Posted filter changes results and URL
+PASS: Verified only filter changes results and URL
+FAIL: Clear-all removes all filters - Clear-all did not remove filters
+PASS: Pagination works
+PASS: Bookmark and saved page works
+PASS: Vote Real and Fake from separate contexts
+FAIL: Full post→approve→verify→delete flow - page.selectOption: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('select[name="duration"]')[22m
+[2m    - locator resolved to <select required="" id="duration" name="duration" class="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none">…</select>[22m
+[2m  - attempting select option action[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - did not find some options[22m
+[2m    - retrying select option action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible and enabled[22m
+[2m      - did not find some options[22m
+[2m    - retrying select option action[22m
+[2m      - waiting 100ms[22m
+[2m    28 × waiting for element to be visible and enabled[22m
+[2m       - did not find some options[22m
+[2m     - retrying select option action[22m
+[2m       - waiting 500ms[22m
+
+FAIL: Admin wrong password shows error - page.fill: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('input[type="password"]')[22m
+
+PASS: Admin dashboard redirects without login
+PASS: Admin logout works
+PASS: Dark mode toggle works and persists
+PASS: Exactly one footer on pages
+FAIL: Boost request submission works - Boost request API failed: {"error":"Required fields missing"}
+PASS: Featured posts pinned at top and auto-expire
+FAIL: Sponsor banner appears when active and hidden when inactive - Active sponsor banner not visible on listings page
+PASS: /go/[id] redirect counts apply clicks
+FAIL: Job alert subscribe and unsubscribe works - Subscribe API failed: {"success":false,"error":"Failed to process subscription"}
+
+=== SUMMARY ===
+| Test | Status |
+|------|--------|
+| Home page loads | PASS |
+| Internships page loads | PASS |
+| Internships Filtered page loads | FAIL |
+| Post page loads | PASS |
+| About page loads | PASS |
+| Contact page loads | PASS |
+| Privacy page loads | PASS |
+| Terms page loads | PASS |
+| Disclaimer page loads | PASS |
+| FAQ page loads | PASS |
+| For Employers page loads | PASS |
+| Safety Tips page loads | PASS |
+| Companies page loads | PASS |
+| Categories page loads | PASS |
+| Locations page loads | PASS |
+| Admin Login page loads | PASS |
+| Report page loads | FAIL |
+| Saved page loads | PASS |
+| 404 page returns 404 | PASS |
+| Home search sends to /internships with filters | PASS |
+| Category filter changes results and URL | PASS |
+| Location filter changes results and URL | PASS |
+| Paid filter changes results and URL | PASS |
+| Department filter changes results and URL | PASS |
+| Work mode filter changes results and URL | PASS |
+| Duration filter changes results and URL | PASS |
+| Deadline filter changes results and URL | PASS |
+| Posted filter changes results and URL | PASS |
+| Verified only filter changes results and URL | PASS |
+| Clear-all removes all filters | FAIL |
+| Pagination works | PASS |
+| Bookmark and saved page works | PASS |
+| Vote Real and Fake from separate contexts | PASS |
+| Full post→approve→verify→delete flow | FAIL |
+| Admin wrong password shows error | FAIL |
+| Admin dashboard redirects without login | PASS |
+| Admin logout works | PASS |
+| Dark mode toggle works and persists | PASS |
+| Exactly one footer on pages | PASS |
+| Boost request submission works | FAIL |
+| Featured posts pinned at top and auto-expire | PASS |
+| Sponsor banner appears when active and hidden when inactive | FAIL |
+| /go/[id] redirect counts apply clicks | PASS |
+| Job alert subscribe and unsubscribe works | FAIL |
+
+36 passed, 8 failed, 44 total

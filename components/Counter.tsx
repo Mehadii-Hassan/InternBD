@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { LazyMotion, m, domAnimation } from "framer-motion";
 import { useEffect, useState } from "react";
 
 interface CounterProps {
@@ -32,13 +32,13 @@ export function Counter({ value, label, suffix = "" }: CounterProps) {
   }, [value]);
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
       <div className="text-2xl font-bold text-inter text-foreground">{displayValue}{suffix}</div>
       <div className="text-xs text-muted-foreground uppercase tracking-wider">{label}</div>
-    </motion.div>
+    </m.div>
   );
 }

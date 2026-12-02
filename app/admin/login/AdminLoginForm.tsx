@@ -4,7 +4,6 @@ export const dynamic = 'force-dynamic';
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, Mail } from "lucide-react";
 
 interface AdminLoginFormProps {
   csrfToken: string;
