@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 
 interface TrustBadgeProps {
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   title: string;
   desc: string;
 }

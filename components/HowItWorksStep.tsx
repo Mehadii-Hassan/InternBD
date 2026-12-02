@@ -6,7 +6,7 @@ interface HowItWorksStepProps {
   number: number;
   title: string;
   desc: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
 }
 
 export function HowItWorksStep({ number, title, desc, icon }: HowItWorksStepProps) {

@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { Hind_Siliguri } from "next/font/google";
 import ThemeWrapper from "@/components/ThemeWrapper";
 import { CookieBanner } from "@/components/CookieBanner";
 import "@/app/globals.css";
@@ -10,13 +8,6 @@ import { validateEnv } from "@/lib/env-validation";
 if (process.env.NODE_ENV === "production") {
   validateEnv();
 }
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["300", "400", "500", "600", "700"] });
-const hindSiliguri = Hind_Siliguri({
-  subsets: ["latin", "bengali"],
-  variable: "--font-hind-siliguri",
-  weight: ["300", "400", "500", "600", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://internbd.com"),
@@ -34,8 +25,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
-      <body className={`${hindSiliguri.variable} font-sans antialiased`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className="font-sans antialiased">
         <ThemeWrapper>{children}</ThemeWrapper>
         <CookieBanner />
         <script
@@ -48,11 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 "name": "InternBD",
                 "url": "https://internbd.com",
                 "logo": "https://internbd.com/images/og-image.png",
-                "sameAs": [
-                  "https://facebook.com/internbd",
-                  "https://linkedin.com/company/internbd",
-                  "https://twitter.com/internbd",
-                ],
+                "sameAs": [],
                 "description": "Bangladesh's trusted platform for discovering verified internships.",
                 "contactPoint": {
                   "@type": "ContactPoint",

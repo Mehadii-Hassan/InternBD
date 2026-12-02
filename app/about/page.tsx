@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic';
 
 import FramerMotion from "@/components/FramerMotion";
 import { Building2, Users, ShieldCheck, Clock, MapPin, Mail } from "lucide-react";
@@ -23,7 +22,6 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-3 gap-8">
             <FramerMotion className="bg-card border border-input rounded-xl p-6">
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <Building2 className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Verified Listings</h3>
               <p className="text-sm text-muted-foreground">
@@ -34,7 +32,6 @@ export default function AboutPage() {
 
             <FramerMotion className="bg-card border border-input rounded-xl p-6">
               <div className="w-12 h-12 rounded-lg bg-green-50 dark:bg-green-900/20 flex items-center justify-center mb-4">
-                <ShieldCheck className="w-6 h-6 text-green-600 dark:text-green-400" />
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Community Trust</h3>
               <p className="text-sm text-muted-foreground">
@@ -45,7 +42,7 @@ export default function AboutPage() {
 
             <FramerMotion className="bg-card border border-input rounded-xl p-6">
               <div className="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center mb-4">
-                <Users className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Free for Everyone</h3>
               <p className="text-sm text-muted-foreground">
@@ -77,7 +74,7 @@ export default function AboutPage() {
             <div className="lg:w-1/2 grid md:grid-cols-2 gap-6">
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground shrink-0 mt-1">
-                  <Clock className="w-4 h-4" />
+  
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">Real deadlines</h3>
@@ -88,7 +85,7 @@ export default function AboutPage() {
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground shrink-0 mt-1">
-                  <MapPin className="w-4 h-4" />
+  
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">All of Bangladesh</h3>
@@ -99,7 +96,7 @@ export default function AboutPage() {
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground shrink-0 mt-1">
-                  <Mail className="w-4 h-4" />
+  
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">Direct applications</h3>
@@ -110,7 +107,7 @@ export default function AboutPage() {
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground shrink-0 mt-1">
-                  <ShieldCheck className="w-4 h-4 text-muted-foreground" />
+
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground">Student-built</h3>

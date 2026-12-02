@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic';
 
 import Link from "next/link";
 import { getInternships } from "@/lib/actions/internships";

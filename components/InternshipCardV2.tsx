@@ -106,9 +106,9 @@ export function InternshipCardV2({ internship }: InternshipCardV2Props) {
         <Link href={`/internship/${internship.id}`} className="block">
           <h3 className="font-semibold text-foreground text-bangla line-clamp-2 mb-2 text-sm group-hover:text-primary transition-colors">{internship.title}</h3>
           <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3 flex-wrap">
-            <span className="flex items-center gap-1"><MapPin className="w-3 h-3 shrink-0" /><span>{internship.location}</span></span>
+            <span className="flex items-center gap-1"><span>{internship.location}</span></span>
             {internship.department && (<><span className="w-px h-3 bg-border mx-1" /><span className="flex items-center gap-1"><span className="w-3 h-3" /><span>{internship.department}</span></span></>)}
-            <span className="flex items-center gap-1"><Clock className="w-3 h-3 shrink-0" /><span>{internship.duration}</span></span>
+            <span className="flex items-center gap-1"><span>{internship.duration}</span></span>
           </div>
         </Link>
 

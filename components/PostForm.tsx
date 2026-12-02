@@ -1,7 +1,5 @@
 "use client";
 
-export const dynamic = 'force-dynamic';
-
 import { useState } from "react";
 import { createInternship } from "@/lib/actions/internships";
 import { Loader2 } from "lucide-react";
@@ -22,6 +20,7 @@ export function PostForm({ onSuccess }: PostFormProps) {
   const [formData, setFormData] = useState({
     title: "",
     company_name: "",
+    company_email: "",
     description: "",
     requirements: "",
     responsibilities: "",
@@ -41,15 +40,17 @@ export function PostForm({ onSuccess }: PostFormProps) {
     setSubmitting(true);
     setError(null);
 
-    const formData = new FormData();
+    const payload = new FormData();
     Object.entries(formData).forEach(([key, value]) => {
-      formData.append(key, value);
+      if (value !== undefined && value !== null) {
+        payload.append(key, String(value));
+      }
     });
 
     try {
       const res = await fetch("/api/internships", {
         method: "POST",
-        body: formData,
+        body: payload,
       });
       const result = await res.json();
 
@@ -59,6 +60,7 @@ export function PostForm({ onSuccess }: PostFormProps) {
         setFormData({
           title: "",
           company_name: "",
+          company_email: "",
           description: "",
           requirements: "",
           responsibilities: "",
@@ -122,6 +124,22 @@ export function PostForm({ onSuccess }: PostFormProps) {
             onChange={(e) => setFormData({ ...formData, company_name: e.target.value })}
             required
             className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="company_email" className="text-sm font-medium text-foreground">
+            Company Email *
+          </label>
+          <input
+            id="company_email"
+            name="company_email"
+            type="email"
+            value={formData.company_email}
+            onChange={(e) => setFormData({ ...formData, company_email: e.target.value })}
+            required
+            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            placeholder="hr@company.com"
           />
         </div>
 

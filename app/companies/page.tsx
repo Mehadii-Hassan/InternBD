@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic';
 
 import { getPublicCompanies } from "@/lib/actions/internships-public";
 import Link from "next/link";
@@ -21,7 +20,7 @@ export default async function CompaniesPage() {
             href="/post"
             className="flex items-center gap-2 px-4 py-2 rounded-lg border border-input bg-background text-sm font-medium text-foreground hover:bg-secondary transition-colors"
           >
-            <Building2 className="w-4 h-4" /> Post Free
+            Post Free
           </Link>
         </div>
 

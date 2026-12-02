@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { unsubscribeFromJobAlerts } from "@/lib/actions/internships-public";
 
-export const dynamic = 'force-dynamic';
 
 interface UnsubscribePageProps {
   searchParams: Promise<{ token: string }>;

@@ -9,7 +9,6 @@ interface ShareButtonsProps {
 
 export function ShareButtons({ url, title }: ShareButtonsProps) {
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(title + " " + url)}`;
-  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
 
   function copyLink() {
     navigator.clipboard.writeText(url);
@@ -28,14 +27,6 @@ export function ShareButtons({ url, title }: ShareButtonsProps) {
         className="flex items-center gap-2 px-3 py-2 rounded-lg bg-green-700 text-white text-sm font-medium hover:bg-green-800 transition-colors"
       >
         <Share2 className="w-4 h-4" /> WhatsApp
-      </a>
-      <a
-        href={facebookUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-800 text-white text-sm font-medium hover:bg-blue-900 transition-colors"
-      >
-        <Share2 className="w-4 h-4" /> Facebook
       </a>
       <button
         onClick={copyLink}

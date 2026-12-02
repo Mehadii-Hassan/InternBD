@@ -117,10 +117,20 @@ export async function getPublicInternships({
   const from = (page - 1) * limit;
   const to = from + limit - 1;
 
-  const { data, error, count } = await query.range(from, to);
+  let data: any[] = [];
+  let error: any = null;
+  let count: number | null = null;
+  try {
+    const result = await query.range(from, to);
+    data = result.data || [];
+    error = result.error;
+    count = result.count;
+  } catch (e) {
+    error = e;
+  }
 
   if (error) {
-    return { internships: [], total: 0, page: 1, totalPages: 0, error: error.message };
+    return { internships: [], total: 0, page: 1, totalPages: 0, error: error?.message || "Network error" };
   }
 
   return {
@@ -146,7 +156,15 @@ export async function getPublicInternshipById(id: string) {
     query = query.eq("is_sample", false);
   }
 
-  const { data, error } = await query.single();
+  let data: any = null;
+  let error: any = null;
+  try {
+    const result = await query.single();
+    data = result.data;
+    error = result.error;
+  } catch (e) {
+    error = e;
+  }
 
   if (error || !data) {
     return { internship: null, error: error?.message || "Not found" };
@@ -168,14 +186,22 @@ export async function getPublicCategoriesWithCounts() {
     query = query.eq("is_sample", false);
   }
 
-  const { data, error } = await query;
+  let data: any[] = [];
+  let error: any = null;
+  try {
+    const result = await query;
+    data = result.data || [];
+    error = result.error;
+  } catch (e) {
+    error = e;
+  }
 
   if (error) {
     return [];
   }
 
   const counts: Record<string, number> = {};
-  for (const row of data || []) {
+  for (const row of data) {
     const v = row.category;
     if (v) counts[v] = (counts[v] || 0) + 1;
   }
@@ -198,14 +224,22 @@ export async function getPublicLocationsWithCounts() {
     query = query.eq("is_sample", false);
   }
 
-  const { data, error } = await query;
+  let data: any[] = [];
+  let error: any = null;
+  try {
+    const result = await query;
+    data = result.data || [];
+    error = result.error;
+  } catch (e) {
+    error = e;
+  }
 
   if (error) {
     return [];
   }
 
   const counts: Record<string, number> = {};
-  for (const row of data || []) {
+  for (const row of data) {
     const v = row.location;
     if (v) counts[v] = (counts[v] || 0) + 1;
   }
@@ -228,14 +262,22 @@ export async function getPublicDepartmentsWithCounts() {
     query = query.eq("is_sample", false);
   }
 
-  const { data, error } = await query;
+  let data: any[] = [];
+  let error: any = null;
+  try {
+    const result = await query;
+    data = result.data || [];
+    error = result.error;
+  } catch (e) {
+    error = e;
+  }
 
   if (error) {
     return [];
   }
 
   const counts: Record<string, number> = {};
-  for (const row of data || []) {
+  for (const row of data) {
     const v = row.department;
     if (v) counts[v] = (counts[v] || 0) + 1;
   }
@@ -258,18 +300,36 @@ export async function getPublicStats() {
     query = query.eq("is_sample", false);
   }
 
-  const { count: total, error } = await query;
+  let total: number | null = null;
+  let error: any = null;
+  try {
+    const result = await query;
+    total = result.count;
+    error = result.error;
+  } catch (e) {
+    error = e;
+  }
 
   if (error) {
     return { total: 0, byCategory: [], byLocation: [], byDepartment: [] };
   }
 
   // Get counts by category, location, department
-  const [{ data: byCat }, { data: byLoc }, { data: byDept }] = await Promise.all([
-    supabase.from("internships").select("category").eq("status", "approved"),
-    supabase.from("internships").select("location").eq("status", "approved"),
-    supabase.from("internships").select("department").eq("status", "approved"),
-  ]);
+  let byCat: any[] = [];
+  let byLoc: any[] = [];
+  let byDept: any[] = [];
+  try {
+    const results = await Promise.all([
+      supabase.from("internships").select("category").eq("status", "approved"),
+      supabase.from("internships").select("location").eq("status", "approved"),
+      supabase.from("internships").select("department").eq("status", "approved"),
+    ]);
+    byCat = results[0].data || [];
+    byLoc = results[1].data || [];
+    byDept = results[2].data || [];
+  } catch {
+    // ignore
+  }
 
   const countBy = (arr: any[], field: string) => {
     const counts: Record<string, number> = {};
@@ -284,9 +344,9 @@ export async function getPublicStats() {
 
   return {
     total: total || 0,
-    byCategory: countBy(byCat || [], "category"),
-    byLocation: countBy(byLoc || [], "location"),
-    byDepartment: countBy(byDept || [], "department"),
+    byCategory: countBy(byCat, "category"),
+    byLocation: countBy(byLoc, "location"),
+    byDepartment: countBy(byDept, "department"),
   };
 }
 
@@ -306,7 +366,15 @@ export async function getPublicRelatedInternships(category: string, location: st
 
   query = query.or(`category.eq.${category},location.eq.${location}`);
 
-  const { data, error } = await query.limit(limit);
+  let data: any[] = [];
+  let error: any = null;
+  try {
+    const result = await query.limit(limit);
+    data = result.data || [];
+    error = result.error;
+  } catch (e) {
+    error = e;
+  }
 
   if (error) {
     return [];
@@ -318,10 +386,18 @@ export async function getPublicRelatedInternships(category: string, location: st
 export async function getPublicCompanies() {
   const supabase = createPublicClient();
 
-  const { data, error } = await supabase
-    .from("internships")
-    .select("company_name")
-    .eq("status", "approved");
+  let data: any[] = [];
+  let error: any = null;
+  try {
+    const result = await supabase
+      .from("internships")
+      .select("company_name")
+      .eq("status", "approved");
+    data = result.data || [];
+    error = result.error;
+  } catch (e) {
+    error = e;
+  }
 
   if (error) {
     return { companies: [], error: error.message };
@@ -346,15 +422,23 @@ export async function getActiveSponsorBanners(position: "listings" | "detail") {
 
   const now = new Date().toISOString();
 
-  const { data, error } = await supabase
-    .from("sponsor_banners")
-    .select("*")
-    .eq("is_active", true)
-    .lte("start_date", now)
-    .gte("end_date", now)
-    .or(`position.eq.${position},position.eq.both`)
-    .order("created_at", { ascending: false })
-    .limit(1);
+  let data: any[] = [];
+  let error: any = null;
+  try {
+    const result = await supabase
+      .from("sponsor_banners")
+      .select("*")
+      .eq("is_active", true)
+      .lte("start_date", now)
+      .gte("end_date", now)
+      .or(`position.eq.${position},position.eq.both`)
+      .order("created_at", { ascending: false })
+      .limit(1);
+    data = result.data || [];
+    error = result.error;
+  } catch (e) {
+    error = e;
+  }
 
   if (error) {
     return { banner: null, error: error.message };

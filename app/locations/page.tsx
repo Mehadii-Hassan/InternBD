@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic';
 
 import { getPublicLocationsWithCounts } from "@/lib/actions/internships-public";
 import Link from "next/link";

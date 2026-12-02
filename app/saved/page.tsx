@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic';
 
 import { SavedInternshipsClient } from "@/components/SavedInternshipsClient";
 import { getSavedIds } from "@/lib/storage";

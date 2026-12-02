@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Briefcase } from "lucide-react";
+import BackButton from "@/components/BackButton";
 
 export default function NotFound() {
   return (
@@ -13,9 +14,7 @@ export default function NotFound() {
         <h2 className="text-2xl font-bold text-foreground mb-2">Internship not found</h2>
         <p className="text-muted-foreground mb-6">Sorry, this internship doesn't exist or has been removed.</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <button onClick={() => window.history.back()} className="px-4 py-2 border border-input bg-background text-foreground rounded-md hover:bg-secondary transition-colors">
-            Go back
-          </button>
+          <BackButton />
           <Link href="/internships" className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
             <Briefcase className="w-4 h-4 mr-2" /> Browse all internships
           </Link>

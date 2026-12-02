@@ -2,18 +2,22 @@
 
 import * as React from 'react';
 import { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import { ThemeProvider as NextThemesProvider } from "next-themes";
+import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieNotice } from "@/components/CookieNotice";
 import { AdSlot } from "@/components/AdSlot";
 import { CommandPalette } from "@/components/CommandPalette";
+import { Sun, Moon } from "lucide-react";
 
 export default function ThemeWrapper({ children }: { children: React.ReactNode }) {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const pathname = usePathname();
-  const isAdminRoute = pathname?.startsWith('/admin');
+  const [pathname, setPathname] = useState<string>("");
+  useEffect(() => {
+    setPathname(window.location.pathname);
+  }, []);
+  const isAdminRoute = pathname.startsWith("/admin");
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,6 +41,15 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
   return (
     <NextThemesProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="internbd-theme">
       {!isAdminRoute && <Navbar />}
+      {!isAdminRoute && (
+        <button
+          data-testid="theme-toggle"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          className="fixed top-4 right-4 z-50 p-2 rounded-lg bg-secondary text-foreground hover:bg-secondary/80 transition-colors"
+        >
+          {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+        </button>
+      )}
       <AdSlot />
       <main>{children}</main>
       <Footer />

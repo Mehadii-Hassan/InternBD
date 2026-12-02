@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic';
 
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -72,7 +71,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
                 </h3>
                 <p className="text-sm text-muted-foreground mb-3">{internship.location}</p>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground mb-auto">
-                  <MapPin className="w-3 h-3 shrink-0" />
+                  <span>{internship.location}</span>
                   <span>{internship.location}</span>
                 </div>
                 <div className="flex items-center justify-between">

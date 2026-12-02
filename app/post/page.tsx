@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic';
 
 import { PostForm } from "@/components/PostForm";
 import { Building2, Mail, ArrowRight, Play } from "lucide-react";

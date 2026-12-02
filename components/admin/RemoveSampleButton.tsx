@@ -4,8 +4,6 @@ import React from "react";
 import { removeAllSampleData } from "@/lib/actions/internships";
 import { Trash2 } from "lucide-react";
 
-export const dynamic = 'force-dynamic';
-
 export function RemoveSampleButton({ total }: { total: number }) {
   const [removing, setRemoving] = React.useState(false);
   const [confirmRemove, setConfirmRemove] = React.useState(false);

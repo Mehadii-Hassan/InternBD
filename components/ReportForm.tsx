@@ -1,7 +1,5 @@
 "use client";
 
-export const dynamic = 'force-dynamic';
-
 import { createRemovalRequest } from "@/lib/actions/internships";
 import { useState } from "react";
 import { useParams } from "next/navigation";

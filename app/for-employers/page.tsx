@@ -57,7 +57,7 @@ export default function ForEmployersPage() {
             Feature Your Internship
           </h2>
           <p className="text-primary-foreground/80 text-center mb-8 max-w-2xl mx-auto">
-            Boost your listing for as low as ৳500/month. Payment via bKash, Nagad, or Bank Transfer.
+            Boost your listing for as low as ৳500/month. Payment via bKash ({process.env.BKASH_NUMBER}), Nagad ({process.env.NAGAD_NUMBER}), or Bank Transfer.
             Featured listings get priority placement and a "Featured" badge.
           </p>
           <BoostForm />

@@ -84,16 +84,16 @@ export function Navbar() {
         {open && (
           <div className="lg:hidden bg-card border-b border-border absolute top-full left-0 right-0 z-40 animate-slide-up">
             <div className="px-4 py-4 space-y-3">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block px-4 py-2 rounded-lg hover:bg-secondary hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="block px-4 py-2 rounded-lg hover:bg-secondary hover:text-primary transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
             </div>
           </div>
         )}
