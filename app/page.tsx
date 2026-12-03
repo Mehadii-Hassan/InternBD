@@ -1,4 +1,3 @@
-
 import { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -6,7 +5,7 @@ import { Counter } from "@/components/Counter";
 import { AdSlot } from "@/components/AdSlot";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { LOCATIONS, DEPARTMENTS } from "@/data/internships";
+import { CATEGORIES, LOCATIONS } from "@/data/internships";
 import { getPublicInternships, getPublicCategoriesWithCounts, getPublicLocationsWithCounts, getPublicDepartmentsWithCounts, getPublicStats } from "@/lib/actions/internships-public";
 import type { Internship } from "@/lib/types";
 import { HowItWorksStep } from "@/components/HowItWorksStep";
@@ -14,33 +13,17 @@ import HomeInternshipList from "@/components/HomeInternshipList";
 
 export const revalidate = 600;
 
-export async function metadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}): Promise<Metadata> {
-  const params = await searchParams;
-  const category = params.get("category") || "";
-  const location = params.get("location") || "";
-  const descSuffix = category || location
-    ? ` in ${location || category}`
-    : "";
-  return {
+export const metadata: Metadata = {
+  title: "InternBD - Find Your First Internship in Bangladesh",
+  description: "Discover verified internships in Bangladesh for students and fresh graduates. Software, Marketing, Design, Finance, HR, Data/AI and more. Free forever.",
+  openGraph: {
     title: "InternBD - Find Your First Internship in Bangladesh",
-    description: `Discover verified internships in Bangladesh${descSuffix}. Software, Marketing, Design, Finance, HR, Data/AI and more. Free forever.`,
-    openGraph: {
-      title: "InternBD - Find Your First Internship in Bangladesh",
-      description: "Discover verified internships in Bangladesh for students and fresh graduates.",
-      type: "website",
-    },
-  };
-}
+    description: "Discover verified internships in Bangladesh for students and fresh graduates.",
+    type: "website",
+  },
+};
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}) {
+export default async function HomePage() {
   const [stats, internshipsResult, categoriesWithCounts, locationsWithCounts, departmentsWithCounts] = await Promise.all([
     getPublicStats(),
     getPublicInternships({ limit: 24, sort: "newest" }),
@@ -85,16 +68,16 @@ export default async function HomePage({
                   className="w-full pl-10 pr-4 py-3 rounded-md border-transparent bg-transparent focus:ring-2 focus-ring-primary outline-none text-foreground placeholder-text-muted-foreground"
                 />
               </div>
+              <select name="category" aria-label="Filter by category" className="px-4 py-3 rounded-md border border-input bg-background text-foreground outline-none focus:ring-2 focus-ring-primary sm:w-48">
+                <option value="">All Categories</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
               <select name="location" aria-label="Filter by location" className="px-4 py-3 rounded-md border border-input bg-background text-foreground outline-none focus:ring-2 focus-ring-primary sm:w-48">
                 <option value="">All Locations</option>
                 {LOCATIONS.map((l) => (
                   <option key={l} value={l}>{l}</option>
-                ))}
-              </select>
-              <select name="department" aria-label="Filter by department" className="px-4 py-3 rounded-md border border-input bg-background text-foreground outline-none focus:ring-2 focus-ring-primary sm:w-48">
-                <option value="">All Departments</option>
-                {DEPARTMENTS.map((d) => (
-                  <option key={d} value={d}>{d}</option>
                 ))}
               </select>
               <Button type="submit" className="px-6 py-3 whitespace-nowrap bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
@@ -121,7 +104,7 @@ export default async function HomePage({
         categories={categoriesWithCounts}
         locations={locationsWithCounts}
         departments={departmentsWithCounts}
-        searchParams={searchParams}
+        searchParams={Promise.resolve({})}
       />
 
       {/* How it works */}

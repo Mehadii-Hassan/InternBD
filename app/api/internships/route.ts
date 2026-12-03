@@ -1,6 +1,7 @@
 import { createPublicClient } from "@/lib/supabase/public";
 import type { Internship } from "@/lib/types";
 import { NextResponse } from "next/server";
+import { createInternship } from "@/lib/actions/internships";
 
 const PAGE_SIZE = 24;
 
@@ -106,4 +107,14 @@ export async function GET(request: Request) {
       },
     }
   );
+}
+
+export async function POST(request: Request) {
+  try {
+    const formData = await request.formData();
+    const result = await createInternship(formData);
+    return NextResponse.json(result);
+  } catch (error: unknown) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Failed to create internship" }, { status: 500 });
+  }
 }

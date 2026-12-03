@@ -38,3 +38,9 @@ test-results/
 
 # Screenshots
 screenshots/
+
+# Logs
+logs/
+
+# Reports
+reports/

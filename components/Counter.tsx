@@ -1,6 +1,6 @@
 "use client";
 
-import { LazyMotion, m, domAnimation } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 
 interface CounterProps {

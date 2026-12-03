@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     const transaction_id = requestFormData.get("transaction_id") as string;
 
     // Validate required fields
-    if (!company_name || !contact_email || !listing_url || !amount || !payment_method || !transaction_id) {
+    if (!company_name || !company_email || !listing_url || !amount || !payment_method || !transaction_id) {
       return NextResponse.json(
         { error: "All required fields must be filled" },
         { status: 400 }
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
 
     // Validate email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(contact_email)) {
+    if (!emailRegex.test(company_email)) {
       return NextResponse.json(
         { error: "Invalid email format" },
         { status: 400 }

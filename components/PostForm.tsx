@@ -21,6 +21,7 @@ export function PostForm() {
     description: "",
     requirements: "",
     responsibilities: "",
+    how_to_apply: "",
     location: "Dhaka",
     department: "Software/IT",
     duration: "3-6 months",
@@ -62,6 +63,7 @@ export function PostForm() {
           description: "",
           requirements: "",
           responsibilities: "",
+          how_to_apply: "",
           location: "Dhaka",
           department: "Software/IT",
           duration: "3-6 months",
@@ -203,6 +205,22 @@ export function PostForm() {
             rows={3}
             className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none resize-y"
             placeholder="List day-to-day tasks and responsibilities..."
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="how_to_apply" className="text-sm font-medium text-foreground">
+            How to Apply *
+          </label>
+          <textarea
+            id="how_to_apply"
+            name="how_to_apply"
+            value={formData.how_to_apply}
+            onChange={(e) => setFormData({ ...formData, how_to_apply: e.target.value })}
+            required
+            rows={3}
+            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none resize-y"
+            placeholder="Explain how candidates can apply (e.g., send CV to email, apply on company website)..."
           />
         </div>
 
@@ -376,7 +394,7 @@ export function PostForm() {
         </div>
 
         <button
-          type="button"
+          type="submit"
           onClick={handleSubmit}
           disabled={submitting}
           className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold text-lg hover:bg-primary/90 disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
