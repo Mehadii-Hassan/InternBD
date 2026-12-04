@@ -1,26 +1,22 @@
- ⨯ [TypeError: controller[kState].transformAlgorithm is not a function] {
-  digest: '2842394650'
+ ⨯ Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
+    at h (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16795)
+    at async k (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16990) {
+  digest: '503658271'
 }
  ⨯ Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
     at h (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16795)
     at async k (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16990) {
-  digest: '108806104'
-}
- ⨯ upstream image response failed for https://example.com/banner.jpg 404
- ⨯ Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
-    at h (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16795)
-    at async k (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16990) {
-  digest: '108806104'
+  digest: '503658271'
 }
  ⨯ Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
     at h (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16795)
     at async k (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16990) {
-  digest: '108806104'
+  digest: '503658271'
 }
  ⨯ Error: Cookies can only be modified in a Server Action or Route Handler. Read more: https://nextjs.org/docs/app/api-reference/functions/cookies#options
     at h (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16795)
     at async k (C:\Users\Mehedi\Desktop\InternBD\.next\server\app\admin\login\page.js:2:16990) {
-  digest: '108806104'
+  digest: '503658271'
 }
 Subscribe error: SyntaxError: Unexpected token 'S', "Software/I"... is not valid JSON
     at JSON.parse (<anonymous>)
