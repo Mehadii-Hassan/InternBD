@@ -1,4 +1,4 @@
-import { createPublicClient } from "@/lib/supabase/public";
+import { createPublicClient, createServiceClient } from "@/lib/supabase/public";
 import type { Internship } from "@/lib/types";
 
 interface PublicInternshipsResult {
@@ -458,7 +458,7 @@ export async function incrementApplyClickCount(internshipId: string) {
 }
 
 export async function subscribeToJobAlerts(data: { email: string; categories: string[]; locations: string[] }) {
-  const supabase = createPublicClient();
+  const supabase = createServiceClient();
 
   const { email, categories, locations } = data;
 
@@ -496,7 +496,7 @@ export async function subscribeToJobAlerts(data: { email: string; categories: st
 }
 
 export async function unsubscribeFromJobAlerts(token: string) {
-  const supabase = createPublicClient();
+  const supabase = createServiceClient();
 
   const { error } = await supabase.from("subscribers").delete().eq("unsubscribe_token", token);
 

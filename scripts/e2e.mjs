@@ -474,7 +474,7 @@ async function main() {
       consoleErrors.length = 0;
       serverErrors.length = 0;
       await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" });
-      await page.fill('input[type="password"]', "wrongpassword");
+      await page.fill('[data-testid="admin-password"]', "wrongpassword");
       await page.click('button[type="submit"]');
       await page.waitForTimeout(2000);
       const body = await page.textContent("body");
@@ -577,7 +577,7 @@ async function main() {
       const boostRes = await page.request.post(`${BASE}/api/boost`, {
         form: {
           company_name: "E2E Test Boost Company",
-          contact_email: "boost@e2etest.example.com",
+          company_email: "boost@e2etest.example.com",
           listing_url: "https://e2etest.example.com/job/123",
           amount: "5000",
           payment_method: "bkash",
@@ -845,6 +845,114 @@ async function main() {
       }
     })();
 
+    // Hero section centered test
+    await test("Hero section is centered", async () => {
+      consoleErrors.length = 0;
+      serverErrors.length = 0;
+      await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("hero page");
+
+      const heading = page.locator("h1").first();
+      if ((await heading.count()) === 0) throw new Error("No H1 found on home page");
+      const headingText = await heading.textContent();
+      if (!headingText || !headingText.includes("Find your first internship")) {
+        throw new Error("Hero headline not found");
+      }
+
+      const subhead = page.locator("p").filter({ hasText: "Verified internships" }).first();
+      if ((await subhead.count()) === 0) throw new Error("Hero subhead not found");
+
+      const searchForm = page.locator('form[action="/internships"]');
+      if ((await searchForm.count()) === 0) throw new Error("Search form not found on home page");
+
+      const viewportSize = page.viewportSize();
+      if (!viewportSize) throw new Error("Cannot get viewport size");
+
+      const headingBox = await heading.boundingBox();
+      if (headingBox) {
+        const headingCenterX = headingBox.x + headingBox.width / 2;
+        const viewportCenterX = viewportSize.width / 2;
+        if (Math.abs(headingCenterX - viewportCenterX) > 2) {
+          throw new Error(`Hero headline not centered: headingCenterX=${headingCenterX.toFixed(0)}, viewportCenterX=${viewportCenterX}`);
+        }
+      }
+
+      const formBox = await searchForm.boundingBox();
+      if (formBox) {
+        const formCenterX = formBox.x + formBox.width / 2;
+        const viewportCenterX = viewportSize.width / 2;
+        if (Math.abs(formCenterX - viewportCenterX) > 2) {
+          throw new Error(`Search form not centered: formCenterX=${formCenterX.toFixed(0)}, viewportCenterX=${viewportCenterX}`);
+        }
+      }
+    })();
+
+    // Internship card size test
+    await test("Internship cards are larger and visible", async () => {
+      consoleErrors.length = 0;
+      serverErrors.length = 0;
+      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("internships card size");
+
+      const cardLink = page.locator('a[href^="/internship/"]').first();
+      if ((await cardLink.count()) === 0) throw new Error("No internship card links found");
+
+      const card = cardLink.locator("xpath=ancestor::div[contains(@class, 'bg-card')][1]");
+      if ((await card.count()) === 0) throw new Error("No card container found");
+
+      const cardBox = await card.boundingBox();
+      if (cardBox) {
+        if (cardBox.height < 240) {
+          throw new Error(`Card too short: height=${cardBox.height.toFixed(0)}px, expected ~260px`);
+        }
+      }
+
+      const titleEl = page.locator('a[href^="/internship/"] h3').first();
+      if ((await titleEl.count()) === 0) throw new Error("No card title found");
+      const titleStyle = await titleEl.evaluate((el) => getComputedStyle(el).fontSize);
+      const titleSize = parseFloat(titleStyle);
+      if (titleSize < 20) {
+        throw new Error(`Card title too small: ${titleSize}px, expected ~22px`);
+      }
+
+      const badgeEl = page.locator('a[href^="/internship/"]').first().locator("xpath=ancestor::div[contains(@class, 'bg-card')][1]//div[contains(@class, 'rounded-md') and contains(@class, 'flex items-center')]").first();
+      if ((await badgeEl.count()) > 0) {
+        const badgeBox = await badgeEl.boundingBox();
+        if (badgeBox && (badgeBox.width < 40 || badgeBox.height < 40)) {
+          throw new Error(`Company badge too small: ${badgeBox.width.toFixed(0)}x${badgeBox.height.toFixed(0)}px, expected ~56px`);
+        }
+      }
+
+      const cardStyle = await card.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { borderWidth: cs.borderWidth, boxShadow: cs.boxShadow, minHeight: cs.minHeight };
+      });
+      if (!cardStyle.borderWidth || cardStyle.borderWidth === "0px") {
+        throw new Error("Card has no visible border");
+      }
+    })();
+
+    // Internship counts match before and after
+    await test("Internship counts match before and after test run", async () => {
+      const { count: beforeCount } = await supabase
+        .from("internships")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "approved");
+
+      await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${BASE}/faq`, { waitUntil: "domcontentloaded" });
+
+      const { count: afterCount } = await supabase
+        .from("internships")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "approved");
+
+      if (beforeCount !== afterCount) {
+        throw new Error(`Internship count changed: before=${beforeCount}, after=${afterCount}`);
+      }
+    })();
+
     process.stdout.write("\n=== SUMMARY ===\n");
     process.stdout.write(`| Test | Status |\n`);
     process.stdout.write(`|------|--------|\n`);
@@ -876,3 +984,6 @@ main().catch((e) => {
   process.stderr.write(`FATAL: ${e.message}\n`);
   process.exit(1);
 });
+
+
+

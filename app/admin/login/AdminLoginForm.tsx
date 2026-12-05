@@ -75,7 +75,7 @@ export function AdminLoginForm({ csrfToken }: AdminLoginFormProps) {
             <input
               id="password"
               name="password"
-              type="password"
+              data-testid="admin-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
