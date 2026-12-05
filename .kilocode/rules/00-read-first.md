@@ -1,0 +1,1 @@
+Read AGENTS.md, TASKS.md and STATUS.md before doing anything. When the user says 'continue', do the next unchecked task in TASKS.md.
