@@ -2,7 +2,7 @@
 
 ## Queue (all unchecked)
 
-- [ ] 1. Design fixes requested by the owner (hero centered, bigger cards, remove footer Connect block, lint/tsc/build pass)
+- [x] 1. Design fixes requested by the owner (hero centered, bigger cards, remove footer Connect block, lint/tsc/build pass)
 - [ ] 2. Production boot bug: reproduce 500 on `/` with only required env vars, find real cause, fix, prove all pages return 200 (/, /internships, /internships?category=Software%2FIT, real detail page, /for-employers, /faq, /about, /contact, /privacy, /terms, /admin/login, /sitemap.xml, /robots.txt, /opengraph-image) and home HTML contains real internship titles
 - [ ] 3. Real tests: get e2e running (scripts/e2e.mjs, all tests) and fix failing ones (admin wrong password with data-testid="admin-password", boost request form/action/table mismatch, job alert subscribe and unsubscribe). Add tests for hero and card size. Internship counts before and after a run must match.
 - [ ] 4. Performance: Lighthouse desktop and mobile (3 runs, raw JSON in reports/, medians) for home, detail page, /for-employers; fix real causes (LazyMotion, dynamic imports, LCP not starting at opacity 0, next/font, unique title and meta description on every route). Targets: performance 90+ desktop, 85+ mobile, SEO 100, accessibility 95+. Prove freshness: new approved internship shows on home within revalidate window, then delete test row.
@@ -20,3 +20,7 @@
 - Add "deadline this week" banner on home page
 - Add PDF resume upload for direct applications
 - Add WhatsApp share button (not a social link, just sharing)
+
+
+
+
