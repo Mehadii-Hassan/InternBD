@@ -75,14 +75,6 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h2 className="text-sm font-semibold text-foreground mb-3 uppercase tracking-wider">
-              Connect
-            </h2>
-            <p className="text-xs text-foreground/60">
-              No social media profiles. Contact us via email: hello@internbd.com
-            </p>
-          </div>
         </div>
 
         <div className="mt-8 pt-8 border-t border-border text-center text-xs text-foreground">

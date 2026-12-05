@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+﻿import { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { Counter } from "@/components/Counter";
@@ -42,9 +42,9 @@ export default async function HomePage() {
       <a href="#content" className="skip-link">Skip to content</a>
 
       {/* Hero Section - Centered */}
-      <section className="relative bg-background border-b border-border py-10 lg:py-16 overflow-hidden">
+      <section className="flex flex-col items-center text-center relative bg-background border-b border-border py-10 lg:py-16 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl text-center">
+          <div className="mx-auto w-full max-w-3xl text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight mb-4 leading-[1.1]" id="content">
               Find your first internship in{" "}
               <span className="text-primary">Bangladesh</span>
@@ -186,3 +186,4 @@ export default async function HomePage() {
     </main>
   );
 }
+

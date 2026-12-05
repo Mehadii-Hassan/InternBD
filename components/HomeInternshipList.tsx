@@ -311,7 +311,7 @@ export default async function HomeInternshipList({
         </aside>
 
         <div className="flex-1">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 [[1536px]:grid-cols-3] gap-6">
             {ordered.length > 0 ? (
               ordered.map((internship) => (
                 <div key={internship.id}>
@@ -412,3 +412,4 @@ function FilterGroupServer({
     </div>
   );
 }
+
