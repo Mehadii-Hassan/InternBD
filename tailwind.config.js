@@ -7,6 +7,9 @@ module.exports = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    screens: {
+      "3xl": "1536px",
+    },
     extend: {
       colors: {
         border: "hsl(var(--border))",

@@ -194,13 +194,13 @@ export default async function HomeInternshipList({
               </a>
             </span>
           )}
-          <a
+          <Link
             href="/internships"
             data-testid="filter-chip-clear-all"
             className="ml-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
           >
             Clear all
-          </a>
+          </Link>
           <span className="text-xs font-medium text-muted-foreground ml-2">
             {initialTotal} result{initialTotal !== 1 ? "s" : ""}
           </span>
@@ -311,7 +311,7 @@ export default async function HomeInternshipList({
         </aside>
 
         <div className="flex-1">
-          <div className="grid grid-cols-1 lg:grid-cols-2 [[1536px]:grid-cols-3] gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 3xl:grid-cols-3 gap-6">
             {ordered.length > 0 ? (
               ordered.map((internship) => (
                 <div key={internship.id}>

@@ -1,13 +1,12 @@
 export const dynamic = "force-dynamic";
 
-import { getPublicInternships, getPublicCategoriesWithCounts, getPublicLocationsWithCounts, getPublicDepartmentsWithCounts, getPublicStats } from "@/lib/actions/internships-public";
+import { getPublicInternships, getPublicCategoriesWithCounts, getPublicLocationsWithCounts, getPublicDepartmentsWithCounts } from "@/lib/actions/internships-public";
 import HomeInternshipList from "@/components/HomeInternshipList";
 import type { Internship } from "@/lib/types";
 
 export default async function InternshipsPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const params = await searchParams;
-  const [stats, internshipsResult, categoriesWithCounts, locationsWithCounts, departmentsWithCounts] = await Promise.all([
-    getPublicStats(),
+  const [internshipsResult, categoriesWithCounts, locationsWithCounts, departmentsWithCounts] = await Promise.all([
     getPublicInternships({
       search: (params["q"] as string) || undefined,
       category: (params["category"] as string) || undefined,
