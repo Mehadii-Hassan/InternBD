@@ -9,7 +9,7 @@ for (const line of readFileSync(".env.local", "utf8").split(/\r?\n/)) {
   if (m) env[m[1]] = m[2].trim().replace(/^"|"$/g, "");
 }
 
-const BASE = "http://localhost:3000";
+const BASE = "http://127.0.0.1:3000";
 const ADMIN_PASSWORD = env.ADMIN_PASSWORD;
 const SUPABASE_URL = env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_SERVICE_KEY = env.SUPABASE_SERVICE_ROLE_KEY;
@@ -984,6 +984,7 @@ main().catch((e) => {
   process.stderr.write(`FATAL: ${e.message}\n`);
   process.exit(1);
 });
+
 
 
 
