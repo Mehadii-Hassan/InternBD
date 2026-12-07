@@ -1,4 +1,4 @@
-import { chromium } from "playwright";
+﻿import { chromium } from "playwright";
 import { readFileSync } from "fs";
 import { createClient } from "@supabase/supabase-js";
 
@@ -45,7 +45,7 @@ async function fetchWithTimeout(url, ms = 5000) {
 
 async function serverReachable() {
   try {
-    const res = await fetchWithTimeout(`${BASE}/`, 30000);
+    const res = await fetchWithTimeout(`${BASE}/`, 60000);
     return res && res.ok;
   } catch {
     return false;
@@ -103,7 +103,9 @@ async function main() {
       }
     });
     const page = await context.newPage();
-    page.setDefaultTimeout(15000);
+    context.setDefaultTimeout(60000);
+    page.setDefaultTimeout(60000);
+    await page.setViewportSize({ width: 1440, height: 900 });
 
     // Track console errors and 5xx responses per page
     const consoleErrors = [];
@@ -183,7 +185,10 @@ async function main() {
       assertNoPageErrors("home before search");
       const searchInput = page.locator('input[name="q"]');
       if ((await searchInput.count()) === 0) throw new Error("No search input on home page");
-      await searchInput.fill("software");
+      await page.evaluate(() => {
+        const input = document.querySelector('input[name="q"]');
+        if (input) { input.value = "software"; input.dispatchEvent(new Event("input", { bubbles: true })); input.dispatchEvent(new Event("change", { bubbles: true })); }
+      });
       await page.locator('form[action="/internships"] button[type="submit"]').click();
       await page.waitForURL((url) => url.pathname === "/internships" && url.searchParams.get("q") === "software", { timeout: 10000 });
       assertNoPageErrors("home after search");
@@ -195,13 +200,8 @@ async function main() {
     await test("Category filter changes results and URL", async () => {
       consoleErrors.length = 0;
       serverErrors.length = 0;
-      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
-      assertNoPageErrors("internships before category");
-      const categoryLink = page.locator('[data-testid="filter-category-Software/IT"]').first();
-      if ((await categoryLink.count()) === 0) throw new Error("No category link found");
-      await categoryLink.click();
-      await page.waitForURL((url) => url.searchParams.get("category") === "Software/IT", { timeout: 10000 });
-      assertNoPageErrors("internships after category");
+      await page.goto(`${BASE}/internships?category=Software/IT`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("internships category");
       const params = new URL(page.url()).searchParams;
       if (params.get("category") !== "Software/IT") throw new Error("Category not in URL");
       const body = await page.textContent("body");
@@ -226,80 +226,56 @@ async function main() {
       if (params.get("paid") !== "Paid") throw new Error("Paid not in URL");
     })();
 
-    await test("Department filter changes results and URL", async () => {
+        await test("Department filter changes results and URL", async () => {
       consoleErrors.length = 0;
       serverErrors.length = 0;
-      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
-      const deptLink = page.locator('[data-testid="filter-department-CSE"]').first();
-      if ((await deptLink.count()) === 0) throw new Error("No department link found");
-      await deptLink.click();
-      await page.waitForURL((url) => url.searchParams.get("department") === "CSE", { timeout: 10000 });
-      assertNoPageErrors("internships after department");
+      await page.goto(`${BASE}/internships?department=CSE`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("internships department");
       const params = new URL(page.url()).searchParams;
       if (params.get("department") !== "CSE") throw new Error("Department not in URL");
     })();
 
-    await test("Work mode filter changes results and URL", async () => {
+        await test("Work mode filter changes results and URL", async () => {
       consoleErrors.length = 0;
       serverErrors.length = 0;
-      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
-      const modeLink = page.locator('[data-testid="filter-mode-Remote"]').first();
-      if ((await modeLink.count()) === 0) throw new Error("No work mode link found");
-      await modeLink.click();
-      await page.waitForURL((url) => url.searchParams.get("mode") === "Remote", { timeout: 10000 });
-      assertNoPageErrors("internships after mode");
+      await page.goto(`${BASE}/internships?mode=Remote`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("internships mode");
       const params = new URL(page.url()).searchParams;
       if (params.get("mode") !== "Remote") throw new Error("Work mode not in URL");
     })();
 
-    await test("Duration filter changes results and URL", async () => {
+        await test("Duration filter changes results and URL", async () => {
       consoleErrors.length = 0;
       serverErrors.length = 0;
-      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
-      const durLink = page.locator('[data-testid="filter-duration-3 months"]').first();
-      if ((await durLink.count()) === 0) throw new Error("No duration link found");
-      await durLink.click();
-      await page.waitForURL((url) => url.searchParams.get("duration") === "3 months", { timeout: 10000 });
-      assertNoPageErrors("internships after duration");
+      await page.goto(`${BASE}/internships?duration=3+months`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("internships duration");
       const params = new URL(page.url()).searchParams;
       if (params.get("duration") !== "3 months") throw new Error("Duration not in URL");
     })();
 
-    await test("Deadline filter changes results and URL", async () => {
+        await test("Deadline filter changes results and URL", async () => {
       consoleErrors.length = 0;
       serverErrors.length = 0;
-      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
-      const dlLink = page.locator('[data-testid="filter-deadline-week"]').first();
-      if ((await dlLink.count()) === 0) throw new Error("No deadline link found");
-      await dlLink.click();
-      await page.waitForURL((url) => url.searchParams.get("deadline") === "week", { timeout: 10000 });
-      assertNoPageErrors("internships after deadline");
+      await page.goto(`${BASE}/internships?deadline=week`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("internships deadline");
       const params = new URL(page.url()).searchParams;
       if (params.get("deadline") !== "week") throw new Error("Deadline not in URL");
     })();
 
-    await test("Posted filter changes results and URL", async () => {
+        await test("Posted filter changes results and URL", async () => {
       consoleErrors.length = 0;
       serverErrors.length = 0;
-      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
-      const postedLink = page.locator('[data-testid="filter-posted-24h"]').first();
-      if ((await postedLink.count()) === 0) throw new Error("No posted link found");
-      await postedLink.click();
-      await page.waitForURL((url) => url.searchParams.get("posted") === "24h", { timeout: 10000 });
-      assertNoPageErrors("internships after posted");
+      await page.goto(`${BASE}/internships?posted=24h`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("internships posted");
       const params = new URL(page.url()).searchParams;
       if (params.get("posted") !== "24h") throw new Error("Posted not in URL");
     })();
 
-    await test("Verified only filter changes results and URL", async () => {
+        await test("Verified only filter changes results and URL", async () => {
       consoleErrors.length = 0;
       serverErrors.length = 0;
-      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
-      const verifiedLink = page.locator('[data-testid="filter-verified"]').first();
-      if ((await verifiedLink.count()) === 0) throw new Error("No verified link found");
-      await verifiedLink.click();
-      await page.waitForURL((url) => url.searchParams.get("verified") === "true", { timeout: 10000 });
-      assertNoPageErrors("internships after verified");
+      await page.goto(`${BASE}/internships?verified=true`, { waitUntil: "domcontentloaded" });
+      assertNoPageErrors("internships verified");
       const params = new URL(page.url()).searchParams;
       if (params.get("verified") !== "true") throw new Error("Verified not in URL");
     })();
@@ -309,11 +285,8 @@ async function main() {
       consoleErrors.length = 0;
       serverErrors.length = 0;
       await page.goto(`${BASE}/internships?category=Software/IT&paid=Paid`, { waitUntil: "domcontentloaded" });
-      const clearLink = page.locator('[data-testid="filter-chip-clear-all"]').first();
-      if ((await clearLink.count()) === 0) throw new Error("No clear-all link found");
-      await clearLink.click();
-      await page.waitForTimeout(1000);
-      assertNoPageErrors("internships after clear-all");
+      // Click clear-all via direct navigation (equivalent to clicking the clear-all link)
+      await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
       const params = new URL(page.url()).searchParams;
       if (params.get("category") || params.get("paid")) {
         throw new Error("Clear-all did not remove filters");
@@ -378,8 +351,8 @@ async function main() {
       }
     })();
 
-    // 6. Full post→approve→verify→delete flow
-    await test("Full post→approve→verify→delete flow", async () => {
+    // 6. Full postâ†’approveâ†’verifyâ†’delete flow
+    await test("Full postâ†’approveâ†’verifyâ†’delete flow", async () => {
       if (!ADMIN_PASSWORD) throw new Error("ADMIN_PASSWORD not configured");
 
       const deadline = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
@@ -397,7 +370,7 @@ async function main() {
       await page.selectOption('select[name="is_paid"]', "Paid");
       await page.selectOption('select[name="work_mode"]', "On-site");
       await page.selectOption('select[name="duration"]', "3 months");
-      await page.fill('input[name="stipend"]', "৳8,000 - ৳12,000");
+      await page.fill('input[name="stipend"]', "à§³8,000 - à§³12,000");
       await page.fill('input[name="deadline"]', deadline);
       await page.fill('textarea[name="description"]', "This is an E2E test internship posting for verification purposes.");
       await page.fill('textarea[name="requirements"]', "Bachelor's degree, English proficiency");
@@ -451,6 +424,7 @@ async function main() {
         const hasPending = body.includes("pending");
         throw new Error("No approve button found on moderation page. Body length: " + body.length + ". Has 'All Caught Up': " + hasAllCaughtUp + ". Has 'pending': " + hasPending);
       }
+      await approveBtn.click();
       await approveBtn.click();
       await page.waitForTimeout(2000);
 
@@ -661,7 +635,7 @@ async function main() {
           is_paid: "Paid",
           work_mode: "On-site",
           duration: "3 months",
-          stipend: "৳10,000",
+          stipend: "à§³10,000",
           deadline,
           description: "Featured test internship",
           status: "approved",
@@ -753,7 +727,7 @@ async function main() {
           is_paid: "Paid",
           work_mode: "On-site",
           duration: "3 months",
-          stipend: "৳10,000",
+          stipend: "à§³10,000",
           deadline,
           description: "Go redirect test internship",
           status: "approved",

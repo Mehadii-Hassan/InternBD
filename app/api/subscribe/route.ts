@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { subscribeToJobAlerts } from "@/lib/actions/internships-public";
 import { rateLimit } from "@/lib/actions/rateLimit";
 
@@ -20,8 +20,8 @@ export async function POST(request: NextRequest) {
     const formData = await request.formData();
     
     const email = formData.get("email") as string;
-    const categories = JSON.parse(formData.get("categories") as string || "[]");
-    const locations = JSON.parse(formData.get("locations") as string || "[]");
+    const categories = parseFormArray(formData.get("categories") as string | null, formData.getAll("categories") as string[]);
+    const locations = parseFormArray(formData.get("locations") as string | null, formData.getAll("locations") as string[]);
     
     const result = await subscribeToJobAlerts({ email, categories, locations });
 
@@ -37,4 +37,15 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+function parseFormArray(single: string | null, all: string[]): string[] {
+  if (single) {
+    try {
+      return JSON.parse(single);
+    } catch {
+      // Not JSON, fall through to getAll
+    }
+  }
+  return all;
 }

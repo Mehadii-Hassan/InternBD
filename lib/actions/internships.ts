@@ -748,16 +748,24 @@ export async function createBoostRequest(formData: FormData) {
   const internshipId = formData.get("internship_id") as string;
   const companyName = formData.get("company_name") as string;
   const companyEmail = formData.get("company_email") as string;
+  const contactPhone = formData.get("contact_phone") as string | null;
+  const listingUrl = formData.get("listing_url") as string;
   const amount = parseInt(formData.get("amount") as string) || 0;
+  const paymentMethod = formData.get("payment_method") as string;
+  const transactionId = formData.get("transaction_id") as string;
 
-  if (!companyName || !companyEmail || !amount) {
+  if (!companyName || !companyEmail || !amount || !listingUrl || !paymentMethod || !transactionId) {
     return { success: false, error: "Required fields missing" };
   }
 
   const insertData: Record<string, unknown> = {
     company_name: companyName,
-    company_email: companyEmail,
+    contact_email: companyEmail,
+    contact_phone: contactPhone,
+    listing_url: listingUrl,
     amount: amount,
+    payment_method: paymentMethod,
+    transaction_id: transactionId,
     status: "pending",
   };
   if (internshipId) {
@@ -774,6 +782,7 @@ export async function createBoostRequest(formData: FormData) {
 
   return { success: true };
 }
+
 
 export async function approveBoostRequest(formData: FormData) {
   const supabase = createServiceClient();
