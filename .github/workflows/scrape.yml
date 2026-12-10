@@ -4,7 +4,13 @@ on:
   schedule:
     # Runs every day at 06:00 Bangladesh time (00:00 UTC)
     - cron: '0 0 * * *'
+    # Runs every day at 18:00 Bangladesh time (12:00 UTC)
+    - cron: '0 12 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
 
 jobs:
   scrape:
@@ -22,7 +28,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          pip install requests beautifulsoup4 supabase playwright
+          pip install -r scraper/requirements.txt
 
       - name: Install Playwright browsers
         run: |
@@ -31,11 +37,18 @@ jobs:
       - name: Run internship scraper
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          cd scraper
-          python scraper.py
+          set -o pipefail
+          python scraper/scraper.py 2>&1 | tee scrape.log
+
+      - name: Upload scrape log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-log-${{ github.run_id }}
+          path: scrape.log
+          retention-days: 14
 
       - name: Log completion
         run: echo "Scraper run completed at $(date)"

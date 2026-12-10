@@ -3,9 +3,11 @@
     {
       "name": "Commure Bangladesh",
       "url": "https://jobs.ashbyhq.com/commure",
-      "type": "ashby_html",
+      "type": "ashby_json",
       "is_trusted": true,
-      "verified_on": "2026-11-26"
+      "company": "Commure Bangladesh",
+      "ashby_slug": "commure",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Field Nation (Lever)",
@@ -13,7 +15,8 @@
       "type": "ats_json",
       "lever_site": "fieldnation",
       "is_trusted": true,
-      "verified_on": "2026-11-26"
+      "company": "Field Nation",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "RWS TrainAI (Lever)",
@@ -21,189 +24,362 @@
       "type": "ats_json",
       "lever_site": "rws",
       "is_trusted": true,
-      "verified_on": "2026-11-26"
+      "company": "RWS TrainAI",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Bangladesh Software Solution",
       "url": "https://bssoln.com/careers",
       "type": "html",
       "is_trusted": true,
-      "verified_on": "2026-11-26"
+      "company": "Bangladesh Software Solution",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "BDJobs Live Internships",
       "url": "https://www.bdjobslive.com/bdjobs-circular/internship-opportunity",
-      "type": "html",
+      "type": "html_js",
       "is_trusted": false,
-      "verified_on": "2026-11-26"
+      "company": "BDJobs",
+      "render_js": true,
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Novara Engineering",
       "url": "https://novaraengineering.com/career",
       "type": "html",
       "is_trusted": false,
-      "verified_on": "2026-11-26"
+      "company": "Novara Engineering",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "CIMMYT (Workable)",
       "url": "https://apply.workable.com/cimmyt-1",
-      "type": "html",
+      "type": "html_js",
       "is_trusted": true,
-      "verified_on": "2026-11-26"
+      "company": "CIMMYT",
+      "render_js": true,
+      "verified_on": "2026-12-10"
     },
     {
       "name": "D-ploy (Workable)",
       "url": "https://apply.workable.com/d-ploy",
-      "type": "html",
+      "type": "html_js",
       "is_trusted": false,
-      "verified_on": "2026-11-26"
+      "company": "D-ploy",
+      "render_js": true,
+      "verified_on": "2026-12-10"
     },
     {
       "name": "WaterAid Bangladesh",
       "url": "https://apply.workable.com/wateraid",
-      "type": "html",
+      "type": "html_js",
       "is_trusted": true,
-      "verified_on": "2026-11-26"
+      "company": "WaterAid Bangladesh",
+      "render_js": true,
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Plivix Technologies",
       "url": "https://www.plivix-tech.com/internships",
       "type": "html",
       "is_trusted": false,
-      "verified_on": "2026-11-26"
+      "company": "Plivix Technologies",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Grameenphone Careers",
-      "url": "https://grameenphone.com/careers",
+      "url": "https://grameenphone.com/about/career",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Grameenphone",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Banglalink Careers",
-      "url": "https://banglalink.com/careers",
-      "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "url": "https://www.banglalink.net/careers",
+      "type": "html_js",
+      "is_trusted": true,
+      "company": "Banglalink",
+      "render_js": true,
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Robi Axiata Careers",
       "url": "https://robi.com.bd/careers",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Robi Axiata",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "City Bank Careers",
-      "url": "https://citybank.com.bd/careers",
+      "url": "https://www.citybankplc.com/career",
       "type": "html",
       "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "company": "City Bank",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "BRAC Bank Careers",
-      "url": "https://bracbank.com/careers",
+      "url": "https://bracbank.com/en/career/explore-jobs",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "BRAC Bank",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Dhaka Bank Careers",
       "url": "https://dhakabank.com/careers",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Dhaka Bank",
+      "verified_on": "2026-12-10"
     },
     {
-      "name": "Eastern Bank Careers",
-      "url": "https://ebl.com.bd/careers",
-      "type": "html",
+      "name": "Eastern Bank (BDJobs Portal)",
+      "url": "https://ebl.bdjobs.com/",
+      "type": "html_js",
       "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "company": "Eastern Bank",
+      "render_js": true,
+      "verified_on": "2026-12-10"
     },
     {
       "name": "BAT Bangladesh Careers",
       "url": "https://bat.com/bangladesh/careers",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "BAT Bangladesh",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Unilever Bangladesh Careers",
-      "url": "https://unilever.com/bangladesh/careers",
+      "url": "https://careers.unilever.com/en/bangladesh",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
-    },
-    {
-      "name": "Nestlé Bangladesh Careers",
-      "url": "https://nestle.com/bd/careers",
-      "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
-    },
-    {
-      "name": "Square Pharmaceuticals Careers",
-      "url": "https://square.com.bd/careers",
-      "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Unilever Bangladesh",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Beximco Careers",
-      "url": "https://beximco.com/careers",
+      "url": "https://beximco-pharma.com/career/",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Beximco Pharmaceuticals",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "ACI Limited Careers",
-      "url": "https://aci-bd.com/careers",
+      "url": "https://aci-bd.com/career/how-to-apply.html",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "ACI Limited",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Marico Bangladesh Careers",
       "url": "https://marico.com/bangladesh/careers",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Marico Bangladesh",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Berger Paints Careers",
-      "url": "https://bergerbd.com/careers",
+      "url": "https://bergerbd.com/career/",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Berger Paints Bangladesh",
+      "verified_on": "2026-12-10"
     },
     {
       "name": "Olympic Industries Careers",
-      "url": "https://olympicbd.com/careers",
+      "url": "https://olympicbd.com/contact/careers",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Olympic Industries",
+      "verified_on": "2026-12-10"
     },
     {
-      "name": "Partex Group Careers",
-      "url": "https://partexgroup.com/careers",
+      "name": "Islami Bank Bangladesh Careers",
+      "url": "https://www.islamibankbd.com/careers",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Islami Bank Bangladesh",
+      "verified_on": "2026-12-10"
     },
     {
-      "name": "Anwar Group Careers",
-      "url": "https://anwargroup.com/careers",
+      "name": "Pathao Careers",
+      "url": "https://careers.pathao.com/",
       "type": "html",
-      "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "is_trusted": true,
+      "company": "Pathao",
+      "verified_on": "2026-12-10"
     },
     {
-      "name": "Transcom Group Careers",
-      "url": "https://transcombd.com/careers",
+      "name": "BRAC Internship",
+      "url": "https://www.brac.net/get-involved/internship/",
       "type": "html",
+      "is_trusted": true,
+      "company": "BRAC",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Nagad Careers",
+      "url": "https://www.nagad.com.bd/career/",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Nagad",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Standard Chartered Bangladesh Careers",
+      "url": "https://www.sc.com/en/global-careers/",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Standard Chartered Bangladesh",
+      "default_location": "Dhaka",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Samsung Bangladesh Careers",
+      "url": "https://www.samsung.com/bd/about-us/careers/",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Samsung Bangladesh",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Therap Careers",
+      "url": "https://therap.hire.trakstar.com/",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Therap",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Daraz Bangladesh Careers",
+      "url": "https://www.daraz.com.bd/careers",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Daraz Bangladesh",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "ShopUp (SmartRecruiters)",
+      "url": "https://jobs.smartrecruiters.com/ShopUp",
+      "type": "smartrecruiters_json",
+      "is_trusted": true,
+      "company": "ShopUp",
+      "smartrecruiters_company": "shopup",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "SSL Wireless Careers",
+      "url": "https://sslwireless.com/careers",
+      "type": "html",
+      "is_trusted": true,
+      "company": "SSL Wireless",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "DataSoft Systems Careers",
+      "url": "https://www.datasoftbd.com/careers",
+      "type": "html",
+      "is_trusted": true,
+      "company": "DataSoft Systems",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "REVE Systems Careers",
+      "url": "https://www.revesoft.com/career",
+      "type": "html",
+      "is_trusted": true,
+      "company": "REVE Systems",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Huawei Careers",
+      "url": "https://career.huawei.com/",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Huawei",
+      "default_location": "Dhaka",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "PRAN-RFL Careers",
+      "url": "https://www.pranfoods.net/career",
+      "type": "html",
+      "is_trusted": true,
+      "company": "PRAN-RFL",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Akij Resource Careers",
+      "url": "https://www.akij.net/careers",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Akij Resource",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Bashundhara Group Careers",
+      "url": "https://www.bashundharagroup.com/careers",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Bashundhara Group",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Bata Bangladesh Careers",
+      "url": "https://www.batabd.com/pages/careers",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Bata Bangladesh",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "BSRM Careers",
+      "url": "https://bsrm.com/career/",
+      "type": "html",
+      "is_trusted": true,
+      "company": "BSRM",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "Heidelberg Materials Bangladesh Careers",
+      "url": "https://heidelbergmaterialsbd.com/career/",
+      "type": "html",
+      "is_trusted": true,
+      "company": "Heidelberg Materials Bangladesh",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "UNICEF Bangladesh",
+      "url": "https://www.unicef.org/bangladesh/",
+      "type": "html",
+      "is_trusted": true,
+      "company": "UNICEF Bangladesh",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "UNDP Bangladesh",
+      "url": "https://www.undp.org/bangladesh",
+      "type": "html",
+      "is_trusted": true,
+      "company": "UNDP Bangladesh",
+      "verified_on": "2026-12-10"
+    },
+    {
+      "name": "BDJobs Internship Category",
+      "url": "https://www.bdjobs.com/career/internship/",
+      "type": "html_js",
       "is_trusted": false,
-      "verified_on": "2026-11-28"
+      "company": "BDJobs",
+      "render_js": true,
+      "verified_on": "2026-12-10"
     }
   ],
   "settings": {

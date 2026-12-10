@@ -1,79 +1,76 @@
 # InternBD Scraper
 
-Automatic daily internship scraper for Bangladeshi sources. Collects internships from company career pages, ATS platforms, and job boards, and writes them to Supabase.
+Collects internships from Bangladeshi company career pages, ATS feeds and job
+boards, then writes them to Supabase. No LinkedIn or Facebook sources, ever.
 
-## Source Types
+## How sources work now
 
-| Type | Description | Example |
-|------|-------------|---------|
-| `ats_json` | Lever public JSON API | `api.lever.co/v0/postings/{site}?mode=json` |
-| `ashby_html` | Ashby careers page (JS-rendered, uses Playwright) | `jobs.ashbyhq.com/{company}` |
-| `html` | Generic HTML career page scraping | Any company career page |
+- The live source list is the `scrape_sources` table in Supabase. The scraper
+  loads rows marked active there.
+- `sources.json` in this folder is the seed/extras file: new entries are merged
+  into the table, and its `settings` block (delay/timeout/retries/user-agent)
+  is applied when no DB value overrides it.
+- Admin toggles in the panel (active on/off, trusted on/off) are respected and
+  win over the JSON defaults. Turning a source off stops it being scraped.
+- Current seed: 46 sources, 39 trusted, all with `verified_on: 2026-12-10`
+  (probe: `screenshots/scrape-probe-results.json`, 70 URLs).
+- Removed 2026-12-10 (dead/blocked, re-verified): Nestle Bangladesh (404/403),
+  Square Pharmaceuticals (525/404), Partex Group (fetch failed), Anwar Group
+  (404), Transcom Group (500). City Bank was kept: `citybankplc.com/career`
+  returns 200 (redirects to `/p/careers`).
+- Re-verify any list with `node screenshots/verify-sources.mjs` (Chrome UA,
+  12s timeout, concurrency 4; prints every non-2xx/3xx URL).
 
-## Adding a New Source
+## Parser types
 
-Edit `scraper/sources.json` and add a source entry:
+| Type | How it works | Extra fields |
+|------|--------------|--------------|
+| `ats_json` | Lever public JSON API | `lever_site` |
+| `ashby_json` | Ashby posting-board JSON API | `ashby_slug` |
+| `smartrecruiters_json` | SmartRecruiters postings JSON API | `smartrecruiters_company` |
+| `html` | Generic HTML career-page scraping | `company`, optional `default_location` |
+| `html_js` | HTML rendered with Playwright (JS shells) | `render_js: true` |
 
-```json
-{
-  "name": "Company Name",
-  "url": "https://company.com/careers",
-  "type": "html",
-  "is_trusted": true,
-  "lever_site": "company-slug",
-  "verified_on": "2026-11-26"
-}
-```
+Every entry: `name`, `url`, `type`, `is_trusted`, `company`, `verified_on`,
+plus the type extra above where needed.
 
-- `name`: Display name for the source
-- `url`: URL to scrape
-- `type`: One of `ats_json`, `ashby_html`, `html`
-- `is_trusted`: If true, auto-approves internships; if false, they go to pending for admin review
-- `lever_site`: Required for `ats_json` type - the Lever site identifier
-- `verified_on`: Date you verified the source returns real data
+### Keywords
 
-## Running the Scraper
+A post is kept when its title signals an internship/entry role (intern,
+trainee, junior, graduate, apprentice, entry-level, stipend) or a Bangladesh
+location/company signal matches the source. New v2 keywords widen the net
+beyond the literal word "intern" so trainee/junior/graduate posts are kept.
 
-### Locally
+## Quality gate v2
+
+- Trusted source + verified post -> auto-approved.
+- Untrusted source but strict-quality verified post -> auto-approved.
+- Everything else -> pending for admin review. Nothing from an untrusted
+  source is published unverified.
+
+## Running
+
 ```bash
 cd scraper
 pip install -r requirements.txt
-playwright install chromium  # Required for ashby_html sources
-python scraper.py
+playwright install chromium   # needed for html_js sources, and ashby_html legacy
+python scraper.py --dry-run                        # no writes
+python scraper.py --dry-run --source "Pathao"      # one source only
+python scraper.py --dry-run --max-per-source 5     # cap per source
+python scraper.py                                  # real run
 ```
 
-### GitHub Actions
-Runs daily at 06:00 Bangladesh time (00:00 UTC) via `.github/workflows/scrape.yml`. Also triggerable manually from the Actions tab.
+Schedule: GitHub Actions at 06:00 and 18:00 Bangladesh time (00:00 and 12:00
+UTC), plus manual trigger from the Actions tab.
 
-## Verified Sources (as of 2026-11-26)
+## Environment variables
 
-| Source | Type | Trusted | Status |
-|--------|------|---------|--------|
-| Commure Bangladesh | ashby_html | Yes | Working - returns internships |
-| Bangladesh Software Solution | html | Yes | Working - returns internships |
-| Field Nation (Lever) | ats_json | Yes | Working API, no internships in BD |
-| RWS TrainAI (Lever) | ats_json | Yes | Working API, no internships in BD |
-| BDJobs Live Internships | html | No | Working - posts go to pending |
-| Novara Engineering | html | No | No internships found |
-| CIMMYT (Workable) | html | No | JS-rendered, returns 0 |
-| D-ploy (Workable) | html | No | JS-rendered, returns 0 |
-| WaterAid Bangladesh | html | No | JS-rendered, returns 0 |
-| Plivix Technologies | html | No | No internship links found |
+Read from the process environment (GitHub Actions secrets/variables) — no
+`.env.local` is needed in CI:
 
-## Removed Sources
-
-None yet.
-
-## Requirements
-
-- Python 3.11+
-- `requests`, `beautifulsoup4`, `supabase`
-- `playwright` with Chromium (for `ashby_html` sources)
-- Supabase project with schema applied
-
-## Environment Variables
-
-See `.env.example` for required variables:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
+
+Requirements: Python 3.11+, `requests`, `beautifulsoup4`, `supabase`,
+`playwright` with Chromium for `html_js` sources.

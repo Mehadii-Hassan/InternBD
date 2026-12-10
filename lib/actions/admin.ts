@@ -495,3 +495,132 @@ export async function deleteSponsorBanner(formData: FormData) {
 
   return { success: true };
 }
+
+import { revalidatePath } from "next/cache";
+
+type ScrapeRunSummary = {
+  status: string | null;
+  found: number;
+  inserted: number;
+  errors: number;
+  finished_at: string | null;
+};
+
+export async function getScrapeSources() {
+  await requireAdmin();
+  const supabase = createServiceClient();
+
+  const sources: any[] = [];
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from("scrape_sources")
+      .select("id, name, url, type, is_active, is_trusted")
+      .order("name", { ascending: true })
+      .range(from, from + pageSize - 1);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    const rows = data || [];
+    sources.push(...rows);
+    if (rows.length < pageSize) {
+      break;
+    }
+  }
+
+  const { data: runs, error: runsError } = await supabase
+    .from("scrape_runs")
+    .select("source_name, status, found, inserted, errors, finished_at")
+    .order("created_at", { ascending: false })
+    .limit(500);
+
+  if (runsError) {
+    throw new Error(runsError.message);
+  }
+
+  const latestBySource = new Map<string, ScrapeRunSummary>();
+  for (const run of runs || []) {
+    if (!run.source_name || latestBySource.has(run.source_name)) {
+      continue;
+    }
+    latestBySource.set(run.source_name, {
+      status: run.status ?? null,
+      found: run.found ?? 0,
+      inserted: run.inserted ?? 0,
+      errors: run.errors ?? 0,
+      finished_at: run.finished_at ?? null,
+    });
+  }
+
+  return sources.map((s: any) => ({
+    id: s.id,
+    name: s.name,
+    url: s.url,
+    type: s.type,
+    is_active: s.is_active ?? false,
+    is_trusted: s.is_trusted ?? false,
+    lastRun: latestBySource.get(s.name) ?? null,
+  }));
+}
+
+export async function setScrapeSourceActive(id: string, active: boolean) {
+  await requireAdmin();
+
+  if (!id) {
+    return { success: false, error: "Missing ID" };
+  }
+
+  const supabase = createServiceClient();
+
+  const { error } = await supabase
+    .from("scrape_sources")
+    .update({ is_active: active })
+    .eq("id", id);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  await logAdminAction(
+    "scrape_source_active",
+    "scrape_source",
+    id,
+    JSON.stringify({ value: active })
+  );
+
+  revalidatePath("/admin/sources");
+
+  return { success: true };
+}
+
+export async function setScrapeSourceTrusted(id: string, trusted: boolean) {
+  await requireAdmin();
+
+  if (!id) {
+    return { success: false, error: "Missing ID" };
+  }
+
+  const supabase = createServiceClient();
+
+  const { error } = await supabase
+    .from("scrape_sources")
+    .update({ is_trusted: trusted })
+    .eq("id", id);
+
+  if (error) {
+    return { success: false, error: error.message };
+  }
+
+  await logAdminAction(
+    "scrape_source_trusted",
+    "scrape_source",
+    id,
+    JSON.stringify({ value: trusted })
+  );
+
+  revalidatePath("/admin/sources");
+
+  return { success: true };
+}

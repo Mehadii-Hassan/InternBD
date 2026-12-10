@@ -5,10 +5,10 @@
 
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-const telegramBotToken = process.env.TELEGRAM_BOT_TOKEN!;
-const telegramChannelId = process.env.TELEGRAM_CHANNEL_ID!;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const telegramBotToken = process.env.TELEGRAM_BOT_TOKEN;
+const telegramChannelId = process.env.TELEGRAM_CHANNEL_ID;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://internbd.com";
 
 if (!supabaseUrl || !supabaseServiceKey) {
@@ -23,7 +23,7 @@ if (!telegramBotToken || !telegramChannelId) {
 
 const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-async function sendTelegramMessage(text: string) {
+async function sendTelegramMessage(text) {
   const url = `https://api.telegram.org/bot${telegramBotToken}/sendMessage`;
   const response = await fetch(url, {
     method: "POST",
@@ -83,7 +83,7 @@ ${internship.is_paid === "Paid" ? `💰 ${internship.stipend || "Paid"}` : "💼
 🔗 <a href="${siteUrl}/internship/${internship.id}">View Details & Apply</a>
       `.trim();
 
-      await sendTelegramMessage(text);
+      await sendTelegramMessage(message);
       console.log(`Posted: ${internship.title} at ${internship.company_name}`);
 
       // Small delay to avoid rate limiting

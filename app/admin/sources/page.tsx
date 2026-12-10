@@ -1,174 +1,263 @@
-"use client";
-
 export const dynamic = 'force-dynamic';
 
-import { useState } from "react";
-import { toggleCompanyTrust } from "@/lib/actions/admin";
-import { Shield, Plus } from "lucide-react";
+import {
+  getScrapeSources,
+  setScrapeSourceActive,
+  setScrapeSourceTrusted,
+} from "@/lib/actions/admin";
 
-interface ScrapeSource {
-  id: string;
-  name: string;
-  url: string;
-  type: string;
-  is_active: boolean;
-  is_trusted: boolean;
-  created_at: string;
+function formatRunTime(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+  return date.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
-const MOCK_SOURCES: ScrapeSource[] = [
-  { id: "1", name: "Commure Bangladesh", url: "https://jobs.ashbyhq.com/commure", type: "ashby_html", is_active: true, is_trusted: true, created_at: "2026-11-20" },
-  { id: "2", name: "Field Nation (Lever)", url: "https://jobs.lever.co/fieldnation", type: "ats_json", is_active: true, is_trusted: true, created_at: "2026-11-20" },
-  { id: "3", name: "RWS TrainAI (Lever)", url: "https://jobs.lever.co/rws", type: "ats_json", is_active: true, is_trusted: true, created_at: "2026-11-20" },
-  { id: "4", name: "Bangladesh Software Solution", url: "https://bssoln.com/careers", type: "html", is_active: true, is_trusted: true, created_at: "2026-11-20" },
-];
+function isRedirectError(error: unknown): boolean {
+  if (typeof error !== "object" || error === null || !("digest" in error)) {
+    return false;
+  }
+  const digest = (error as { digest?: unknown }).digest;
+  return (
+    typeof digest === "string" &&
+    (digest.startsWith("NEXT_REDIRECT") || digest.startsWith("NEXT_NOT_FOUND"))
+  );
+}
 
-export default function SourcesPage() {
-  const [sources, setSources] = useState<ScrapeSource[]>(MOCK_SOURCES);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [newSource, setNewSource] = useState({ name: "", url: "", type: "html", is_trusted: false });
+export default async function SourcesPage() {
+  let sources: Awaited<ReturnType<typeof getScrapeSources>> = [];
+  let loadFailed = false;
 
-  async function handleToggleTrust(slug: string, current: boolean) {
-    const formData = new FormData();
-    formData.append("company_slug", slug);
-    formData.append("is_trusted", String(!current));
-
-    try {
-      const result = await toggleCompanyTrust(formData);
-      if (result.error) {
-        alert(result.error);
-      } else {
-        setSources(sources.map((s) => (s.name.toLowerCase().replace(/\s+/g, "-") === slug ? { ...s, is_trusted: !current } : s)));
-      }
-    } catch {
-      alert("Failed to update trust status");
+  try {
+    sources = await getScrapeSources();
+  } catch (error) {
+    if (isRedirectError(error)) {
+      throw error;
     }
+    loadFailed = true;
   }
 
+  async function toggleActiveAction(formData: FormData) {
+    "use server";
+    const id = formData.get("id") as string | null;
+    const value = formData.get("value") === "true";
+    if (!id) {
+      return;
+    }
+    await setScrapeSourceActive(id, value);
+  }
+
+  async function toggleTrustedAction(formData: FormData) {
+    "use server";
+    const id = formData.get("id") as string | null;
+    const value = formData.get("value") === "true";
+    if (!id) {
+      return;
+    }
+    await setScrapeSourceTrusted(id, value);
+  }
+
+  const activeCount = sources.filter((source) => source.is_active).length;
+  const trustedCount = sources.filter((source) => source.is_trusted).length;
+
+  const stats = [
+    { label: "Total sources", value: sources.length },
+    { label: "Active", value: activeCount },
+    { label: "Trusted", value: trustedCount },
+  ];
+
+  const buttonClass =
+    "inline-flex h-9 max-md:h-11 items-center justify-center rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+
   return (
-    <div>
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 text-bangla">Scrape Sources</h1>
-            <p className="text-slate-600 dark:text-slate-400 text-sm">Manage automatic internship collection sources.</p>
-          </div>
-          <button
-            onClick={() => setEditingId("new")}
-            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <Plus className="w-3 h-3" /> Add Source
-          </button>
-        </div>
-
-        <div className="overflow-x-auto rounded-xl border border-border bg-card">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-secondary">
-              <tr className="text-slate-600 dark:text-slate-400">
-                <th className="px-4 py-3 font-medium">Source</th>
-                <th className="px-4 py-3 font-medium hidden sm:table-cell">Type</th>
-                <th className="px-4 py-3 font-medium hidden sm:table-cell">Status</th>
-                <th className="px-4 py-3 font-medium hidden sm:table-cell">Trusted</th>
-                <th className="px-4 py-3 font-medium text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {editingId === "new" ? (
-                <tr className="border-t border-border bg-secondary/50">
-                  <td className="px-4 py-3 align-top">
-                    <input
-                      className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-slate-900 dark:text-slate-100 transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                      placeholder="Source name"
-                      value={newSource.name}
-                      onChange={(e) => setNewSource({ ...newSource, name: e.target.value })}
-                    />
-                  </td>
-                  <td className="hidden px-4 py-3 align-top sm:table-cell">
-                    <select
-                      className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-slate-900 dark:text-slate-100 transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                      value={newSource.type}
-                      onChange={(e) => setNewSource({ ...newSource, type: e.target.value as any })}
-                    >
-                      <option value="html">HTML Page</option>
-                      <option value="ats_json">Lever JSON API</option>
-                      <option value="ashby_html">Ashby Careers</option>
-                    </select>
-                  </td>
-                  <td className="hidden px-4 py-3 align-top sm:table-cell">
-                    <span className="inline-flex h-6 items-center rounded-full border border-border bg-secondary px-2 text-xs font-medium text-slate-700 dark:text-slate-300">Active</span>
-                  </td>
-                  <td className="hidden px-4 py-3 align-top sm:table-cell">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={newSource.is_trusted}
-                        onChange={(e) => setNewSource({ ...newSource, is_trusted: e.target.checked })}
-                        className="w-4 h-4 rounded border-border text-primary accent-primary"
-                      />
-                      Trusted
-                    </label>
-                  </td>
-                  <td className="px-4 py-3 align-top text-right">
-                    <button
-                      onClick={() => {
-                        setEditingId(null);
-                      }}
-                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      Save
-                    </button>
-                    <button
-                      onClick={() => setEditingId(null)}
-                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 dark:hover:bg-red-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ml-1"
-                    >
-                      Cancel
-                    </button>
-                  </td>
-                </tr>
-              ) : (
-                sources.map((source) => (
-                  <tr key={source.id} className="border-t border-border transition-colors duration-150 hover:bg-secondary/50">
-                    <td className="px-4 py-3 align-top">
-                      <div className="flex items-center gap-2">
-                        <Shield className="w-3 h-3 text-slate-600 dark:text-slate-400" />
-                        <span className="text-slate-900 dark:text-slate-100">{source.name}</span>
-                      </div>
-                    </td>
-                    <td className="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-400 sm:table-cell">
-                      {source.type}
-                    </td>
-                    <td className="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-400 sm:table-cell">
-                      <span className="inline-flex h-6 items-center rounded-full border border-border bg-secondary px-2 text-xs font-medium text-slate-700 dark:text-slate-300">Active</span>
-                    </td>
-                    <td className="hidden px-4 py-3 align-top sm:table-cell">
-                      <label className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={source.is_trusted}
-                          onChange={() => handleToggleTrust(source.name.toLowerCase().replace(/\s+/g, "-"), source.is_trusted)}
-                          className="w-4 h-4 rounded border-border text-primary accent-primary"
-                        />
-                        {source.is_trusted ? "Trusted" : "Not Trusted"}
-                      </label>
-                    </td>
-                    <td className="px-4 py-3 align-top text-right">
-                      <button
-                        onClick={() => alert("Edit source functionality coming soon")}
-                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-slate-900 dark:text-slate-100 transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                      >
-                        Edit
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="mt-6 text-xs text-slate-600 dark:text-slate-400">
-          <p>Sources are scraped automatically every day at 06:00 Bangladesh time via GitHub Actions. Trusted sources have their submissions auto-approved.</p>
-        </div>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold text-foreground">Scrape sources</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Active sources are scraped at 06:00 and 18:00 Bangladesh time. Trusted
+          sources auto-approve verified posts.
+        </p>
       </div>
-    
+
+      {loadFailed ? (
+        <div className="rounded-xl border border-border bg-card p-4">
+          <p className="text-sm text-muted-foreground">
+            Scrape sources could not be loaded right now. Please try again later.
+          </p>
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-border bg-card p-4"
+              >
+                <p className="text-sm text-muted-foreground">{stat.label}</p>
+                <p className="mt-1 text-xl font-semibold text-foreground">
+                  {stat.value}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {sources.length === 0 ? (
+            <div className="rounded-xl border border-border bg-card px-4 py-10 text-center">
+              <p className="text-sm text-muted-foreground">No sources yet.</p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto rounded-xl border border-border bg-card">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead className="bg-secondary">
+                  <tr>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                      Source
+                    </th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                      Type
+                    </th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                      Trusted
+                    </th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                      Status
+                    </th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                      Last run
+                    </th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sources.map((source) => (
+                    <tr
+                      key={source.id}
+                      className="border-t border-border transition-colors duration-150 hover:bg-secondary/50"
+                    >
+                      <td className="px-4 py-3 align-top">
+                        <div className="min-w-[220px]">
+                          <p className="font-semibold text-foreground">
+                            {source.name}
+                          </p>
+                          {source.url ? (
+                            <a
+                              href={source.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="mt-0.5 block max-w-[320px] truncate text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                            >
+                              {source.url}
+                            </a>
+                          ) : null}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        <span className="inline-flex h-6 items-center rounded-full border border-transparent bg-secondary px-2 text-xs font-medium text-foreground">
+                          {source.type}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        {source.is_trusted ? (
+                          <span className="inline-flex h-6 items-center rounded-full border border-transparent bg-primary/10 px-2 text-xs font-medium text-primary">
+                            Trusted
+                          </span>
+                        ) : (
+                          <span className="inline-flex h-6 items-center rounded-full border border-border bg-transparent px-2 text-xs font-medium text-muted-foreground">
+                            Standard
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        {source.is_active ? (
+                          <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+                            <span className="h-2 w-2 rounded-full bg-primary" />
+                            Active
+                          </span>
+                        ) : (
+                          <span className="text-sm text-muted-foreground">
+                            Paused
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        {source.lastRun ? (
+                          <div className="min-w-[180px]">
+                            <p className="text-sm capitalize text-foreground">
+                              {source.lastRun.status || "—"}
+                            </p>
+                            {source.lastRun.finished_at ? (
+                              <p className="mt-0.5 text-xs text-muted-foreground">
+                                {formatRunTime(source.lastRun.finished_at)}
+                              </p>
+                            ) : null}
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              found {source.lastRun.found} · inserted{" "}
+                              {source.lastRun.inserted} · errors{" "}
+                              {source.lastRun.errors}
+                            </p>
+                          </div>
+                        ) : (
+                          <span className="text-sm text-muted-foreground">
+                            Never
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <form action={toggleActiveAction}>
+                            <input
+                              type="hidden"
+                              name="id"
+                              value={source.id}
+                            />
+                            <input
+                              type="hidden"
+                              name="value"
+                              value={String(!source.is_active)}
+                            />
+                            <button type="submit" className={buttonClass}>
+                              {source.is_active ? "Pause" : "Resume"}
+                            </button>
+                          </form>
+                          <form action={toggleTrustedAction}>
+                            <input
+                              type="hidden"
+                              name="id"
+                              value={source.id}
+                            />
+                            <input
+                              type="hidden"
+                              name="value"
+                              value={String(!source.is_trusted)}
+                            />
+                            <button type="submit" className={buttonClass}>
+                              {source.is_trusted ? "Untrust" : "Trust"}
+                            </button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <p className="text-sm text-muted-foreground">
+            New sources are added in scraper/sources.json in the repo; they
+            appear here after the next scrape run. Paused sources are skipped.
+          </p>
+        </>
+      )}
+    </div>
   );
 }

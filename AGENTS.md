@@ -7,7 +7,7 @@ This is the permanent rulebook for every future session working on the InternBD 
 InternBD is a free site where students and fresh graduates in Bangladesh find internships.
 
 **Sources:**
-- Daily scraper (GitHub Actions at 06:00 Bangladesh time = 00:00 UTC)
+- Daily scraper x2 (GitHub Actions 06:00 + 18:00 Bangladesh time; Python in scraper/, sources in scraper/sources.json mirrored to scrape_sources DB, admin page toggles active/trusted; dry-run: python scraper/scraper.py --dry-run)
 - Public submissions (reviewed in admin first, never auto-approved, never inherit trusted status)
 - Admin posts
 

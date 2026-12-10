@@ -5,9 +5,9 @@
 
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-const resendApiKey = process.env.RESEND_API_KEY!;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const resendApiKey = process.env.RESEND_API_KEY;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://internbd.com";
 
 if (!supabaseUrl || !supabaseServiceKey) {
@@ -45,7 +45,7 @@ async function sendEmail({ to, subject, html }) {
   return response.json();
 }
 
-async function getNewInternships(since: Date, categories?: string[], locations?: string[]) {
+async function getNewInternships(since, categories, locations) {
   let query = supabase
     .from("internships")
     .select("*")
