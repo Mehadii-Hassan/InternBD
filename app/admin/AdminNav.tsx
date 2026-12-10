@@ -1,53 +1,87 @@
 "use client";
 
 import Link from "next/link";
-import { LogOut } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 export const dynamic = 'force-dynamic';
 
+const LINKS = [
+  { href: "/admin/dashboard", label: "Dashboard" },
+  { href: "/admin/moderate", label: "Moderation" },
+  { href: "/admin/sources", label: "Sources" },
+  { href: "/admin/boost-requests", label: "Boost requests" },
+  { href: "/admin/sponsor-banners", label: "Sponsor banners" },
+  { href: "/admin/contact-messages", label: "Messages" },
+];
+
 export default function AdminNav() {
+  const pathname = usePathname();
+
   async function handleLogout() {
     await fetch("/api/admin/logout", { method: "POST" });
     window.location.href = "/";
   }
 
   return (
-    <nav className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-md">
-      <div className="px-4 py-3 lg:px-8 flex items-center justify-between">
-        <Link href="/admin/dashboard" className="flex items-center gap-2 text-bangla font-bold text-lg tracking-tight">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-sm">
-            IB
-          </div>
-          <span className="text-inter">Admin</span>
+    <header className="sticky top-0 z-40 border-b border-border bg-card">
+      <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-4 sm:gap-4 sm:px-6 lg:px-8">
+        <Link href="/admin/dashboard" className="inline-flex min-h-11 shrink-0 items-center text-base font-semibold text-slate-900 dark:text-slate-100">
+          InternBD Admin
         </Link>
 
-        <div className="hidden md:flex items-center gap-4">
-          <Link href="/admin/dashboard" className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">
-            Dashboard
-          </Link>
-          <Link href="/admin/moderate" className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">
-            Moderation
-          </Link>
-          <Link href="/admin/sources" className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">
-            Sources
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="px-3 py-1.5 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-          >
-            <LogOut className="w-4 h-4 mr-1" /> Sign Out
-          </button>
-        </div>
-        
-        <div className="md:hidden flex items-center gap-2">
-          <button
-            onClick={handleLogout}
-            className="px-3 py-1.5 text-xs font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-          >
-            <LogOut className="w-3 h-3 mr-1" /> Sign Out
-          </button>
-        </div>
+        <nav className="hidden flex-1 items-center justify-center gap-5 whitespace-nowrap lg:flex" aria-label="Admin">
+          {LINKS.map((link) => {
+            const active = pathname === link.href || pathname?.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap text-sm transition-colors duration-150",
+                  active
+                    ? "font-medium text-primary"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="ml-auto inline-flex h-11 shrink-0 items-center justify-center rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:ml-0"
+        >
+          Logout
+        </button>
       </div>
-    </nav>
+
+      <nav className="w-full overflow-x-auto border-t border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden" aria-label="Admin">
+        <div className="flex w-max min-w-full gap-1 px-3 py-1.5">
+          {LINKS.map((link) => {
+            const active = pathname === link.href || pathname?.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 text-sm transition-colors duration-150",
+                  active
+                    ? "font-medium text-primary"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </header>
   );
 }

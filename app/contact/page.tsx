@@ -1,29 +1,26 @@
-
 import { ContactForm } from "@/components/ContactForm";
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-foreground text-bangla mb-6">Contact Us</h1>
-        <p className="text-muted-foreground mb-8 max-w-2xl">
-          Have questions, feedback, or partnership inquiries? We'd love to hear from you.
-          Fill out the form below and we'll get back to you as soon as possible.
-        </p>
+    <div className="bg-background py-10 lg:py-16">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[720px]">
+          <h1 className="text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 dark:text-slate-100 text-bangla mb-4">Contact Us</h1>
+          <p className="text-base lg:text-lg leading-relaxed text-slate-600 dark:text-slate-400 mb-8 max-w-[720px]">
+            Have questions, feedback, or partnership inquiries? We'd love to hear from you.
+            Fill out the form below and we'll get back to you as soon as possible.
+          </p>
+        </div>
 
-        <ContactForm />
-
-        <div className="mt-12 pt-8 border-t">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Other ways to reach us</h3>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <a href="mailto:hello@internbd.com" className="flex items-center gap-3 p-4 rounded-lg border border-input bg-card hover:bg-secondary transition-colors">
-              <svg className="w-6 h-6 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <div>
-                <p className="text-sm font-medium text-foreground">Email</p>
-                <p className="text-sm text-muted-foreground">hello@internbd.com</p>
-              </div>
+        <div className="grid gap-10 lg:grid-cols-5">
+          <div className="lg:col-span-3">
+            <ContactForm />
+          </div>
+          <div className="lg:col-span-2">
+            <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 mb-4">Other ways to reach us</h2>
+            <a href="mailto:hello@internbd.com" className="block rounded-xl border border-border bg-card p-5 transition-colors duration-150 hover:border-slate-300 dark:hover:border-slate-700">
+              <p className="text-sm font-medium text-slate-900 dark:text-slate-100">Email</p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">hello@internbd.com</p>
             </a>
           </div>
         </div>

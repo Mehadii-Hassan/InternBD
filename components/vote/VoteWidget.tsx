@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { ThumbsUp, ThumbsDown, ShieldCheck, AlertCircle } from "lucide-react";
+import { ThumbsUp, ThumbsDown, ShieldAlert } from "lucide-react";
 import { voteOnInternship } from "@/lib/actions/internships";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +55,15 @@ export function VoteWidget({
     else trustBadge = "disputed";
   }
 
+  const trustText =
+    total === 0
+      ? "No votes yet. Be the first to vote."
+      : trustBadge === "likely-fake"
+      ? `Community: mostly fake (${total} votes)`
+      : trustBadge === "community-trusted"
+      ? `Community: mostly real (${total} votes)`
+      : `Community: mixed (${total} votes)`;
+
   const handleVote = useCallback(
     async (vote: "real" | "fake") => {
       if (!voterHash) return;
@@ -88,141 +97,112 @@ export function VoteWidget({
     [internshipId, voterHash, showReason, reason]
   );
 
+  const buttonBase = cn(
+    "inline-flex flex-1 items-center justify-center gap-2 rounded-lg border font-medium transition-colors duration-150 disabled:opacity-60",
+    compact ? "h-9 text-sm" : "h-11 text-base"
+  );
+  const realClass = cn(
+    buttonBase,
+    myVote === "real"
+      ? "border-primary bg-primary/10 text-primary"
+      : "border-border text-foreground hover:bg-secondary"
+  );
+  const fakeClass = cn(
+    buttonBase,
+    myVote === "fake"
+      ? "border-red-300 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950/40 dark:text-red-400"
+      : "border-border text-foreground hover:bg-secondary"
+  );
+
   return (
-    <div className={cn("rounded-xl border border-border bg-card p-4", compact ? "p-3" : "p-4", className)}>
+    <div className={cn("rounded-xl border border-border bg-card", compact ? "p-3" : "p-5", className)}>
       {voteMessage && (
         <div
           className={cn(
-            "mb-3 px-3 py-2 rounded text-sm",
+            "mb-3 rounded-lg border px-3 py-2 text-sm",
             voteMessage.type === "success"
-              ? "bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300"
-              : "bg-destructive/10 dark:bg-destructive/30 text-destructive dark:text-destructive/40"
+              ? "border-border text-foreground"
+              : "border-red-200 text-red-700 dark:border-red-900 dark:text-red-400"
           )}
         >
           {voteMessage.text}
         </div>
       )}
 
-      <div className="flex items-center gap-2 mb-3">
-        <ShieldCheck className="w-4 h-4" />
-        <span
-          className={cn(
-            "text-xs font-bold uppercase tracking-wider",
-            trustBadge === "community-trusted"
-              ? "bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400"
-              : trustBadge === "no-votes"
-              ? "bg-muted dark:bg-muted/30 text-muted-foreground"
-              : trustBadge === "disputed"
-              ? "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400"
-              : "bg-destructive/10 dark:bg-destructive/30 text-destructive dark:text-destructive/40"
-          )}
+      {!compact && (
+        <h3 className="text-base font-semibold text-foreground">Is this internship real?</h3>
+      )}
+
+      <div className={cn("flex", compact ? "gap-2" : "mt-4 gap-3")}>
+        <button
+          type="button"
+          onClick={() => handleVote("real")}
+          disabled={submitting || myVote === "real"}
+          className={realClass}
         >
-          {trustBadge === "community-trusted"
-            ? "Community Trusted"
-            : trustBadge === "no-votes"
-            ? "No Votes Yet"
-            : trustBadge === "disputed"
-            ? "Disputed"
-            : "Likely Fake"}
-        </span>
+          <ThumbsUp className="h-4 w-4" />
+          <span>Looks Real</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setShowReason(true);
+            handleVote("fake");
+          }}
+          disabled={submitting || myVote === "fake"}
+          className={fakeClass}
+        >
+          <ThumbsDown className="h-4 w-4" />
+          <span>Looks Fake</span>
+        </button>
       </div>
 
-      {trustBadge === "likely-fake" && (
-        <div className="mb-3 p-3 rounded-lg bg-destructive/10 border border-destructive/20">
-          <div className="flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-destructive mt-0.5" />
-            <p className="text-sm text-destructive dark:text-destructive/40">
-              This listing has been flagged as potentially fake by the community. Verify before applying.
-            </p>
-          </div>
+      <div className={cn("h-1.5 overflow-hidden rounded-full bg-secondary", compact ? "mt-3" : "mt-4")}>
+        <div
+          className="h-full rounded-full bg-primary transition-[width] duration-200"
+          style={{ width: `${realPct}%` }}
+        />
+      </div>
+
+      {total > 0 && !compact && (
+        <div className="mt-2 flex justify-between text-sm text-muted-foreground">
+          <span>{realVotes} real ({realPct}%)</span>
+          <span>{fakeVotes} fake ({fakePct}%)</span>
         </div>
       )}
 
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5">
-            <button
-              onClick={() => handleVote("real")}
-              disabled={submitting || myVote === "real"}
-              className={cn(
-                "flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all",
-                myVote === "real"
-                  ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 shadow-sm"
-                  : "bg-secondary text-foreground/60 hover:bg-green-50/50 hover:text-green-600 dark:hover:text-green-400"
-              )}
-            >
-              <ThumbsUp className="w-3 h-3" />
-              <span>Looks Real</span>
-            </button>
-            <span className="text-xs font-medium text-foreground">{realVotes}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <button
-              onClick={() => {
-                setShowReason(true);
-                handleVote("fake");
-              }}
-              disabled={submitting || myVote === "fake"}
-              className={cn(
-                "flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all",
-                myVote === "fake"
-                  ? "bg-destructive/10 dark:bg-destructive/30 text-destructive dark:text-destructive/40 shadow-sm"
-                  : "bg-secondary text-foreground/60 hover:bg-destructive/50 hover:text-destructive dark:hover:text-destructive/40"
-              )}
-            >
-              <ThumbsDown className="w-3 h-3" />
-              <span>Looks Fake</span>
-            </button>
-            <span className="text-xs font-medium text-foreground">{fakeVotes}</span>
-          </div>
+      {total > 0 && compact && (
+        <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+          <span>{realVotes} real</span>
+          <span>{fakeVotes} fake</span>
         </div>
+      )}
 
-        {total > 0 && (
-          <>
-            <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden">
-              <div
-                className={cn(
-                  "h-full rounded-full transition-all duration-500",
-                  realPct > fakePct ? "bg-green-500" : "bg-destructive"
-                )}
-                style={{ width: `${Math.max(realPct, fakePct)}%` }}
-              />
-            </div>
-            <div className="flex justify-between text-xs text-muted-foreground mt-1">
-              <span>Real {realPct}%</span>
-              <span>Fake {fakePct}%</span>
-            </div>
-          </>
-        )}
+      {!compact && <p className="mt-3 text-sm text-muted-foreground">{trustText}</p>}
 
-        {showReason && myVote === "fake" && (
-          <div className="mt-2">
-            <label className="text-xs font-medium text-foreground/70 block mb-1">
-              Why do you think it's fake?
-            </label>
-            <select
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              className="w-full px-2 py-1.5 rounded border border-border bg-background text-sm outline-none focus:ring-1 focus-ring-primary"
-            >
-              <option value="">Select a reason</option>
-              <option value="asked_money">Asked for money or payment</option>
-              <option value="no_company_info">No company information</option>
-              <option value="suspicious_contact">Suspicious contact details</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-        )}
+      {showReason && myVote === "fake" && (
+        <div className="mt-3">
+          <label className="mb-1.5 block text-sm font-medium text-foreground">
+            Why do you think it's fake?
+          </label>
+          <select
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary"
+          >
+            <option value="">Select a reason</option>
+            <option value="asked_money">Asked for money or payment</option>
+            <option value="no_company_info">No company information</option>
+            <option value="suspicious_contact">Suspicious contact details</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      )}
 
-        {total === 0 && (
-          <p className="text-xs text-muted-foreground text-center">No votes yet. Be the first to vote!</p>
-        )}
-      </div>
-
-      {compact && total > 0 && (
-        <div className="mt-2 text-[10px] text-muted-foreground flex justify-between">
-          <span>{realVotes} Real</span>
-          <span>{fakeVotes} Fake</span>
+      {!compact && (
+        <div className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+          <p>Never pay to apply. Real employers never ask for money.</p>
         </div>
       )}
     </div>

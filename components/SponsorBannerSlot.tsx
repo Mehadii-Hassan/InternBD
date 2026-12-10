@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { getActiveSponsorBanners } from "@/lib/actions/internships-public";
 import Image from "next/image";
 
-interface SponsorBanner {
+export interface SponsorBanner {
   id: string;
   image_url: string;
   link_url: string;
@@ -14,62 +14,59 @@ interface SponsorBanner {
 
 interface SponsorBannerSlotProps {
   position: "listings" | "detail";
+  serverBanner?: SponsorBanner | null;
 }
 
-export function SponsorBannerSlot({ position }: SponsorBannerSlotProps) {
-  const [banner, setBanner] = useState<SponsorBanner | null>(null);
+export function SponsorBannerSlot({ position, serverBanner }: SponsorBannerSlotProps) {
+  const [clientBanner, setClientBanner] = useState<SponsorBanner | null>(null);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
+    if (serverBanner !== undefined) return;
     async function fetchBanner() {
       try {
         const result = await getActiveSponsorBanners(position);
         if (result.banner && !result.error) {
-          setBanner(result.banner);
+          setClientBanner(result.banner);
         }
       } catch {
         // Silently fail
       }
     }
     fetchBanner();
-  }, [position]);
+  }, [position, serverBanner]);
+
+  const banner = serverBanner !== undefined ? serverBanner : clientBanner;
 
   if (!banner || dismissed) return null;
 
   return (
-    <div className="mb-6 bg-card border border-border rounded-xl overflow-hidden">
+    <div className="relative mb-6 overflow-hidden rounded-xl border border-border bg-card">
       <a
         href={banner.link_url}
         target="_blank"
         rel="noopener noreferrer"
-        className="block relative group"
+        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label="Sponsor banner"
       >
-        <Image
-          fill
-          src={banner.image_url}
-          alt="Sponsor banner"
-          className="w-full h-auto max-h-48 object-cover"
-          sizes="(max-width: 768px) 100vw, 50vw"
-        />
-        <div className="absolute top-2 right-2 flex gap-1">
-          <a
-            href={banner.link_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-1.5 bg-background/80 backdrop-blur rounded-full hover:bg-background transition-colors"
-            aria-label="Open sponsor link"
-          >
-            <span className="w-4 h-4">↗</span>
-          </a>
-          <button
-            onClick={() => setDismissed(true)}
-            className="p-1.5 bg-background/80 backdrop-blur rounded-full hover:bg-background transition-colors"
-            aria-label="Dismiss banner"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        <div className="relative h-40 sm:h-48">
+          <Image
+            fill
+            src={banner.image_url}
+            alt="Sponsor banner"
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 1200px"
+          />
         </div>
       </a>
+      <button
+        type="button"
+        onClick={() => setDismissed(true)}
+        className="absolute right-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label="Dismiss banner"
+      >
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
     </div>
   );
 }

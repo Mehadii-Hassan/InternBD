@@ -1,58 +1,47 @@
-
 import Link from "next/link";
 import { getInternships } from "@/lib/actions/internships";
+import { InternshipCardV2 } from "@/components/InternshipCardV2";
 
 export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
-  
+
   // Convert slug back to company name (approximate)
-  const companyName = slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  const companyName = slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
   const { internships } = await getInternships({ company: companyName });
 
+  const locations = Array.from(new Set(internships.map((internship) => internship.location).filter(Boolean)));
+  const initials = companyName.split(" ").map((word) => word[0]).join("").toUpperCase().slice(0, 2);
+
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <Link
-            href="/companies"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/90 text-sm font-medium mb-4"
-          >
-            ← Back to companies
-          </Link>
-          <h1 className="text-2xl font-bold text-foreground text-bangla mb-2">{companyName}</h1>
-          <p className="text-muted-foreground text-sm">
-            {internships.length} internship{internships.length !== 1 ? "s" : ""} from this company
-          </p>
+    <div className="bg-background py-10 lg:py-16">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/companies"
+          className="mb-6 inline-block text-sm text-slate-600 transition-colors duration-150 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
+        >
+          ← Back to companies
+        </Link>
+
+        <div className="mb-8 flex items-center gap-4">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-base font-semibold text-slate-700 dark:text-slate-300">
+            {initials}
+          </div>
+          <div>
+            <h1 className="text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 dark:text-slate-100 text-bangla">{companyName}</h1>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              {internships.length} open internship{internships.length !== 1 ? "s" : ""}
+              {locations.length > 0 ? ` · ${locations.join(", ")}` : ""}
+            </p>
+          </div>
         </div>
 
         {internships.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground">No internships available from this company.</p>
-          </div>
+          <p className="text-base text-slate-600 dark:text-slate-400">No internships available from this company.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2">
             {internships.map((internship) => (
-              <div key={internship.id} className="bg-card border border-input rounded-xl p-4 hover:bg-secondary hover:border-primary transition-colors group">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-green-200 dark:bg-green-800/50 text-green-900 dark:text-green-100">
-                    {internship.is_paid}
-                  </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-secondary text-foreground/60">
-                    {internship.work_mode}
-                  </span>
-                </div>
-                <Link href={`/internship/${internship.id}`} className="block">
-                  <h3 className="font-semibold text-foreground text-bangla line-clamp-1 mb-1 text-lg group-hover:text-primary transition-colors">
-                    {internship.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-3">{internship.location}</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-foreground">{internship.stipend}</span>
-                    <span className="text-xs text-muted-foreground">Apply by {internship.deadline}</span>
-                  </div>
-                </Link>
-              </div>
+              <InternshipCardV2 key={internship.id} internship={internship} />
             ))}
           </div>
         )}

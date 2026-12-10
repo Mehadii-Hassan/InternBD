@@ -81,9 +81,22 @@ export function middleware(request: NextRequest) {
     { path: "/admin/login", limit: 5, windowMs: 900000 }, // 5 login attempts/15min
   ];
   
+  const isPrefetch =
+    request.headers.get("next-router-prefetch") === "1" ||
+    request.headers.get("rsc") === "1" ||
+    request.headers.get("purpose") === "prefetch" ||
+    request.headers.get("sec-purpose") === "prefetch";
+
   for (const route of rateLimitRoutes) {
     if (path.startsWith(route.path)) {
-      const { allowed, remaining, resetTime } = checkRateLimit(ip, route.limit, route.windowMs, request);
+      const isPageRoute = !route.path.startsWith("/api/");
+      const isExemptPageRequest =
+        isPageRoute &&
+        (isPrefetch || request.method === "GET" || request.method === "HEAD");
+      if (isExemptPageRequest) {
+        break;
+      }
+      const { allowed, remaining, resetTime } = checkRateLimit(`${ip}:${route.path}`, route.limit, route.windowMs, request);
       
       response.headers.set("X-RateLimit-Limit", String(route.limit));
       response.headers.set("X-RateLimit-Remaining", String(remaining));

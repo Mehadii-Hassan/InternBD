@@ -45,71 +45,70 @@ export default function ContactMessagesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600 dark:border-slate-700 dark:border-t-slate-300" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="text-center py-12 text-destructive">
+      <div className="py-12 text-center text-sm text-red-700 dark:text-red-400">
         <p>{error}</p>
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <main>
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-2xl font-bold text-foreground">Contact Messages</h1>
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Contact Messages</h1>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-secondary">
               <tr className="border-b border-border">
-                <th className="text-left p-3 font-medium text-foreground">Name</th>
-                <th className="text-left p-3 font-medium text-foreground">Email</th>
-                <th className="text-left p-3 font-medium text-foreground">Subject</th>
-                <th className="text-left p-3 font-medium text-foreground">Status</th>
-                <th className="text-left p-3 font-medium text-foreground">Date</th>
-                <th className="w-24"></th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Name</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Email</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Subject</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Status</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Date</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400 w-24"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {messages.map((msg) => (
-                <tr key={msg.id} className="hover:bg-muted/50">
-                  <td className="p-3 font-medium text-foreground">{msg.name}</td>
-                  <td className="p-3 text-muted-foreground">{msg.email}</td>
+                <tr key={msg.id} className="border-t border-border transition-colors duration-150 hover:bg-secondary/50">
+                  <td className="p-3 font-medium text-slate-900 dark:text-slate-100">{msg.name}</td>
+                  <td className="p-3 text-slate-600 dark:text-slate-400">{msg.email}</td>
                   <td className="p-3 max-w-xs truncate">{msg.subject}</td>
-                  <td className="p-3">
+                  <td className="px-4 py-3 align-top">
                     <span
-                      className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                      className={`inline-flex h-6 items-center rounded-full border border-border bg-secondary px-2 text-xs font-medium ${
                         msg.status === "unread" || msg.status === "new"
-                          ? "bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300"
-                          : "bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300"
+                          ? "text-amber-700 dark:text-amber-400"
+                          : "text-slate-700 dark:text-slate-300"
                       }`}
                     >
                       {msg.status}
                     </span>
                   </td>
-                  <td className="p-3 text-muted-foreground text-sm">
+                  <td className="p-3 text-slate-600 dark:text-slate-400 text-sm">
                     {new Date(msg.created_at).toLocaleDateString()}
                   </td>
-                  <td className="p-3">
+                  <td className="px-4 py-3 align-top">
                     <div className="flex items-center gap-2 justify-end">
                       {(msg.status === "unread" || msg.status === "new") && (
                         <button
                           onClick={() => handleMarkAsRead(msg.id)}
-                          className="px-2 py-1 text-xs bg-primary/10 text-primary rounded hover:bg-primary/20"
+                          className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           Mark Read
                         </button>
                       )}
                       <button
                         onClick={() => handleDelete(msg.id)}
-                        className="px-2 py-1 text-xs bg-destructive/10 text-destructive rounded hover:bg-destructive/20"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 dark:hover:bg-red-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         Delete
                       </button>
@@ -121,12 +120,12 @@ export default function ContactMessagesPage() {
           </table>
         </div>
         {messages.length === 0 && (
-          <div className="text-center py-12 text-muted-foreground">
-            <Mail className="mx-auto h-8 w-8 mb-2 opacity-50" />
+          <div className="py-12 text-center text-sm text-slate-600 dark:text-slate-400">
+            <Mail className="mx-auto mb-2 h-8 w-8 text-slate-400" strokeWidth={1.5} />
             <p>No contact messages yet.</p>
           </div>
         )}
-      </div>
+      
     </main>
   );
 }

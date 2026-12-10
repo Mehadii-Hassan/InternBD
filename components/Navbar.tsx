@@ -1,103 +1,96 @@
 "use client";
 
 import * as React from "react";
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Menu, Moon, Sun } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
 
 const NAV_LINKS = [
   { label: "Internships", href: "/internships" },
   { label: "Companies", href: "/companies" },
-  { label: "Categories", href: "/categories" },
-  { label: "Locations", href: "/locations" },
-  { label: "Post Free", href: "/post" },
-  { label: "About", href: "/about" },
+  { label: "For employers", href: "/for-employers" },
 ];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const { setTheme, theme } = useTheme();
-  const isDark = theme === "dark";
-
-  const handleScroll = useCallback(() => {
-    setScrolled(window.scrollY > 10);
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
+  const { setTheme, resolvedTheme, theme } = useTheme();
+  const isDark = (resolvedTheme ?? theme) === "dark";
 
   return (
-    <>
-      <nav
-        className={cn(
-          "sticky top-0 z-40 border-b border-border/60 transition-all duration-300",
-          scrolled
-            ? "bg-background/90 backdrop-blur-sm shadow-sm"
-            : "bg-background/80 backdrop-blur-sm shadow-none"
-        )}
-      >
-        <div className="flex items-center justify-between px-4 py-3 lg:px-8">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-bangla font-bold text-lg tracking-tight"
-          >
-            <Logo className="h-6 w-6" wordmark />
-          </Link>
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          aria-label="InternBD home"
+          className="flex min-h-11 shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Logo />
+        </Link>
 
-          <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-foreground/70">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="hover:text-primary transition-colors"
+                className="text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
               >
                 {link.label}
               </Link>
             ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              data-testid="theme-toggle"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              className="p-2 rounded-md text-foreground/70 hover:bg-secondary hover:text-foreground transition-colors"
-              aria-label="Toggle dark mode"
-            >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-            <button
-              onClick={() => setOpen(true)}
-              className="lg:hidden p-2 rounded-md text-foreground/70 hover:bg-secondary transition-colors"
-              aria-label="Open menu"
-            >
-              <Menu className="w-4 h-4" />
-            </button>
-          </div>
+          </nav>
+          <Link
+            href="/post"
+            className="hidden h-11 lg:h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover md:inline-flex"
+          >
+            Post an internship
+          </Link>
+          <button
+            type="button"
+            data-testid="theme-toggle"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label="Toggle dark mode"
+          >
+            {isDark ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
         </div>
+      </div>
 
-        {open && (
-          <div className="lg:hidden bg-card border-b border-border absolute top-full left-0 right-0 z-40 animate-slide-up">
-            <div className="px-4 py-4 space-y-3">
+      {open && (
+        <div className="absolute inset-x-0 top-full z-40 border-b border-border bg-background md:hidden">
+          <nav aria-label="Mobile" className="mx-auto w-full max-w-[1200px] px-4 py-2 sm:px-6">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block px-4 py-2 rounded-lg hover:bg-secondary hover:text-primary transition-colors"
+                className="flex h-11 items-center border-b border-border text-sm font-medium text-foreground last:border-b-0"
               >
                 {link.label}
               </Link>
             ))}
-            </div>
-          </div>
-        )}
-      </nav>
-    </>
+            <Link
+              href="/post"
+              onClick={() => setOpen(false)}
+              className="mb-3 mt-3 flex h-11 w-full items-center justify-center rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover"
+            >
+              Post an internship
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 }

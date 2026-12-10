@@ -13,7 +13,7 @@ const Skeleton = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "animate-pulse rounded-md bg-muted",
+        "animate-pulse rounded-lg bg-secondary",
         variant === "text" && "h-4 w-full",
         variant === "circle" && "h-8 w-8 rounded-full",
         variant === "rect" && "h-32 w-full",

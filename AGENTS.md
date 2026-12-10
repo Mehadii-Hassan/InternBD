@@ -21,14 +21,18 @@ InternBD is a free site where students and fresh graduates in Bangladesh find in
 
 ## Design Rules
 
-- White background in light mode, polished true-dark mode.
-- Deep green-teal brand color used sparingly.
-- Amber only for urgency.
-- Hairline borders.
-- Inter + Hind Siliguri fonts.
-- Subtle Framer Motion animation (150 to 350 ms, prefers-reduced-motion respected).
-- No purple/blue gradients, no glow, no glassmorphism, no emoji icons, no photos for posts.
-- Must look like a senior designer made it, not AI-made.
+- Restraint in all design choices.
+- Slate neutrals + ONE deep green-teal brand (primary button/links/focus/selected filters only).
+- Amber/red text only deadlines <7d/<3d.
+- No gradients/glow/glass/emoji/decorative bg.
+- Inter+Hind Siliguri 400/500/600 type scale 12-44.
+- 4/8 spacing container 1200.
+- Cards 1px border radius12 no shadow at rest, hover border+shadow-sm no movement.
+- Buttons r8 h40 (44 mobile), inputs h44.
+- Motion only 150ms hover/200ms fade/skeleton, reduced-motion respected, NO framer-motion (removed).
+- Max ONE badge on card, no vote bars on cards.
+- ONE footer, no LinkedIn/Facebook.
+- Full spec in design/DESIGN_SPEC.md.
 
 ## Working Style
 
@@ -56,7 +60,7 @@ A task is done ONLY with proof from THIS session: command output, status codes, 
 
 - NEVER create or edit files inside .next by hand.
 - NEVER set eslint.ignoreDuringBuilds or typescript.ignoreBuildErrors.
-- Use next/link for internal links.
+- Use next/link for internal links (exception: query-only filter/pagination links in components/HomeInternshipList.tsx use plain anchors — measured Next soft-navigation commit loss ~50% on same-path query changes, 2026-12-10).
 - Supabase keys in .env.local are valid and use the new sb_publishable_/sb_secret_ format: use the supabase-js client only, never an Authorization: Bearer header or hand-written REST calls with them.
 - Anon must NEVER read votes, reports, removal_requests, admin_actions, scrape_runs, scrape_sources, contact messages, boost_requests, subscribers, rate_limits, view tracking, and must never write internships or companies. Schema, grants, migration_votes.sql and supabase/pending.sql are already applied.
 - The test bypass (header X-Test-Bypass = TEST_BYPASS_TOKEN) works only when NODE_ENV is not production.

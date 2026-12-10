@@ -1,17 +1,16 @@
-
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Mail, MapPin, Clock, Play, CheckCircle, Loader2, AlertCircle } from "lucide-react";
-import { getPublicInternshipById, getPublicRelatedInternships } from "@/lib/actions/internships-public";
+import { AlertTriangle, BadgeCheck } from "lucide-react";
+import { getPublicInternshipById, getPublicRelatedInternships, getActiveSponsorBanners } from "@/lib/actions/internships-public";
 import { FakeReportWidget } from "@/components/FakeReportWidget";
 import { ShareButtons } from "@/components/ShareButtons";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { TrackInternshipView } from "@/components/TrackInternshipView";
-import { DeadlineBadge, DeadlineCountdown } from "@/components/DeadlineCountdown";
 import { JobPostingJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import { SponsorBannerSlot } from "@/components/SponsorBannerSlot";
-import { formatTimeLeft } from "@/lib/utils";
+import { VoteWidget } from "@/components/vote/VoteWidget";
+import { InternshipCardV2 } from "@/components/InternshipCardV2";
 
 function sanitizeHtml(html: string): string {
   if (!html) return "";
@@ -50,17 +49,19 @@ export default async function InternshipDetailPage({ params }: { params: Promise
     notFound();
   }
 
-  const applyUrl = internship.apply_link || `mailto:${internship.apply_email}`;
+  const applyUrl = internship.apply_link || (internship.apply_email ? `mailto:${internship.apply_email}` : "");
   const isEmail = !!internship.apply_email && !internship.apply_link;
 
-  const related = await getPublicRelatedInternships(internship.category, internship.location, resolvedParams.id, 4);
+  const relatedAll = await getPublicRelatedInternships(internship.category, internship.location, resolvedParams.id, 4);
+  const related = relatedAll.slice(0, 3);
+  const sponsorResult = await getActiveSponsorBanners("detail");
+  const detailSponsorBanner = sponsorResult.banner ?? null;
 
   const deadlineDate = new Date(internship.deadline);
   const now = new Date();
   const daysLeft = Math.ceil(
     (deadlineDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
   );
-
   const isExpired = daysLeft <= 0;
 
   const totalVotes = internship.real_votes + internship.fake_votes;
@@ -68,291 +69,248 @@ export default async function InternshipDetailPage({ params }: { params: Promise
   const isLikelyFake = totalVotes >= 5 && fakeShare >= 0.6;
   const isVerified = internship.is_verified;
 
-  // Initial time left for server-side rendering
-  const initialTimeLeft = formatTimeLeft(internship.deadline);
+  const stipendText = internship.is_paid === "Paid" ? internship.stipend : "Unpaid";
+  const deadlineClass = isExpired
+    ? "text-muted-foreground"
+    : daysLeft <= 3
+    ? "text-red-600 dark:text-red-400"
+    : daysLeft <= 7
+    ? "text-amber-700 dark:text-amber-400"
+    : "text-foreground";
+
+  const initials = internship.company_name
+    .split(" ")
+    .map((w) => w.charAt(0))
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://internbd.com");
+  const shareUrl = `${siteUrl}/internship/${internship.id}`;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-24 lg:pb-0">
       <a href="#content" className="skip-link">Skip to content</a>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <Link
-            href="/internships"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/90 text-sm font-medium mb-4 text-bangla"
-          >
-            <span className="w-3 h-3" /> Back to all internships
-          </Link>
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
-          <div>
-            <div className="flex flex-wrap items-center gap-1 mb-1">
-              {internship.is_sample && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/40 whitespace-nowrap">
-                  Sample
-                </span>
-              )}
-              {internship.is_verified && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-primary-foreground whitespace-nowrap">
-                  Verified
-                </span>
-              )}
-              {isLikelyFake && !isVerified && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-destructive text-destructive whitespace-nowrap">
-                  Community Flagged
-                </span>
-              )}
-            </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground text-bangla mb-2 leading-tight" id="content">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <Link href="/" className="inline-flex min-h-11 items-center max-lg:py-2 lg:min-h-0 lg:py-0 transition-colors duration-150 hover:text-foreground">Home</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/internships" className="inline-flex min-h-11 items-center max-lg:py-2 lg:min-h-0 lg:py-0 transition-colors duration-150 hover:text-foreground">Internships</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="max-w-[420px] truncate font-medium text-foreground">
               {internship.title}
-            </h1>
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground font-bold text-sm shrink-0">
-                {internship.company_name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2)}
-              </div>
-              <span className="text-lg font-semibold text-foreground truncate">{internship.company_name}</span>
-            </div>
-          </div>
+            </li>
+          </ol>
+        </nav>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            <BookmarkButton internshipId={internship.id} className="p-1.5 shrink-0" />
-            <ShareButtons
-              url={typeof window !== "undefined" ? window.location.href : ""}
-              title={internship.title}
-            />
+        <div className="mt-6">
+          {internship.is_sample && (
+            <span className="mb-3 inline-block rounded border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
+              Sample
+            </span>
+          )}
+          <h1 id="content" className="text-[32px] font-semibold leading-tight text-foreground">
+            {internship.title}
+          </h1>
+          <div className="mt-4 flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-sm font-medium text-muted-foreground">
+              {initials}
+            </div>
+            <span className="text-base text-muted-foreground">{internship.company_name}</span>
+            {isVerified && (
+              <span className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400">
+                <BadgeCheck className="h-4 w-4 text-slate-500 dark:text-slate-400" /> Verified
+              </span>
+            )}
           </div>
         </div>
 
-        {isLikelyFake && !isVerified && (
-          <div className="mb-6 p-4 rounded-lg bg-destructive/10 border border-destructive/20">
-            <div className="flex items-start gap-2">
-              <AlertCircle className="w-4 h-5 text-destructive mt-0.5" />
-              <div>
-                <h3 className="text-sm font-medium text-destructive">Community Flagged as Potentially Fake</h3>
-                <p className="text-xs text-destructive/60 mt-1">
-                  This listing has received multiple "fake" votes from the community. Please verify before applying.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
+        <div className="mt-6">
+          <SponsorBannerSlot position="detail" serverBanner={detailSponsorBanner} />
+        </div>
 
-        <SponsorBannerSlot position="detail" />
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          {/* Left column: Content */}
-          <div className="md:col-span-8 space-y-8">
-            <section className="bg-card border border-input rounded-xl p-6">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div className="bg-card border border-input rounded-lg p-4">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
-                    <MapPin className="w-3 h-3" /> <span>Location</span>
-                  </div>
-                  <p className="text-sm font-medium text-foreground">{internship.location}</p>
-                </div>
-                <div className="bg-card border border-input rounded-lg p-4">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
-                    <Clock className="w-3 h-3" /> <span>Duration</span>
-                  </div>
-                  <p className="text-sm font-medium text-foreground">{internship.duration}</p>
-                </div>
-                <div className="bg-card border border-input rounded-lg p-4">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
-                    <span>Type</span>
-                  </div>
-                  <p className="text-sm font-medium text-foreground flex items-center gap-1">
-                    {internship.is_paid} · {internship.work_mode}
-                  </p>
-                </div>
-                <div className="bg-card border border-input rounded-lg p-4">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
-                    <span>Stipend</span>
-                  </div>
-                  <p className="text-sm font-medium text-foreground">{internship.stipend}</p>
-                </div>
-                <div className="bg-card border border-input rounded-lg p-4 md:col-span-4">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
-                    <Clock className="w-3 h-3" /> <span>Deadline</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground mb-1">
-                    <span className="text-sm font-medium text-foreground">{internship.deadline}</span>
-                    <DeadlineBadge deadline={internship.deadline} initialTimeLeft={initialTimeLeft} />
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+          <div className="min-w-0 max-w-[720px]">
+            {isLikelyFake && !isVerified && (
+              <div className="mb-8 rounded-lg border border-red-200 p-4 dark:border-red-900">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
+                  <div>
+                    <h2 className="text-sm font-semibold text-foreground">Community flagged as potentially fake</h2>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      This listing has received multiple "fake" votes from the community. Please verify before applying.
+                    </p>
                   </div>
                 </div>
               </div>
+            )}
 
-              <h2 className="text-xl font-bold text-foreground mb-4 text-bangla">Description</h2>
-              <div className="prose prose-sm max-w-none text-muted-foreground">
+            <section>
+              <h2 className="mb-3 text-xl font-semibold text-foreground">Description</h2>
+              <div className="space-y-3 text-base leading-relaxed text-muted-foreground">
                 {internship.description.split("\n").map((para, i) => (
-                  <p key={i} className="mb-3 leading-relaxed" dangerouslySetInnerHTML={{ __html: sanitizeHtml(para) }} />
+                  <p key={i} dangerouslySetInnerHTML={{ __html: sanitizeHtml(para) }} />
                 ))}
               </div>
             </section>
 
-            <section className="bg-card border border-input rounded-xl p-6">
-              <h2 className="text-xl font-bold text-foreground mb-4 text-bangla flex items-center gap-2">
-                <Loader2 className="w-4 h-4" /> Requirements
-              </h2>
-              <ul className="space-y-3">
+            {internship.requirements.length > 0 && (
+            <section className="mt-10">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">Requirements</h2>
+              <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground marker:text-muted-foreground">
                 {internship.requirements.map((req, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <CheckCircle className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />
-                    {req}
-                  </li>
+                  <li key={i}>{req}</li>
                 ))}
               </ul>
             </section>
+            )}
 
-            <section className="bg-card border border-input rounded-xl p-6">
-              <h2 className="text-xl font-bold text-foreground mb-4 text-bangla flex items-center gap-2">
-                <Play className="w-4 h-4" /> Responsibilities
-              </h2>
-              <ul className="space-y-3">
+            {internship.responsibilities.length > 0 && (
+            <section className="mt-10">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">Responsibilities</h2>
+              <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-foreground marker:text-muted-foreground">
                 {internship.responsibilities.map((resp, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <CheckCircle className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />
-                    {resp}
-                  </li>
+                  <li key={i}>{resp}</li>
                 ))}
               </ul>
             </section>
+            )}
 
-            <section className="bg-card border border-input rounded-xl p-6">
-              <h2 className="text-xl font-bold text-foreground mb-4 text-bangla flex items-center gap-2">
-                <Mail className="w-4 h-4" /> How to Apply
-              </h2>
-              <p className="text-muted-foreground mb-4">
-                {internship.apply_link ? "Apply using the link below." : internship.apply_email ? "Apply via email at " + internship.apply_email : "Apply using the link or email below."}
-              </p>
-              <a
-                href={applyUrl}
-                target={isEmail ? undefined : "_blank"}
-                rel={isEmail ? undefined : "noopener noreferrer"}
-                className={`w-full flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-lg transition-colors ${
-                  isLikelyFake && !isVerified
-                    ? "bg-destructive/10 border border-destructive/20 text-destructive hover:bg-destructive/20"
-                    : "bg-primary text-primary-foreground hover:bg-primary/90"
-                }`}
-              >
-                {isEmail ? (
-                  <>
-                    <Mail className="w-5 h-5" /> Apply via Email
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-5 h-5" /> Apply on Company Website
-                  </>
-                )}
-              </a>
-              <p className="mt-4 text-xs text-muted-foreground text-center">
-                {isExpired ? "Expired" : `${daysLeft} days left`}
-              </p>
-
-              <div className="mt-6 p-4 rounded-lg bg-amber-50 dark:bg-amber-900/10 border border-amber-200/50 dark:border-amber-900/30">
-                <h3 className="text-sm font-semibold text-amber-900 dark:text-amber-100 mb-2">Safety Note</h3>
-                <p className="text-sm text-amber-700 dark:text-amber-200">
-                  Never pay to apply for an internship. Legitimate employers do not charge application,
-                  processing, or security fees. If asked to pay, report the listing immediately.
+            <section className="mt-10">
+              <h2 className="mb-3 text-xl font-semibold text-foreground">How to Apply</h2>
+              <div className="text-base leading-relaxed text-muted-foreground">
+                <p>
+                  {internship.how_to_apply ||
+                    (isEmail
+                      ? "Apply by email using the address below."
+                      : "Apply on the company website using the button on this page.")}
                 </p>
+                {internship.apply_email && (
+                  <p className="mt-2">
+                    <a
+                      href={`mailto:${internship.apply_email}`}
+                      className="inline-flex max-w-full max-md:min-h-11 items-center text-primary transition-colors duration-150 hover:underline"
+                    >
+                      {internship.apply_email}
+                    </a>
+                  </p>
+                )}
+                {internship.apply_link && (
+                  <p className="mt-2 break-all">
+                    <a
+                      href={internship.apply_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex max-w-full max-md:min-h-11 items-center text-primary transition-colors duration-150 hover:underline"
+                    >
+                      {internship.apply_link}
+                    </a>
+                  </p>
+                )}
               </div>
             </section>
 
             {internship.source_name && (
-              <div className="bg-muted/50 border border-input rounded-xl p-4 text-sm">
-                <p className="text-muted-foreground mb-2">Source:</p>
-                <a
-                  href={internship.source_url || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline"
-                >
-                  {internship.source_name}
-                </a>
+              <div className="mt-10 border-t border-border pt-4 text-sm text-muted-foreground">
+                <p>
+                  Source:{" "}
+                  <a
+                    href={internship.source_url || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex max-md:min-h-11 items-center font-medium text-primary transition-colors duration-150 hover:underline"
+                  >
+                    {internship.source_name}
+                  </a>
+                </p>
               </div>
             )}
 
-            <FakeReportWidget currentRealVotes={internship.real_votes} currentFakeVotes={internship.fake_votes} />
+            <section className="mt-10">
+              <VoteWidget
+                internshipId={internship.id}
+                currentRealVotes={internship.real_votes}
+                currentFakeVotes={internship.fake_votes}
+              />
+              <div className="mt-3">
+                <FakeReportWidget internshipId={internship.id} />
+              </div>
+            </section>
           </div>
 
-          {/* Right column: Sticky apply card */}
-          <div className="md:col-span-4 space-y-6">
-            <div className="bg-card border border-input rounded-xl p-6 sticky top-24">
-              <h3 className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider text-bangla">
-                Apply Now
-              </h3>
+          <aside className="space-y-4 rounded-xl border border-border bg-card p-5 lg:sticky lg:top-24">
+            <dl className="space-y-3 border-b border-border pb-4">
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-sm text-muted-foreground">Stipend</dt>
+                <dd className="text-base font-medium text-foreground">{stipendText}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-sm text-muted-foreground">Deadline</dt>
+                <dd className={`text-base font-medium ${deadlineClass}`}>
+                  {isExpired ? "Expired" : internship.deadline}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-sm text-muted-foreground">Location</dt>
+                <dd className="text-base font-medium text-foreground">{internship.location}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-sm text-muted-foreground">Work mode</dt>
+                <dd className="text-base font-medium text-foreground">{internship.work_mode}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-sm text-muted-foreground">Duration</dt>
+                <dd className="text-base font-medium text-foreground">{internship.duration}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-sm text-muted-foreground">Category</dt>
+                <dd className="text-base font-medium text-foreground">{internship.category}</dd>
+              </div>
+            </dl>
+
+            {applyUrl ? (
               <a
                 href={applyUrl}
                 target={isEmail ? undefined : "_blank"}
                 rel={isEmail ? undefined : "noopener noreferrer"}
-                className={`w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg font-semibold text-lg transition-colors ${
-                  isLikelyFake && !isVerified
-                    ? "bg-destructive/10 border border-destructive/20 text-destructive hover:bg-destructive/20"
-                    : "bg-primary text-primary-foreground hover:bg-primary/90"
-                }`}
+                className="flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-base font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90"
               >
-                {isEmail ? (
-                  <>
-                    <Mail className="w-5 h-5" /> Apply via Email
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-5 h-5" /> Apply on Company Website
-                  </>
-                )}
+                {isEmail ? "Apply via email" : "Apply on company website"}
               </a>
-              {isLikelyFake && !isVerified && (
-                <p className="mt-2 text-xs text-destructive text-center">
-                  Community Flagged as Potentially Fake
-                </p>
-              )}
-              <DeadlineCountdown deadline={internship.deadline} initialTimeLeft={initialTimeLeft} />
-              <div className="mt-6 space-y-3">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-foreground/60">Deadline</span>
-                  <span className="font-medium text-foreground">{internship.deadline}</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-foreground/60">Stipend</span>
-                  <span className="font-medium text-foreground tabular-nums">{internship.stipend}</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-foreground/60">Work Mode</span>
-                  <span className="font-medium text-foreground">{internship.work_mode}</span>
-                </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-foreground/60">Duration</span>
-                  <span className="font-medium text-foreground">{internship.duration}</span>
-                </div>
-              </div>
+            ) : (
+              <span className="flex h-11 items-center justify-center rounded-lg border border-border px-4 text-sm text-muted-foreground">
+                No application link provided
+              </span>
+            )}
+
+            <div className="flex items-center gap-2 rounded-lg border border-border px-2">
+              <BookmarkButton internshipId={internship.id} className="flex h-11 w-11 shrink-0 items-center justify-center" />
+              <span className="text-sm font-medium text-foreground">Save internship</span>
             </div>
-          </div>
+
+            <ShareButtons url={shareUrl} title={internship.title} />
+          </aside>
         </div>
 
-        {/* Related Internships */}
-        <div className="mt-12">
-          <h3 className="text-sm font-semibold text-foreground mb-4 uppercase tracking-wider text-bangla">
-            Related Internships
-          </h3>
-          <div className="space-y-4">
-            {related.map((rel) => (
-              <Link key={rel.id} href={`/internship/${rel.id}`} className="block">
-                <div className="flex items-start gap-3 p-3 rounded-lg border border-input hover:bg-secondary hover:border-primary transition-colors">
-                  <div className="w-10 h-10 rounded-md bg-secondary flex items-center justify-center text-xs font-bold text-foreground/60 shrink-0">
-                    {rel.company_name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2)}
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-medium text-foreground line-clamp-1">{rel.title}</h4>
-                    <p className="text-xs text-muted-foreground">{rel.company_name} · {rel.location}</p>
-                    <p className="text-xs text-foreground font-medium">{rel.stipend}</p>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+        {related.length > 0 && (
+          <section className="mt-16">
+            <h2 className="text-2xl font-semibold text-foreground">Related internships</h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((rel) => (
+                <InternshipCardV2 key={rel.id} internship={rel} />
+              ))}
+            </div>
+          </section>
+        )}
 
-        {/* JSON-LD Structured Data */}
         <JobPostingJsonLd
           title={internship.title}
           companyName={internship.company_name}
@@ -391,27 +349,28 @@ export default async function InternshipDetailPage({ params }: { params: Promise
         />
       </div>
 
-      {/* Mobile sticky apply bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border pt-2 pb-4">
-        <div className="mx-auto max-w-sm px-4">
-          <a
-            href={applyUrl}
-            target={isEmail ? undefined : "_blank"}
-            rel={isEmail ? undefined : "noopener noreferrer"}
-            className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg font-semibold text-lg transition-colors bg-primary text-primary-foreground hover:bg-primary/90"
-          >
-            {isEmail ? (
-              <>
-                <Mail className="w-5 h-5" /> Apply via Email
-              </>
-            ) : (
-              <>
-                <Play className="w-5 h-5" /> Apply on Company Website
-              </>
-            )}
-          </a>
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 py-3 lg:hidden">
+        <div className="flex items-center gap-3">
+          {applyUrl ? (
+            <a
+              href={applyUrl}
+              target={isEmail ? undefined : "_blank"}
+              rel={isEmail ? undefined : "noopener noreferrer"}
+              className="flex h-11 flex-1 items-center justify-center rounded-lg bg-primary px-4 text-base font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90"
+            >
+              Apply now
+            </a>
+          ) : (
+            <span className="flex h-11 flex-1 items-center justify-center rounded-lg border border-border px-4 text-sm text-muted-foreground">
+              No application link provided
+            </span>
+          )}
+          <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-border">
+            <BookmarkButton internshipId={internship.id} />
+          </span>
         </div>
       </div>
+
       <TrackInternshipView internshipId={internship.id} />
     </div>
   );

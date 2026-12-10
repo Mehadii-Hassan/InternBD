@@ -10,28 +10,21 @@ const Button = React.forwardRef<
     size?: "default" | "sm" | "lg";
   }
 >(
-  ({ className, variant, size, ...props }, ref) => {
+  ({ className, variant = "default", size = "default", type, ...props }, ref) => {
     return (
       <button
         ref={ref}
+        type={type}
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-          variant === "default"
-            ? "bg-primary text-primary-foreground hover:bg-primary/90"
-            : variant === "destructive"
-            ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            : variant === "outline"
-            ? "border border-input bg-background hover:bg-accent hover:text-accent-foreground"
-            : variant === "ghost"
-            ? "hover:bg-accent hover:text-accent-foreground"
-            : variant === "link"
-            ? "text-primary underline-offset-4 hover:underline"
-            : "",
-          size === "default"
-            ? "h-10 px-4 py-2"
-            : size === "sm"
-            ? "h-9 px-3"
-            : "h-11 px-8",
+          "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
+          variant === "default" && "bg-primary text-primary-foreground hover:bg-primary/90",
+          variant === "destructive" && "bg-destructive text-white hover:bg-destructive/90",
+          variant === "outline" && "border border-border bg-transparent text-foreground hover:bg-secondary",
+          variant === "ghost" && "text-foreground hover:bg-secondary",
+          variant === "link" && "text-primary underline-offset-4 hover:underline",
+          size === "default" && "h-10 px-4 gap-2",
+          size === "sm" && "h-9 px-3 gap-2 text-sm",
+          size === "lg" && "h-11 px-6 gap-2",
           className
         )}
         {...props}

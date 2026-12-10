@@ -1,6 +1,7 @@
 "use client";
 
-import { Share2, Mail, Copy } from "lucide-react";
+import { useState } from "react";
+import { MessageCircle, Link2, Check } from "lucide-react";
 
 interface ShareButtonsProps {
   url: string;
@@ -8,37 +9,31 @@ interface ShareButtonsProps {
 }
 
 export function ShareButtons({ url, title }: ShareButtonsProps) {
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(title + " " + url)}`;
+  const [copied, setCopied] = useState(false);
+  const shareUrl = url || (typeof window !== "undefined" ? window.location.href : "");
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(title + " " + shareUrl)}`;
 
-  function copyLink() {
-    navigator.clipboard.writeText(url);
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      // clipboard unavailable
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
   }
 
-  function sendEmail() {
-    window.location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
-  }
+  const btnClass =
+    "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary";
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-green-700 text-white text-sm font-medium hover:bg-green-800 transition-colors"
-      >
-        <Share2 className="w-4 h-4" /> WhatsApp
+    <div className="flex w-full gap-2">
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={btnClass}>
+        <MessageCircle className="h-4 w-4" /> WhatsApp
       </a>
-      <button
-        onClick={copyLink}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary text-foreground text-sm font-medium hover:bg-secondary/80 transition-colors"
-      >
-        <Copy className="w-4 h-4" /> Copy
-      </button>
-      <button
-        onClick={sendEmail}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary text-foreground text-sm font-medium hover:bg-secondary/80 transition-colors"
-      >
-        <Mail className="w-4 h-4" /> Email
+      <button type="button" onClick={copyLink} className={btnClass}>
+        {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
+        {copied ? "Copied" : "Copy link"}
       </button>
     </div>
   );

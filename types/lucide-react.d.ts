@@ -71,4 +71,14 @@ declare module "lucide-react" {
   export const Briefcase: any;
   export const Phone: any;
   export const MessageSquare: any;
+  export const CircleAlert: any;
+  export const BadgeCheck: any;
+  export const ChevronDown: any;
+  export const SearchX: any;
+  export const Clock3: any;
+  export const Globe: any;
+  export const MessageCircle: any;
+  export const Link2: any;
+  export const ShieldAlert: any;
+  export const SlidersHorizontal: any;
 }

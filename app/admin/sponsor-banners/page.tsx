@@ -94,14 +94,14 @@ export default function SponsorBannersPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600 dark:border-slate-700 dark:border-t-slate-300" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="text-center py-12 text-destructive">
+      <div className="py-12 text-center text-sm text-red-700 dark:text-red-400">
         <p>{error}</p>
       </div>
     );
@@ -112,10 +112,9 @@ export default function SponsorBannersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div>
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-2xl font-bold text-foreground">Sponsor Banners</h1>
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Sponsor Banners</h1>
           <button
             onClick={() => {
               setEditingBanner(null);
@@ -129,7 +128,7 @@ export default function SponsorBannersPage() {
               });
               setShowForm(true);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Plus className="w-4 h-4" />
             Add Banner
@@ -137,56 +136,56 @@ export default function SponsorBannersPage() {
         </div>
 
         {showForm && (
-          <div className="mb-8 bg-card border border-input rounded-xl p-6">
+          <div className="mb-8 bg-card border border-border rounded-xl p-6">
             <h2 className="text-xl font-semibold mb-4">{editingBanner ? "Edit Banner" : "New Banner"}</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">Image URL *</label>
+                  <label className="text-sm font-medium text-slate-900 dark:text-slate-100">Image URL *</label>
                   <input
                     type="url"
                     value={formData.image_url}
                     onChange={(e) => handleFormDataChange("image_url", e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+                    className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">Link URL *</label>
+                  <label className="text-sm font-medium text-slate-900 dark:text-slate-100">Link URL *</label>
                   <input
                     type="url"
                     value={formData.link_url}
                     onChange={(e) => handleFormDataChange("link_url", e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+                    className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">Start Date *</label>
+                  <label className="text-sm font-medium text-slate-900 dark:text-slate-100">Start Date *</label>
                   <input
                     type="date"
                     value={formData.start_date}
                     onChange={(e) => handleFormDataChange("start_date", e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+                    className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">End Date *</label>
+                  <label className="text-sm font-medium text-slate-900 dark:text-slate-100">End Date *</label>
                   <input
                     type="date"
                     value={formData.end_date}
                     onChange={(e) => handleFormDataChange("end_date", e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+                    className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                 </div>
                 <div className="space-y-2 sm:col-span-2">
-                  <label className="text-sm font-medium text-foreground">Position</label>
+                  <label className="text-sm font-medium text-slate-900 dark:text-slate-100">Position</label>
                   <select
                     value={formData.position}
                     onChange={(e) => handleFormDataChange("position", e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+                    className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <option value="listings">Listings Page Only</option>
                     <option value="detail">Detail Page Only</option>
@@ -202,13 +201,13 @@ export default function SponsorBannersPage() {
                     onChange={(e) => handleFormDataChange("is_active", e.target.checked.toString())}
                     className="w-4 h-4 rounded border-border text-primary focus:ring-primary"
                   />
-                  <span className="text-sm font-medium text-foreground">Active</span>
+                  <span className="text-sm font-medium text-slate-900 dark:text-slate-100">Active</span>
                 </label>
               </div>
               <div className="flex gap-4">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {editingBanner ? "Update" : "Create"}
                 </button>
@@ -218,7 +217,7 @@ export default function SponsorBannersPage() {
                     setShowForm(false);
                     setEditingBanner(null);
                   }}
-                  className="px-4 py-2 border border-input bg-background hover:bg-secondary rounded-lg font-medium"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   Cancel
                 </button>
@@ -227,22 +226,22 @@ export default function SponsorBannersPage() {
           </div>
         )}
 
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-secondary">
               <tr className="border-b border-border">
-                <th className="text-left p-3 font-medium">Preview</th>
-                <th className="text-left p-3 font-medium">Link</th>
-                <th className="text-left p-3 font-medium">Dates</th>
-                <th className="text-left p-3 font-medium">Position</th>
-                <th className="text-left p-3 font-medium">Status</th>
-                <th className="w-24"></th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Preview</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Link</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Dates</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Position</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Status</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400 w-24"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {banners.map((banner) => (
-                <tr key={banner.id} className="hover:bg-muted/50">
-                  <td className="p-3">
+                <tr key={banner.id} className="border-t border-border transition-colors duration-150 hover:bg-secondary/50">
+                  <td className="px-4 py-3 align-top">
                     <Image
                       fill
                       src={banner.image_url}
@@ -254,21 +253,21 @@ export default function SponsorBannersPage() {
                   <td className="p-3 text-sm font-mono">{banner.link_url}</td>
                   <td className="p-3 text-sm">
                     <div className="flex items-center gap-1">
-                      <span className="w-3 h-3 text-muted-foreground">📅</span>
+                      
                       <span>{new Date(banner.start_date).toLocaleDateString()} - {new Date(banner.end_date).toLocaleDateString()}</span>
                     </div>
                   </td>
                   <td className="p-3 text-sm">{banner.position}</td>
-                  <td className="p-3">
-                    <span className={`px-2 py-0.5 rounded text-xs font-medium ${banner.is_active ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-800"}`}>
+                  <td className="px-4 py-3 align-top">
+                    <span className="inline-flex h-6 items-center rounded-full border border-border bg-secondary px-2 text-xs font-medium text-slate-700 dark:text-slate-300">
                       {banner.is_active ? "Active" : "Inactive"}
                     </span>
                   </td>
-                  <td className="p-3">
+                  <td className="px-4 py-3 align-top">
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleToggleActive()}
-                        className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded hover:bg-blue-200"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         {banner.is_active ? "Deactivate" : "Activate"}
                       </button>
@@ -285,13 +284,13 @@ export default function SponsorBannersPage() {
                           });
                           setShowForm(true);
                         }}
-                        className="px-2 py-1 text-xs bg-amber-100 text-amber-800 rounded hover:bg-amber-200"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => handleDelete()}
-                        className="px-2 py-1 text-xs bg-red-100 text-red-800 rounded hover:bg-red-200"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 dark:hover:bg-red-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         Delete
                       </button>
@@ -303,12 +302,12 @@ export default function SponsorBannersPage() {
           </table>
         </div>
         {banners.length === 0 && !showForm && (
-          <div className="text-center py-12 text-muted-foreground">
-            <span className="mx-auto h-8 w-8 mb-2 opacity-50 block">🖼️</span>
+          <div className="py-12 text-center text-sm text-slate-600 dark:text-slate-400">
+            
             <p>No sponsor banners yet.</p>
           </div>
         )}
       </div>
-    </div>
+    
   );
 }

@@ -300,8 +300,10 @@ async function main() {
       await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
       const page2Link = page.locator('[data-testid="page-2"]').first();
       if ((await page2Link.count()) === 0) throw new Error("No page 2 link found (may be only one page of results)");
+      await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+      await page.waitForSelector('[data-testid="page-2"]', { state: "visible", timeout: 15000 }).catch(() => {});
       await page2Link.click();
-      await page.waitForTimeout(1000);
+      await page.waitForURL(/page=2/, { timeout: 15000 });
       assertNoPageErrors("internships after pagination");
       const params = new URL(page.url()).searchParams;
       if (params.get("page") !== "2") throw new Error("Pagination did not navigate to page 2");
@@ -682,33 +684,33 @@ async function main() {
         .single();
       
       if (bannerError || !bannerData) throw new Error("Failed to create sponsor banner: " + JSON.stringify(bannerError));
-      
-      // Check that banner appears on listings
+
+      try {
+      // Check that banner appears on listings (slot fetches client-side, wait for it)
       await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
-      let body = await page.textContent("body");
-      if (!body.includes("example.com") || !body.includes("banner")) {
-        // Banner component might render differently, check for image or link
-        const bannerVisible = await page.locator('a[href="https://example.com"]').count() > 0;
-        if (!bannerVisible) {
-          throw new Error("Active sponsor banner not visible on listings page");
-        }
+      try {
+        await page.waitForSelector('a[href="https://example.com"]', { timeout: 15000 });
+      } catch {
+        throw new Error("Active sponsor banner not visible on listings page");
       }
       
       // Deactivate banner
       await supabase.from("sponsor_banners").update({ is_active: false }).eq("id", bannerData.id);
-      
-      // Wait for cache to clear or reload
+
+      // Wait for cache to clear or reload (give client fetch time to settle)
       await page.reload();
-      await page.waitForTimeout(1000);
-      
-      body = await page.textContent("body");
+      await page.waitForTimeout(3000);
+
+      const body = await page.textContent("body");
       const bannerVisible = await page.locator('a[href="https://example.com"]').count() > 0;
       if (bannerVisible) {
         throw new Error("Inactive sponsor banner still visible on listings page");
       }
       
-      // Cleanup
-      await supabase.from("sponsor_banners").delete().eq("id", bannerData.id);
+      } finally {
+        // Cleanup (even when an assertion above throws)
+        await supabase.from("sponsor_banners").delete().eq("id", bannerData.id);
+      }
     })();
 
     // 15. /go/[id] redirect counts apply clicks
@@ -862,7 +864,7 @@ async function main() {
     })();
 
     // Internship card size test
-    await test("Internship cards are larger and visible", async () => {
+    await test("Internship cards are compact and visible", async () => {
       consoleErrors.length = 0;
       serverErrors.length = 0;
       await page.goto(`${BASE}/internships`, { waitUntil: "domcontentloaded" });
@@ -871,30 +873,22 @@ async function main() {
       const cardLink = page.locator('a[href^="/internship/"]').first();
       if ((await cardLink.count()) === 0) throw new Error("No internship card links found");
 
-      const card = cardLink.locator("xpath=ancestor::div[contains(@class, 'bg-card')][1]");
+      const card = cardLink.locator("xpath=ancestor::*[contains(@class, 'bg-card')][1]");
       if ((await card.count()) === 0) throw new Error("No card container found");
 
       const cardBox = await card.boundingBox();
       if (cardBox) {
-        if (cardBox.height < 240) {
-          throw new Error(`Card too short: height=${cardBox.height.toFixed(0)}px, expected ~260px`);
+        if (cardBox.height < 150 || cardBox.height > 230) {
+          throw new Error(`Card height out of compact range: height=${cardBox.height.toFixed(0)}px, expected 150-230px`);
         }
       }
 
-      const titleEl = page.locator('a[href^="/internship/"] h3').first();
+      const titleEl = card.locator("h3").first();
       if ((await titleEl.count()) === 0) throw new Error("No card title found");
       const titleStyle = await titleEl.evaluate((el) => getComputedStyle(el).fontSize);
       const titleSize = parseFloat(titleStyle);
-      if (titleSize < 20) {
-        throw new Error(`Card title too small: ${titleSize}px, expected ~22px`);
-      }
-
-      const badgeEl = page.locator('a[href^="/internship/"]').first().locator("xpath=ancestor::div[contains(@class, 'bg-card')][1]//div[contains(@class, 'rounded-md') and contains(@class, 'flex items-center')]").first();
-      if ((await badgeEl.count()) > 0) {
-        const badgeBox = await badgeEl.boundingBox();
-        if (badgeBox && (badgeBox.width < 40 || badgeBox.height < 40)) {
-          throw new Error(`Company badge too small: ${badgeBox.width.toFixed(0)}x${badgeBox.height.toFixed(0)}px, expected ~56px`);
-        }
+      if (titleSize < 17 || titleSize > 19) {
+        throw new Error(`Card title font-size out of range: ${titleSize}px, expected 17-19px`);
       }
 
       const cardStyle = await card.evaluate((el) => {
@@ -903,6 +897,14 @@ async function main() {
       });
       if (!cardStyle.borderWidth || cardStyle.borderWidth === "0px") {
         throw new Error("Card has no visible border");
+      }
+
+      let badgeCount = 0;
+      for (const badgeText of ["Featured", "Verified", "Likely fake"]) {
+        badgeCount += await card.getByText(badgeText, { exact: true }).count();
+      }
+      if (badgeCount > 1) {
+        throw new Error(`Card shows ${badgeCount} badges, expected at most 1`);
       }
     })();
 

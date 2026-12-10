@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import ThemeWrapper from "@/components/ThemeWrapper";
-import { CookieBanner } from "@/components/CookieBanner";
 import "@/app/globals.css";
+import { Inter, Hind_Siliguri } from "next/font/google";
 import { validateEnv } from "@/lib/env-validation";
+
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
+const hindSiliguri = Hind_Siliguri({ subsets: ["bengali", "latin"], weight: ["400", "500", "600"], variable: "--font-hind-siliguri", display: "swap" });
 
 // Validate environment variables at startup
 if (process.env.NODE_ENV === "production") {
@@ -27,9 +30,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <meta name="description" content="Discover verified internships in Bangladesh for students and fresh graduates. Software, Marketing, Design, Finance, HR, Data/AI and more." />
-      <body className="font-sans antialiased">
+      <body className={`${inter.variable} ${hindSiliguri.variable} font-sans antialiased`}>
         <ThemeWrapper>{children}</ThemeWrapper>
-        <CookieBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

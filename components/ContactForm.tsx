@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Check, AlertCircle } from "lucide-react";
+
+const inputClass =
+  "h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary";
+const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 
 interface ContactFormProps {
   onSuccess?: () => void;
@@ -44,26 +49,24 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-card border border-border rounded-xl p-6">
+    <form onSubmit={handleSubmit} className="space-y-6 rounded-xl border border-border bg-card p-6">
       {status === "success" && (
-        <div className="mb-6 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200/50 dark:border-green-900/30">
-          <p className="text-green-800 dark:text-green-300 font-medium">
-            Thank you! Your message has been sent successfully.
-          </p>
+        <div className="flex items-center gap-2 rounded-lg border border-border px-4 py-3 text-sm text-foreground">
+          <Check className="h-4 w-4 shrink-0 text-primary" />
+          <span>Thank you! Your message has been sent successfully.</span>
         </div>
       )}
 
       {error && (
-        <div className="mb-6 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-sm flex items-center gap-2">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg> {error}
+        <div className="flex items-center gap-2 rounded-lg border border-red-200 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:text-red-400">
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{error}</span>
         </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
-          <label htmlFor="name" className="text-sm font-medium text-foreground">
+        <div>
+          <label htmlFor="name" className={labelClass}>
             Name *
           </label>
           <input
@@ -73,11 +76,11 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
           />
         </div>
-        <div className="space-y-2">
-          <label htmlFor="email" className="text-sm font-medium text-foreground">
+        <div>
+          <label htmlFor="email" className={labelClass}>
             Email *
           </label>
           <input
@@ -87,13 +90,13 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             required
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="subject" className="text-sm font-medium text-foreground">
+      <div>
+        <label htmlFor="subject" className={labelClass}>
           Subject *
         </label>
         <select
@@ -102,7 +105,7 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
           value={formData.subject}
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
           required
-          className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+          className={inputClass}
         >
           <option value="">Select a subject</option>
           <option value="general">General Inquiry</option>
@@ -113,8 +116,8 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
         </select>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="message" className="text-sm font-medium text-foreground">
+      <div>
+        <label htmlFor="message" className={labelClass}>
           Message *
         </label>
         <textarea
@@ -124,14 +127,14 @@ export function ContactForm({ onSuccess }: ContactFormProps) {
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           required
           rows={5}
-          className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none resize-y min-h-[120px]"
+          className="min-h-[120px] w-full rounded-lg border border-input bg-background px-3 py-2.5 text-base text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold text-lg hover:bg-primary/90 disabled:opacity-60 transition-colors"
+        className="flex h-11 w-full items-center justify-center rounded-lg bg-primary px-6 text-base font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 disabled:opacity-60"
       >
         {status === "submitting" ? "Sending..." : "Send Message"}
       </button>

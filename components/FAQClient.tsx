@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const FAQS = [
   {
@@ -34,25 +34,22 @@ export function FAQClient() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <div className="space-y-4">
+    <div>
       {FAQS.map((faq, index) => (
-        <div
-          key={index}
-          className="bg-card border border-input rounded-lg overflow-hidden"
-        >
+        <div key={index} className="border-b border-border">
           <button
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            className="w-full px-6 py-4 flex items-center justify-between text-left"
             aria-expanded={openIndex === index}
+            className="flex w-full items-center justify-between py-4 text-left"
           >
-            <span className="font-medium text-foreground pr-4">{faq.question}</span>
-            <ArrowRight
-              className={`w-5 h-5 text-muted-foreground transition-transform ${openIndex === index ? "rotate-90" : ""}`}
+            <span className="pr-4 text-base font-medium text-foreground">{faq.question}</span>
+            <ChevronDown
+              className={`h-[18px] w-[18px] shrink-0 text-muted-foreground transition-transform duration-150 ${openIndex === index ? "rotate-180" : ""}`}
             />
           </button>
           {openIndex === index && (
-            <div className="px-6 pb-4 border-t border-border/50 animate-fade-in-up">
-              <p className="text-muted-foreground text-sm leading-relaxed">{faq.answer}</p>
+            <div className="pb-4">
+              <p className="leading-relaxed text-muted-foreground">{faq.answer}</p>
             </div>
           )}
         </div>

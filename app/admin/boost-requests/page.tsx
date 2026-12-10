@@ -66,73 +66,71 @@ export default function BoostRequestsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600 dark:border-slate-700 dark:border-t-slate-300" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="text-center py-12 text-destructive">
+      <div className="py-12 text-center text-sm text-red-700 dark:text-red-400">
         <p>{error}</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-2xl font-bold text-foreground mb-8">Boost Requests</h1>
+    <div>
+        <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-8">Boost Requests</h1>
 
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-secondary">
               <tr className="border-b border-border">
-                <th className="text-left p-3 font-medium">Company</th>
-                <th className="text-left p-3 font-medium">Amount</th>
-                <th className="text-left p-3 font-medium">Method</th>
-                <th className="text-left p-3 font-medium">Transaction ID</th>
-                <th className="text-left p-3 font-medium">Status</th>
-                <th className="text-left p-3 font-medium">Expires</th>
-                <th className="text-left p-3 font-medium">Created</th>
-                <th className="w-24"></th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Company</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Amount</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Method</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Transaction ID</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Status</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Expires</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400">Created</th>
+                <th className="px-4 py-3 text-left font-medium text-slate-600 dark:text-slate-400 w-24"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {requests.map((req) => (
-                <tr key={req.id} className="hover:bg-muted/50">
-                  <td className="p-3">
+                <tr key={req.id} className="border-t border-border transition-colors duration-150 hover:bg-secondary/50">
+                  <td className="px-4 py-3 align-top">
                     <div>
                       <p className="font-medium">{req.company_name}</p>
-                      <p className="text-xs text-muted-foreground">{req.contact_email}</p>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">{req.contact_email}</p>
                     </div>
                   </td>
                   <td className="p-3 font-medium">৳{req.amount.toLocaleString()}</td>
-                  <td className="p-3">{req.payment_method}</td>
+                  <td className="px-4 py-3 align-top">{req.payment_method}</td>
                   <td className="p-3 text-sm font-mono">{req.transaction_id}</td>
-                  <td className="p-3">
+                  <td className="px-4 py-3 align-top">
                     <span
-                      className={`px-2 py-0.5 rounded text-xs font-medium ${
-                        req.status === "paid" ? "bg-green-100 text-green-800" :
-                        req.status === "rejected" ? "bg-red-100 text-red-800" :
-                        req.status === "expired" ? "bg-gray-100 text-gray-800" : "bg-blue-100 text-blue-800"
+                      className={`inline-flex h-6 items-center rounded-full border border-border bg-secondary px-2 text-xs font-medium ${
+                        req.status === "rejected" ? "text-red-700 dark:text-red-400" :
+                        req.status === "pending" ? "text-amber-700 dark:text-amber-400" : "text-slate-700 dark:text-slate-300"
                       }`}
                     >
                       {req.status}
                     </span>
                   </td>
-                  <td className="p-3 text-sm text-muted-foreground">
+                  <td className="p-3 text-sm text-slate-600 dark:text-slate-400">
                     {req.featured_expires_at ? formatDate(req.featured_expires_at) : "—"}
                   </td>
-                  <td className="p-3 text-sm text-muted-foreground">
+                  <td className="p-3 text-sm text-slate-600 dark:text-slate-400">
                     {formatDateTime(req.created_at)}
                   </td>
-                  <td className="p-3">
+                  <td className="px-4 py-3 align-top">
                     <div className="flex items-center gap-2">
                       {req.status === "pending" && (
                         <button
                           onClick={() => handleUpdateStatus(req.id, "paid")}
-                          className="px-2 py-1 text-xs bg-green-100 text-green-800 rounded hover:bg-green-200"
+                          className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           Mark Paid
                         </button>
@@ -140,7 +138,7 @@ export default function BoostRequestsPage() {
                       {req.status === "pending" && (
                         <button
                           onClick={() => handleUpdateStatus(req.id, "rejected")}
-                          className="px-2 py-1 text-xs bg-red-100 text-red-800 rounded hover:bg-red-200"
+                          className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 dark:hover:bg-red-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           Reject
                         </button>
@@ -153,12 +151,12 @@ export default function BoostRequestsPage() {
           </table>
         </div>
         {requests.length === 0 && (
-          <div className="text-center py-12 text-muted-foreground">
-            <Shield className="mx-auto h-8 w-8 mb-2 opacity-50" />
+          <div className="py-12 text-center text-sm text-slate-600 dark:text-slate-400">
+            <Shield className="mx-auto mb-2 h-8 w-8 text-slate-400" strokeWidth={1.5} />
             <p>No boost requests yet.</p>
           </div>
         )}
       </div>
-    </div>
+    
   );
 }

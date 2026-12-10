@@ -97,52 +97,51 @@ export default function ModerationPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      <div className="flex items-center justify-center py-12">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600 dark:border-slate-700 dark:border-t-slate-300"></div>
       </div>
     );
   }
 
   if (internships.length === 0) {
     return (
-      <div className="min-h-screen bg-background py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <Shield className="w-12 h-12 text-green-500 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-foreground mb-2">All Caught Up</h2>
-          <p className="text-muted-foreground">No pending internships to review.</p>
+      <div className="py-12">
+        <div className="mx-auto max-w-md text-center">
+          <Shield className="mx-auto mb-4 h-10 w-10 text-slate-400" strokeWidth={1.5} />
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-2">All Caught Up</h2>
+          <p className="text-slate-600 dark:text-slate-400">No pending internships to review.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div>
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-foreground text-bangla">Moderation Queue</h1>
-            <p className="text-muted-foreground text-sm">
+            <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 text-bangla">Moderation Queue</h1>
+            <p className="text-slate-600 dark:text-slate-400 text-sm">
               {internships.length} pending internship{internships.length !== 1 ? "s" : ""} awaiting review
             </p>
           </div>
           {selected.size > 0 && (
             <div className="flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">{selected.size} selected</span>
+              <span className="text-sm text-slate-600 dark:text-slate-400">{selected.size} selected</span>
               <button
                 onClick={() => bulkAction("approve")}
-                className="px-3 py-1.5 rounded-md bg-green-50 text-green-600 text-sm font-medium hover:bg-green-100 transition-colors"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Approve Selected
               </button>
               <button
                 onClick={() => bulkAction("reject")}
-                className="px-3 py-1.5 rounded-md bg-red-50 text-red-600 text-sm font-medium hover:bg-red-100 transition-colors"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 dark:hover:bg-red-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Reject Selected
               </button>
               <button
                 onClick={() => setSelected(new Set())}
-                className="px-3 py-1.5 rounded-md text-sm text-muted-foreground hover:bg-secondary transition-colors"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-secondary hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Clear
               </button>
@@ -156,14 +155,14 @@ export default function ModerationPage() {
           </div>
         )}
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr className="border-b border-border text-muted-foreground">
-                <th className="w-8 px-3 py-3">
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-secondary">
+              <tr className="text-slate-600 dark:text-slate-400">
+                <th className="w-8 px-4 py-3">
                   <input
                     type="checkbox"
-                    className="rounded border-input"
+                    className="rounded border-border"
                     onChange={() => {
                       if (selected.size === internships.length) {
                         setSelected(new Set());
@@ -174,67 +173,67 @@ export default function ModerationPage() {
                     checked={selected.size === internships.length && internships.length > 0}
                   />
                 </th>
-                <th className="pb-3 font-medium">Title</th>
-                <th className="pb-3 font-medium text-muted-foreground hidden sm:table-cell">Company</th>
-                <th className="pb-3 font-medium text-muted-foreground hidden sm:table-cell">Location</th>
-                <th className="pb-3 font-medium text-muted-foreground hidden sm:table-cell">Category</th>
-                <th className="pb-3 font-medium text-muted-foreground hidden sm:table-cell">Paid</th>
-                <th className="pb-3 font-medium text-right">Actions</th>
+                <th className="px-4 py-3 font-medium">Title</th>
+                <th className="px-4 py-3 font-medium text-slate-600 dark:text-slate-400 hidden sm:table-cell">Company</th>
+                <th className="px-4 py-3 font-medium text-slate-600 dark:text-slate-400 hidden sm:table-cell">Location</th>
+                <th className="px-4 py-3 font-medium text-slate-600 dark:text-slate-400 hidden sm:table-cell">Category</th>
+                <th className="px-4 py-3 font-medium text-slate-600 dark:text-slate-400 hidden sm:table-cell">Paid</th>
+                <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
               {internships.map((job) => (
-                <tr key={job.id} className="border-b border-border/50 hover:bg-secondary/50">
-                  <td className="py-3">
+                <tr key={job.id} className="border-t border-border transition-colors duration-150 hover:bg-secondary/50">
+                  <td className="px-4 py-3 align-top">
                     <input
                       type="checkbox"
-                      className="rounded border-input"
+                      className="rounded border-border"
                       checked={isSelected(job.id)}
                       onChange={() => toggleSelect(job.id)}
                     />
                   </td>
-                  <td className="py-3">
-                    <div className="font-medium text-foreground">{job.title}</div>
-                    <div className="text-xs text-muted-foreground mt-1">
+                  <td className="px-4 py-3 align-top">
+                    <div className="font-medium text-slate-900 dark:text-slate-100">{job.title}</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       {job.description.slice(0, 80)}...
                     </div>
                   </td>
-                  <td className="py-3 text-foreground/80">{job.company_name}</td>
-                  <td className="py-3 text-xs text-muted-foreground hidden sm:table-cell">
+                  <td className="py-3 text-slate-600 dark:text-slate-400">{job.company_name}</td>
+                  <td className="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-400 sm:table-cell">
                     {job.location}
                   </td>
-                  <td className="py-3 text-xs text-muted-foreground hidden sm:table-cell">
+                  <td className="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-400 sm:table-cell">
                     {job.category}
                   </td>
-                  <td className="py-3 text-xs text-muted-foreground hidden sm:table-cell">
+                  <td className="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-400 sm:table-cell">
                     {job.is_paid}
                   </td>
-                  <td className="py-3 text-right">
+                  <td className="px-4 py-3 align-top text-right">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => handleAction(job.id, "approve")}
-                        className="px-2 py-1 rounded bg-green-50 text-green-600 text-xs font-medium hover:bg-green-100 transition-colors"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         title="Approve"
                       >
                         <Check className="w-3 h-3" />
                       </button>
                       <button
                         onClick={() => handleAction(job.id, "reject")}
-                        className="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-medium hover:bg-red-100 transition-colors"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 dark:hover:bg-red-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         title="Reject"
                       >
                         <X className="w-3 h-3" />
                       </button>
                       <button
                         onClick={() => handleAction(job.id, "delete")}
-                        className="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-medium hover:bg-red-100 transition-colors"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 dark:hover:bg-red-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         title="Delete"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
                       <Link
                         href={`/internship/${job.id}`}
-                        className="px-2 py-1 rounded bg-secondary text-foreground/60 text-xs font-medium hover:bg-secondary/80 transition-colors"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-slate-900 dark:text-slate-100 transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         title="Preview"
                       >
                         <ChevronRight className="w-3 h-3" />
@@ -247,6 +246,6 @@ export default function ModerationPage() {
           </table>
         </div>
       </div>
-    </div>
+    
   );
 }

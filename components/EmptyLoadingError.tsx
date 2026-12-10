@@ -1,6 +1,8 @@
 "use client";
 
-import { Search, Link as LinkIcon, AlertCircle, RefreshCw } from "lucide-react";
+import { CircleAlert, Search } from "lucide-react";
+import Link from "next/link";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {
@@ -17,31 +19,24 @@ interface EmptyStateProps {
 export function EmptyState({ title, description, icon, action, size = "md" }: EmptyStateProps) {
   const sizeClasses = {
     sm: "py-8",
-    md: "py-16",
-    lg: "py-24",
+    md: "py-12",
+    lg: "py-16",
   };
 
   return (
     <div className={cn("text-center", sizeClasses[size])}>
-      <div className={cn("w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6", size === "sm" && "w-12 h-12", size === "lg" && "w-24 h-24")}>
-        {icon || (
-          <Search className={cn("w-8 h-8 text-muted-foreground", size === "sm" && "w-6 h-6", size === "lg" && "w-12 h-12")} />
-        )}
+      <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center">
+        {icon || <Search className="h-10 w-10 text-slate-400" strokeWidth={1.5} />}
       </div>
-      <h3 className={cn("text-lg font-medium text-foreground mb-2", size === "sm" && "text-base", size === "lg" && "text-xl")}>
-        {title}
-      </h3>
-      <p className={cn("text-sm text-muted-foreground mb-6 max-w-sm mx-auto", size === "sm" && "text-xs", size === "lg" && "text-base")}>
-        {description}
-      </p>
+      <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
       {action && (
-        <a
+        <Link
           href={action.href}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors text-sm font-medium"
+          className="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {action.label}
-          <LinkIcon className="w-4 h-4" />
-        </a>
+        </Link>
       )}
     </div>
   );
@@ -54,34 +49,27 @@ interface LoadingStateProps {
   variant?: "spinner" | "skeleton" | "dots";
 }
 
-export function LoadingState({ title, description, size = "md", variant = "spinner" }: LoadingStateProps) {
+export function LoadingState({ title, description, size = "md", variant = "skeleton" }: LoadingStateProps) {
   const sizeClasses = {
     sm: "py-8",
-    md: "py-16",
-    lg: "py-24",
+    md: "py-12",
+    lg: "py-16",
   };
 
   return (
     <div className={cn("text-center", sizeClasses[size])}>
       {variant === "spinner" && (
-        <div className={cn("w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4", size === "sm" && "w-6 h-6", size === "lg" && "w-12 h-12")} />
+        <div className={cn("mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-slate-600 dark:border-slate-700 dark:border-t-slate-300", size === "sm" && "h-6 w-6", size === "lg" && "h-10 w-10")} />
       )}
-      {variant === "dots" && (
-        <div className="flex items-center justify-center gap-2 mb-4">
-          <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-          <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-          <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+      {(variant === "skeleton" || variant === "dots") && (
+        <div className="mx-auto mb-4 max-w-md space-y-3">
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-4 w-1/2" />
+          <Skeleton className="h-4 w-5/6" />
         </div>
       )}
-      {variant === "skeleton" && (
-        <div className="space-y-3 max-w-md mx-auto mb-4">
-          <div className="h-4 w-3/4 bg-muted animate-pulse rounded" />
-          <div className="h-4 w-1/2 bg-muted animate-pulse rounded" />
-          <div className="h-4 w-5/6 bg-muted animate-pulse rounded" />
-        </div>
-      )}
-      {title && <h3 className="text-lg font-medium text-foreground mb-2">{title}</h3>}
-      {description && <p className="text-sm text-muted-foreground">{description}</p>}
+      {title && <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h3>}
+      {description && <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{description}</p>}
     </div>
   );
 }
@@ -98,26 +86,22 @@ interface ErrorStateProps {
 export function ErrorState({ title, description, code, onRetry, retryLabel = "Try again", size = "md" }: ErrorStateProps) {
   const sizeClasses = {
     sm: "py-8",
-    md: "py-16",
-    lg: "py-24",
+    md: "py-12",
+    lg: "py-16",
   };
 
   return (
     <div className={cn("text-center", sizeClasses[size])}>
-      <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-6">
-        <AlertCircle className="w-8 h-8 text-destructive" />
-      </div>
-      {code && (
-        <p className="text-3xl font-bold text-destructive mb-2">{code}</p>
-      )}
-      <h3 className="text-lg font-medium text-foreground mb-2">{title}</h3>
-      <p className="text-sm text-muted-foreground mb-6 max-w-sm mx-auto">{description}</p>
+      <CircleAlert className="mx-auto h-10 w-10 text-slate-400" strokeWidth={1.5} />
+      {code && <p className="mt-2 text-2xl font-semibold text-slate-900 dark:text-slate-100">{code}</p>}
+      <h3 className="mt-3 text-lg font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
       {onRetry && (
         <button
+          type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors text-sm font-medium"
+          className="mt-6 inline-flex h-10 items-center justify-center rounded-lg border border-border bg-transparent px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <RefreshCw className="w-4 h-4" />
           {retryLabel}
         </button>
       )}
@@ -125,20 +109,25 @@ export function ErrorState({ title, description, code, onRetry, retryLabel = "Tr
   );
 }
 
+export function LoadingSkeleton({ className }: { className?: string }) {
+  return (
+    <div className={cn("space-y-3", className)}>
+      <Skeleton className="h-4 w-3/4" />
+      <Skeleton className="h-4 w-1/2" />
+      <Skeleton className="h-4 w-5/6" />
+    </div>
+  );
+}
+
 export function InternshipSkeleton() {
   return (
-    <div className="bg-card border border-input rounded-lg overflow-hidden flex flex-col h-full animate-pulse">
-      <div className="aspect-video bg-muted" />
-      <div className="p-4 space-y-3">
-        <div className="h-4 w-1/4 bg-muted rounded" />
-        <div className="h-5 w-3/4 bg-muted rounded" />
-        <div className="h-4 w-1/2 bg-muted rounded" />
-        <div className="h-4 w-1/3 bg-muted rounded" />
-        <div className="flex items-center gap-2">
-          <div className="h-5 w-16 bg-muted rounded" />
-          <div className="h-5 w-20 bg-muted rounded" />
-        </div>
-        <div className="h-4 w-1/4 bg-muted rounded" />
+    <div className="flex h-[180px] flex-col space-y-3 rounded-xl border border-border bg-card p-5">
+      <Skeleton className="h-4 w-1/3" />
+      <Skeleton className="h-5 w-3/4" />
+      <Skeleton className="h-4 w-1/2" />
+      <div className="mt-auto flex items-center gap-2">
+        <Skeleton className="h-6 w-16 rounded-full" />
+        <Skeleton className="h-6 w-20 rounded-full" />
       </div>
     </div>
   );
@@ -146,26 +135,24 @@ export function InternshipSkeleton() {
 
 export function InternshipListSkeleton({ count = 6 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {Array.from({ length: count }).map((_, i) => (
-        <InternshipSkeleton key={i} />
-      ))}
+    <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: count }).map((_, i) => (
+          <InternshipSkeleton key={i} />
+        ))}
+      </div>
     </div>
   );
 }
 
 export function PageLoadingSkeleton() {
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-        <div className="animate-pulse space-y-8">
-          <div className="h-8 w-1/4 bg-muted rounded" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <InternshipSkeleton key={i} />
-            ))}
-          </div>
-        </div>
+    <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+      <Skeleton className="h-8 w-1/4" />
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <InternshipSkeleton key={i} />
+        ))}
       </div>
     </div>
   );

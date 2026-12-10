@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function CookieNotice() {
+  const pathname = usePathname();
   const [accepted, setAccepted] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
-    return localStorage.getItem("internbd_cookies") === "accepted";
+    return localStorage.getItem("internbd_cookies") !== null;
   });
 
   useEffect(() => {
@@ -21,38 +23,41 @@ export function CookieNotice() {
   return (
     <div
       id="cookie-notice"
-      className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border shadow-lg px-4 pb-4 pt-3 sm:px-6 lg:px-8 backdrop-blur-md"
+      className={`fixed inset-x-3 sm:left-auto sm:right-3 sm:max-w-md z-30 bg-card border border-border rounded-xl p-3.5 shadow-sm ${pathname?.startsWith("/internship/") ? "bottom-[84px] lg:bottom-3" : "bottom-3"}`}
+      role="dialog"
+      aria-label="Cookie notice"
     >
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="w-5 h-5 rounded-lg bg-primary flex-shrink-0 flex items-center justify-center text-primary-foreground text-[10px] font-bold">
-            C
-          </div>
-          <div className="text-sm">
-            <p className="text-foreground">
-              We use cookies to improve your experience and analyze site traffic.
-            </p>
-            <p className="text-xs text-muted-foreground mt-1">
-              By continuing, you accept our use of cookies.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
+      <div className="block sm:flex sm:items-center sm:gap-3">
+        <p className="flex-1 text-[13px] leading-snug text-slate-600 dark:text-slate-400 sm:text-sm">
+          We use cookies for bookmarks and votes.{" "}
+          <Link
+            href="/privacy"
+            className="underline underline-offset-4 transition-colors duration-150 hover:text-slate-900 dark:hover:text-slate-100"
+          >
+            Privacy Policy
+          </Link>
+        </p>
+        <div className="mt-2.5 flex gap-2 shrink-0 sm:mt-0">
           <button
+            type="button"
             onClick={() => {
               localStorage.setItem("internbd_cookies", "accepted");
               setAccepted(true);
             }}
-            className="px-4 py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            className="inline-flex flex-1 sm:flex-none h-11 sm:h-9 px-4 items-center justify-center rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Accept
           </button>
-          <Link
-            href="/privacy"
-            className="px-4 py-2 rounded-md border border-input bg-background text-sm text-foreground hover:bg-secondary transition-colors"
+          <button
+            type="button"
+            onClick={() => {
+              localStorage.setItem("internbd_cookies", "declined");
+              setAccepted(true);
+            }}
+            className="inline-flex flex-1 sm:flex-none h-11 sm:h-9 px-4 items-center justify-center rounded-lg border border-border bg-transparent text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            Privacy Policy
-          </Link>
+            Decline
+          </button>
         </div>
       </div>
     </div>

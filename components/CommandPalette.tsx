@@ -106,24 +106,24 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[10vh]"
     >
-      <div className="w-full max-w-md mx-auto p-4">
-        <div className="bg-card border border-input rounded-xl shadow-lg overflow-hidden">
-          <div className="px-4 py-3 border-b border-input">
-            <div className="flex items-center gap-2">
-              <Search className="w-5 h-5 text-muted-foreground" />
+      <div className="w-full max-w-lg">
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div className="flex h-12 items-center gap-2 border-b border-border px-4">
+            <div className="flex w-full items-center gap-2">
+              <Search className="h-4 w-4 shrink-0 text-slate-500" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search internships, companies, categories..."
-                className="flex-1 bg-transparent text-foreground text-sm outline-none focus:ring-0"
+                className="flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-slate-400"
                 autoFocus
               />
               <button
                 onClick={() => setQuery("")}
-                className="text-muted-foreground hover:text-foreground/80"
+                className="text-slate-500 transition-colors duration-150 hover:text-slate-900 dark:hover:text-slate-100"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -131,7 +131,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
           </div>
           <div className="max-h-64 overflow-y-auto">
             {filteredResults.length === 0 ? (
-              <div className="px-4 py-4 text-center text-sm text-muted-foreground">
+              <div className="px-4 py-6 text-center text-sm text-slate-600 dark:text-slate-400">
                 No results found
               </div>
             ) : (
@@ -143,27 +143,27 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
                     onClose();
                   }}
                   className={cn(
-                    "flex items-center gap-3 px-4 py-3 text-sm transition-colors",
+                    "flex h-11 w-full items-center gap-3 px-4 text-left text-sm transition-colors duration-150",
                     selectedIndex === index
-                      ? "bg-primary/10 text-primary"
-                      : "text-foreground/70 hover:bg-secondary/50"
+                      ? "bg-secondary text-foreground"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-secondary"
                   )}
                 >
-                  <div className="w-8 h-8 rounded bg-secondary/50 flex items-center justify-center text-muted-foreground">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-slate-500">
                     {result.icon}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-medium text-foreground truncate">{result.title}</div>
-                    <div className="text-xs text-muted-foreground truncate">{result.subtitle}</div>
+                    <div className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">{result.title}</div>
+                    <div className="truncate text-xs text-muted-foreground">{result.subtitle}</div>
                   </div>
-                  <div className="text-xs text-muted-foreground">{result.type}</div>
+                  <div className="text-xs text-slate-500">{result.type}</div>
                 </button>
               ))
             )}
           </div>
-          <div className="px-4 py-2 border-t border-input bg-secondary/50">
-            <p className="text-xs text-muted-foreground">
-              <span className="font-medium">⌘K</span> Search • <span className="font-medium">Esc</span> Close
+          <div className="border-t border-border px-4 py-2">
+            <p className="text-xs text-slate-500">
+              <span className="font-medium">Ctrl+K</span> Search • <span className="font-medium">Esc</span> Close
             </p>
           </div>
         </div>

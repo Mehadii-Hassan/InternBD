@@ -1,6 +1,6 @@
 "use client";
 
-import { RefreshCw, Shield } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import Link from "next/link";
 
 export default function Error({
@@ -10,31 +10,17 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
-      <div className="text-center max-w-md">
-        <div className="mb-6 text-destructive">
-          <svg className="mx-auto h-16 w-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-        </div>
-        <h1 className="text-2xl font-bold text-foreground mb-2">Admin error</h1>
-        <p className="text-muted-foreground mb-6">
-          Something went wrong in the admin panel. Please try again.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <button
-            onClick={reset}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
-          >
-            <RefreshCw className="w-4 h-4" />
-            Try Again
+    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-10">
+      <div className="max-w-md text-center">
+        <CircleAlert className="mx-auto h-10 w-10 text-slate-400" strokeWidth={1.5} />
+        <h1 className="mt-4 text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">Admin error</h1>
+        <p className="mt-2 text-base text-slate-600 dark:text-slate-400">Something went wrong in the admin panel. Please try again.</p>
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <button type="button" onClick={reset} className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-transparent px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            Try again
           </button>
-          <Link
-            href="/admin/dashboard"
-            className="inline-flex items-center gap-2 px-4 py-2 border border-border text-foreground rounded-lg font-medium hover:bg-secondary transition-colors"
-          >
-            <Shield className="w-4 h-4" />
-            Admin Dashboard
+          <Link href="/admin/dashboard" className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            Admin dashboard
           </Link>
         </div>
       </div>

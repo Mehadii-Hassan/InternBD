@@ -1,6 +1,6 @@
 "use client";
 
-import { RefreshCw, Home } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import Link from "next/link";
 
 export default function GlobalError({
@@ -15,31 +15,17 @@ export default function GlobalError({
         <title>InternBD - Error</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className="min-h-screen flex items-center justify-center bg-background px-4">
-        <div className="text-center max-w-md">
-          <div className="mb-6 text-destructive">
-            <svg className="mx-auto h-16 w-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </div>
-          <h1 className="text-2xl font-bold text-foreground mb-2">Something went wrong</h1>
-          <p className="text-muted-foreground mb-6">
-            A critical error occurred. Please refresh the page.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <button
-              onClick={reset}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors"
-            >
-              <RefreshCw className="w-4 h-4" />
-              Refresh Page
+      <body className="flex min-h-screen items-center justify-center bg-background px-4">
+        <div className="max-w-md text-center">
+          <CircleAlert className="mx-auto h-10 w-10 text-slate-400" strokeWidth={1.5} />
+          <h1 className="mt-4 text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">Something went wrong</h1>
+          <p className="mt-2 text-base text-slate-600 dark:text-slate-400">A critical error occurred. Please refresh the page.</p>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <button type="button" onClick={reset} className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-transparent px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Try again
             </button>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 px-4 py-2 border border-border text-foreground rounded-lg font-medium hover:bg-secondary transition-colors"
-            >
-              <Home className="w-4 h-4" />
-              Go Home
+            <Link href="/" className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Go home
             </Link>
           </div>
         </div>

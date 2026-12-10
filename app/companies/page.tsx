@@ -1,4 +1,3 @@
-
 import { getPublicCompanies } from "@/lib/actions/internships-public";
 import Link from "next/link";
 
@@ -6,49 +5,48 @@ export default async function CompaniesPage() {
   const { companies } = await getPublicCompanies();
 
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-10">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground text-bangla">Companies</h1>
-            <p className="text-muted-foreground text-sm">
+    <div className="bg-background py-10 lg:py-16">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-[720px]">
+            <h1 className="text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 dark:text-slate-100 text-bangla mb-2">Companies</h1>
+            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
               Explore companies offering internships in Bangladesh.
             </p>
           </div>
           <Link
             href="/post"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-input bg-background text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            className="inline-flex h-10 max-md:min-h-11 items-center justify-center rounded-lg border border-border bg-transparent px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Post Free
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {companies.map((company) => (
-            <Link
-              key={company.name}
-              href={`/company/${company.name.toLowerCase().replace(/\s+/g, "-")}`}
-              className="block"
-            >
-              <div className="bg-card border border-input rounded-xl p-6 hover:bg-secondary hover:border-primary transition-colors group">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground font-bold text-sm">
-                    {company.name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2)}
+        {companies.length === 0 ? (
+          <p className="text-base text-slate-600 dark:text-slate-400">No companies yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {companies.map((company) => (
+              <Link
+                key={company.name}
+                href={`/company/${company.name.toLowerCase().replace(/\s+/g, "-")}`}
+                className="block rounded-xl border border-border bg-card p-5 transition-colors duration-150 hover:border-slate-300 dark:hover:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-sm font-semibold text-slate-700 dark:text-slate-300">
+                    {company.name.split(" ").map((word) => word[0]).join("").toUpperCase().slice(0, 2)}
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">{company.name}</h3>
-                    <p className="text-xs text-muted-foreground">{company.count} internship{company.count !== 1 ? "s" : ""}</p>
+                  <div className="min-w-0">
+                    <h2 className="truncate text-base font-semibold text-slate-900 dark:text-slate-100">{company.name}</h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                      {company.count} open internship{company.count !== 1 ? "s" : ""}
+                    </p>
                   </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-primary">
-                    Hiring interns
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

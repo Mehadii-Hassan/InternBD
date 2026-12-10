@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
+import { BadgeCheck, Building2, Clock3, Globe, MapPin } from "lucide-react";
 import { BookmarkButton } from "@/components/BookmarkButton";
-import { VoteWidget } from "@/components/vote/VoteWidget";
 import type { Internship } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -10,131 +10,144 @@ interface InternshipCardV2Props {
   internship: Internship;
 }
 
-function badgeColorForCompany(name: string) {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) {
-    hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  const hues = [170, 190, 210, 230, 250, 270, 290, 310, 330, 350];
-  return hues[Math.abs(hash) % hues.length];
-}
-
 function getInitials(name: string) {
-  return name
-    .split(" ")
+  const initials = (name || "")
+    .split(/\s+/)
+    .filter(Boolean)
     .map((w) => w[0])
     .join("")
     .toUpperCase()
     .slice(0, 2);
+  return initials || "?";
 }
 
-function formatPostedTime(dateString: string) {
-  const date = new Date(dateString);
-  const now = new Date();
-  const diffMs = now.getTime() - date.getTime();
-  const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-  const diffDays = Math.floor(diffHours / 24);
-  
-  if (diffHours < 1) return "Just now";
-  if (diffHours < 24) return `${diffHours}h ago`;
-  if (diffDays === 1) return "Yesterday";
-  if (diffDays < 7) return `${diffDays}d ago`;
-  if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+function daysUntilDeadline(deadline: string, now: Date) {
+  const target = new Date(deadline);
+  const a = new Date(target.getFullYear(), target.getMonth(), target.getDate()).getTime();
+  const b = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return Math.round((a - b) / (1000 * 60 * 60 * 24));
 }
 
 export function InternshipCardV2({ internship }: InternshipCardV2Props) {
-  const deadlineDate = new Date(internship.deadline);
   const now = new Date();
-  const daysLeft = Math.ceil(
-    (deadlineDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
-  );
-  const isUrgent = daysLeft <= 7 && daysLeft > 0;
-  const isCritical = daysLeft <= 3 && daysLeft > 0;
-  const isExpired = daysLeft <= 0;
+  const daysLeft = daysUntilDeadline(internship.deadline, now);
 
   const totalVotes = internship.real_votes + internship.fake_votes;
   const fakeShare = totalVotes > 0 ? internship.fake_votes / totalVotes : 0;
-  const isLikelyFake = totalVotes >= 5 && fakeShare >= 0.6;
+  const isLikelyFake =
+    (totalVotes >= 5 && fakeShare >= 0.6) || internship.trust_score < 0;
+
+  const featuredExpiry = (
+    internship as Internship & {
+      featured_expires_at?: string | null;
+      featured_until?: string | null;
+    }
+  ).featured_expires_at ?? (
+    internship as Internship & { featured_until?: string | null }
+  ).featured_until;
+  const isFeatured =
+    internship.is_featured &&
+    (!featuredExpiry || new Date(featuredExpiry).getTime() > now.getTime());
   const isVerified = internship.is_verified;
-  const isFeatured = internship.is_featured;
 
-  const badgeHue = badgeColorForCompany(internship.company_name);
+  const isPaid = internship.is_paid === "Paid";
+  const stipendText = (internship.stipend || "").replace(/\s+/g, " ").trim();
 
-  const realPercent = totalVotes > 0 ? (internship.real_votes / totalVotes) * 100 : 0;
-  const fakePercent = totalVotes > 0 ? (internship.fake_votes / totalVotes) * 100 : 0;
+  let deadlineLabel: string;
+  let deadlineClass: string;
+  if (daysLeft < 0) {
+    deadlineLabel = "Expired";
+    deadlineClass = "text-muted-foreground";
+  } else if (daysLeft === 0) {
+    deadlineLabel = "Last day";
+    deadlineClass = "font-medium text-destructive";
+  } else if (daysLeft <= 3) {
+    deadlineLabel = `${daysLeft}d left`;
+    deadlineClass = "font-medium text-destructive";
+  } else if (daysLeft <= 7) {
+    deadlineLabel = `${daysLeft}d left`;
+    deadlineClass = "font-medium text-amber-700 dark:text-amber-400";
+  } else {
+    deadlineLabel = `${daysLeft}d left`;
+    deadlineClass = "text-muted-foreground";
+  }
 
-  const cardClass = cn(
-    "bg-card border border-border/80 rounded-lg overflow-hidden flex flex-col min-h-[260px] h-full transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-md group-hover:-translate-y-2 animate-fade-in-up shadow-sm"
-  );
+  const ModeIcon = internship.work_mode === "Remote" ? Globe : Building2;
 
   return (
-    <div className={cardClass} style={{ animationDelay: `${Math.random() * 0.2}s` } as React.CSSProperties}>
-      <div className="p-7">
-        <div className="flex items-start justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <div className={cn(
-              "w-14 h-14 rounded-md flex items-center justify-center text-[13px] font-bold",
-              `bg-hsl(${badgeHue} 40% 85%)`,
-              `text-hsl(${badgeHue} 60% 35%)`
-            )}>
-              {getInitials(internship.company_name)}
-            </div>
-            <div>
-              <p className="text-base font-medium text-foreground leading-none">{internship.company_name}</p>
-              <p className="text-sm text-muted-foreground leading-none">{formatPostedTime(internship.created_at)}</p>
-            </div>
+    <div className="group relative flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-[border-color,box-shadow] duration-150 hover:border-slate-300 hover:shadow-sm dark:hover:border-slate-700">
+      <Link
+        href={`/internship/${internship.id}`}
+        aria-label={internship.title}
+        className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      />
+
+      <div className="pointer-events-none relative z-[1] flex h-full flex-col">
+        <div className="flex items-start gap-3">
+          <div
+            aria-hidden="true"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-[13px] font-semibold text-muted-foreground dark:bg-slate-800"
+          >
+            {getInitials(internship.company_name)}
           </div>
-          <BookmarkButton internshipId={internship.id} className="p-1" />
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <p className="break-words text-sm font-medium text-muted-foreground">
+              {internship.company_name}
+            </p>
+            {isLikelyFake ? (
+              <span className="inline-flex h-6 shrink-0 items-center rounded-full border border-destructive/30 bg-destructive/10 px-2 text-xs font-medium text-destructive">
+                Likely fake
+              </span>
+            ) : isFeatured ? (
+              <span className="inline-flex h-6 shrink-0 items-center rounded-full border border-border bg-secondary px-2 text-xs font-medium text-foreground">
+                Featured
+              </span>
+            ) : isVerified ? (
+              <span className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full border border-border bg-secondary px-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                <BadgeCheck className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                Verified
+              </span>
+            ) : null}
+          </div>
+          <BookmarkButton
+            internshipId={internship.id}
+            className="pointer-events-auto relative z-10 -mr-2 -mt-2 shrink-0"
+          />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 mb-2">
-          {isFeatured && <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 border border-yellow-200/50 dark:border-yellow-900/40">Featured</span>}
-          {internship.is_sample && <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200/50 dark:border-amber-900/40">Sample</span>}
-          {isVerified && <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-primary text-primary-foreground">Verified</span>}
-          {isLikelyFake && !isVerified && <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-destructive text-destructive">Likely Fake</span>}
-        </div>
+        <h3 className="mt-3 min-h-[52px] line-clamp-2 text-lg font-semibold leading-snug text-foreground">
+          {internship.title}
+        </h3>
 
-        <div className="flex items-center gap-1.5 mb-2">
-          <span className={cn("px-2 py-0.5 rounded text-[11px] font-medium", internship.is_paid === "Paid" ? "bg-green-200 dark:bg-green-800/50 text-green-900 dark:text-green-100" : "bg-amber-200 dark:bg-amber-800/50 text-amber-900 dark:text-amber-100")}>
-            {internship.is_paid}
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {internship.location}
           </span>
-          <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-secondary text-foreground/60">{internship.work_mode}</span>
-        </div>
-
-        <Link href={`/internship/${internship.id}`} className="block">
-          <h3 className="font-bold text-foreground text-bangla line-clamp-2 mb-2 text-[22px] group-hover:text-primary transition-colors">{internship.title}</h3>
-          <div className="flex items-center gap-2 text-[15px] text-muted-foreground mb-3 flex-wrap">
-            <span className="flex items-center gap-1"><span>{internship.location}</span></span>
-            {internship.department && (<><span className="w-px h-3 bg-border mx-1" /><span className="flex items-center gap-1"><span className="w-[18px] h-[18px]" /><span>{internship.department}</span></span></>)}
-            <span className="flex items-center gap-1"><span>{internship.duration}</span></span>
-          </div>
-        </Link>
-
-        {totalVotes > 0 && (
-          <div className="mb-3">
-            <div className="flex items-center gap-1 text-sm text-muted-foreground mb-1">
-              <span className="text-green-600 dark:text-green-400 font-medium">{internship.real_votes}</span><span>Real</span>
-              <span className="w-px h-3 bg-border mx-1" />
-              <span className="text-red-600 dark:text-red-400 font-medium">{internship.fake_votes}</span><span>Fake</span>
-            </div>
-            <div className="h-1.5 bg-secondary rounded-full overflow-hidden">
-              <div className="h-full bg-green-500" style={{ width: `${realPercent}%` }} />
-              <div className="h-full bg-red-500" style={{ width: `${fakePercent}%` }} />
-            </div>
-          </div>
-        )}
-
-        <div className="flex items-center justify-between text-[15px] pt-2 border-t border-border/80">
-          <span className={cn("px-3 py-1 rounded font-bold tabular-nums", isExpired ? "bg-destructive/20 text-destructive dark:text-destructive/30" : isCritical ? "bg-accent/20 text-accent dark:text-accent/80" : isUrgent ? "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300" : "bg-green-200 dark:bg-green-800/50 text-green-900 dark:text-green-100")}>
-            {isExpired ? "Expired" : isCritical ? "3 days" : isUrgent ? "7 days" : `${daysLeft} days`}
+          <span aria-hidden="true">&middot;</span>
+          <span className="inline-flex items-center gap-1.5">
+            <ModeIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {internship.work_mode}
           </span>
-          <span className="font-medium text-foreground">{internship.stipend}</span>
-        </div>
-      </div>
+          <span aria-hidden="true">&middot;</span>
+          <span className="inline-flex items-center gap-1.5">
+            <Clock3 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {internship.duration}
+          </span>
+        </p>
 
-      <div className="border-t border-border/80 bg-secondary/40 p-4">
-        <VoteWidget internshipId={internship.id} currentRealVotes={internship.real_votes} currentFakeVotes={internship.fake_votes} compact />
+        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+          {isPaid && stipendText ? (
+            <span className="min-w-0 truncate text-[15px] font-medium text-foreground" title={stipendText}>
+              {stipendText}
+            </span>
+          ) : (
+            <span className="shrink-0 text-sm text-muted-foreground">
+              {isPaid ? "Paid" : "Unpaid"}
+            </span>
+          )}
+          <span className={cn("shrink-0 text-sm", deadlineClass)}>{deadlineLabel}</span>
+        </div>
       </div>
     </div>
   );

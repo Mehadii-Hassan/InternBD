@@ -1,84 +1,64 @@
-"use client";
-
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 
-const FOOTER_LINKS = [
-  { label: "About", href: "/about" },
-  { label: "How it works", href: "/about" },
-  { label: "FAQ", href: "/faq" },
-  { label: "For Employers", href: "/for-employers" },
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Service", href: "/terms" },
-  { label: "Disclaimer", href: "/disclaimer" },
-  { label: "Safety Tips", href: "/safety-tips" },
-  { label: "Contact", href: "/contact" },
-  { label: "Post an Internship", href: "/post" },
-];
-
-const COMPANY_LINKS = [
-  { label: "Companies", href: "/companies" },
-  { label: "Categories", href: "/categories" },
-  { label: "Locations", href: "/locations" },
-  { label: "Report Fake", href: "/report" },
-];
+const linkClass =
+  "flex min-h-11 items-center py-1 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground lg:min-h-0";
+const headingClass = "mb-3 text-sm font-semibold text-foreground";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border mt-auto bg-background">
-      <div className="px-4 py-12 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-10">
-          <div className="col-span-2 md:col-span-3">
-            <div className="flex items-center gap-2 text-bangla font-bold text-lg tracking-tight mb-4">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">
-                IB
-              </div>
-              <span className="text-inter">Intern<span className="text-primary">BD</span></span>
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Bangladesh's trusted platform for discovering internships. Built for students and fresh graduates.
+    <footer className="mt-auto border-t border-border bg-background">
+      <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div>
+            <Link
+              href="/"
+              aria-label="InternBD home"
+              className="inline-flex min-h-11 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Logo />
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Free internship discovery for students and fresh graduates in Bangladesh.
             </p>
           </div>
 
-          <div>
-            <h2 className="text-sm font-semibold text-foreground mb-3 uppercase tracking-wider">
-              Platform
-            </h2>
-            <ul className="space-y-2">
-              {COMPANY_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-foreground/60 hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+          <nav aria-label="Explore">
+            <h3 className={headingClass}>Explore</h3>
+            <ul className="space-y-1">
+              <li><Link href="/internships" className={linkClass}>Internships</Link></li>
+              <li><Link href="/companies" className={linkClass}>Companies</Link></li>
+              <li><Link href="/categories" className={linkClass}>Categories</Link></li>
+              <li><Link href="/locations" className={linkClass}>Locations</Link></li>
+              <li><Link href="/saved" className={linkClass}>Saved</Link></li>
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <h2 className="text-sm font-semibold text-foreground mb-3 uppercase tracking-wider">
-              Legal
-            </h2>
-            <ul className="space-y-2">
-              {FOOTER_LINKS.slice(4, 8).map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-foreground/60 hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+          <nav aria-label="Employers">
+            <h3 className={headingClass}>Employers</h3>
+            <ul className="space-y-1">
+              <li><Link href="/post" className={linkClass}>Post an internship</Link></li>
+              <li><Link href="/for-employers" className={linkClass}>For employers</Link></li>
             </ul>
-          </div>
+          </nav>
 
+          <nav aria-label="Legal">
+            <h3 className={headingClass}>Legal</h3>
+            <ul className="space-y-1">
+              <li><Link href="/about" className={linkClass}>About</Link></li>
+              <li><Link href="/faq" className={linkClass}>FAQ</Link></li>
+              <li><Link href="/privacy" className={linkClass}>Privacy</Link></li>
+              <li><Link href="/terms" className={linkClass}>Terms</Link></li>
+              <li><Link href="/safety-tips" className={linkClass}>Safety tips</Link></li>
+              <li><Link href="/contact" className={linkClass}>Contact</Link></li>
+            </ul>
+          </nav>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-border text-center text-xs text-foreground">
-          InternBD &copy; {new Date().getFullYear()}. Free internship discovery for Bangladeshi students.
+        <div className="mt-10 border-t border-border pt-6">
+          <p className="text-sm text-muted-foreground">
+            InternBD &copy; {new Date().getFullYear()}. Free internship discovery for Bangladeshi students.
+          </p>
         </div>
       </div>
     </footer>

@@ -1,23 +1,23 @@
-
 import Link from "next/link";
 import { getInternships } from "@/lib/actions/internships";
+import { InternshipCardV2 } from "@/components/InternshipCardV2";
 
 export default async function LocationPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
-  
+
   const slugToLocation: Record<string, string> = {};
-  
-  const locationName = slugToLocation[slug] || slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+  const locationName = slugToLocation[slug] || slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
   const { internships } = await getInternships({ location: locationName });
 
   if (!internships || internships.length === 0) {
     return (
-      <div className="min-h-screen bg-background py-8">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center py-20">
-          <h1 className="text-2xl font-bold text-foreground mb-4">{locationName}</h1>
-          <p className="text-muted-foreground">No internships available in this location.</p>
-          <Link href="/internships" className="text-primary hover:text-primary/90 font-medium">
+      <div className="bg-background py-10 lg:py-16">
+        <div className="mx-auto max-w-[760px] px-4 text-center sm:px-6 lg:px-8">
+          <h1 className="mb-2 text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">{locationName}</h1>
+          <p className="text-base text-slate-600 dark:text-slate-400">No internships available in this location.</p>
+          <Link href="/internships" className="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             Browse all internships
           </Link>
         </div>
@@ -26,38 +26,17 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   }
 
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-foreground text-bangla">{locationName}</h1>
-          <p className="text-muted-foreground text-sm">
-            {internships.length} internship{internships.length !== 1 ? "s" : ""} available
+    <div className="bg-background py-10 lg:py-16">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 max-w-[720px]">
+          <h1 className="text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 dark:text-slate-100 text-bangla mb-2">{locationName}</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {internships.length} internship{internships.length !== 1 ? "s" : ""} available · Internship opportunities in {locationName}
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2">
           {internships.map((internship) => (
-            <div key={internship.id} className="bg-card border border-input rounded-xl p-4 hover:bg-secondary hover:border-primary transition-colors group">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-green-200 dark:bg-green-800/50 text-green-900 dark:text-green-100">
-                  {internship.is_paid}
-                </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-secondary text-foreground/60">
-                  {internship.work_mode}
-                </span>
-              </div>
-              <Link href={`/internship/${internship.id}`} className="block">
-                <h3 className="font-semibold text-foreground text-bangla line-clamp-1 mb-1 text-lg group-hover:text-primary transition-colors">
-                  {internship.title}
-                </h3>
-                <p className="text-sm text-muted-foreground mb-3">{internship.company_name}</p>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-auto">
-                  <span>{internship.category}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-foreground">{internship.stipend}</span>
-                </div>
-              </Link>
-            </div>
+            <InternshipCardV2 key={internship.id} internship={internship} />
           ))}
         </div>
       </div>

@@ -1,20 +1,13 @@
 import Link from "next/link";
-import BackButton from "@/components/BackButton";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <div className="flex min-h-[60vh] items-center justify-center bg-background px-4 py-10">
       <div className="max-w-md text-center">
-        <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
-          <svg className="w-8 h-8 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <h2 className="text-2xl font-bold text-foreground mb-2">Location not found</h2>
-        <p className="text-muted-foreground mb-6">Sorry, we couldn't find that location.</p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <BackButton />
-          <Link href="/locations" className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors">
+        <h1 className="text-[28px] lg:text-[32px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">Location not found</h1>
+        <p className="mt-2 text-base text-slate-600 dark:text-slate-400">Sorry, we couldn't find that location.</p>
+        <div className="mt-6 flex justify-center">
+          <Link href="/locations" className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             Browse all locations
           </Link>
         </div>

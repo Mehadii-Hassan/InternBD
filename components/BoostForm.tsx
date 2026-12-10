@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { Check } from "lucide-react";
+
+const inputClass =
+  "h-11 w-full rounded-lg border border-input bg-background px-3 text-base text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary";
+const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 
 export function BoostForm() {
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     company_name: "",
@@ -20,21 +26,26 @@ export function BoostForm() {
     setSubmitting(true);
     setError(null);
 
-    const formData = new FormData();
-    Object.entries(formData).forEach(([key, value]) => {
-      formData.append(key, value);
-    });
+    const payload = new FormData();
+    payload.append("company_name", formData.company_name);
+    payload.append("company_email", formData.contact_email);
+    payload.append("contact_phone", formData.contact_phone);
+    payload.append("listing_url", formData.listing_url);
+    payload.append("amount", formData.amount);
+    payload.append("payment_method", formData.payment_method);
+    payload.append("transaction_id", formData.transaction_id);
 
     try {
       const res = await fetch("/api/boost", {
         method: "POST",
-        body: formData,
+        body: payload,
       });
       const result = await res.json();
 
       if (result.error) {
         setError(result.error);
       } else {
+        setSubmitted(true);
         setFormData({
           company_name: "",
           contact_email: "",
@@ -44,7 +55,6 @@ export function BoostForm() {
           payment_method: "bKash",
           transaction_id: "",
         });
-        // Trigger success in parent
         const event = new CustomEvent("boost-success");
         window.dispatchEvent(event);
       }
@@ -56,18 +66,23 @@ export function BoostForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 bg-card border border-border rounded-xl p-6">
+    <form onSubmit={handleSubmit} className="space-y-6 rounded-xl border border-border bg-card p-6">
+      {submitted && (
+        <div className="flex items-center gap-2 rounded-lg border border-border px-4 py-3 text-sm text-foreground">
+          <Check className="h-4 w-4 shrink-0 text-primary" />
+          <span>Boost request submitted. We will review it and contact you.</span>
+        </div>
+      )}
+
       {error && (
-        <div className="mb-6 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-sm flex items-center gap-2">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg> {error}
+        <div className="rounded-lg border border-red-200 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:text-red-400">
+          {error}
         </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
-          <label htmlFor="company_name" className="text-sm font-medium text-foreground">
+        <div>
+          <label htmlFor="company_name" className={labelClass}>
             Company Name *
           </label>
           <input
@@ -77,11 +92,11 @@ export function BoostForm() {
             value={formData.company_name}
             onChange={(e) => setFormData({ ...formData, company_name: e.target.value })}
             required
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
           />
         </div>
-        <div className="space-y-2">
-          <label htmlFor="contact_email" className="text-sm font-medium text-foreground">
+        <div>
+          <label htmlFor="contact_email" className={labelClass}>
             Contact Email *
           </label>
           <input
@@ -91,11 +106,11 @@ export function BoostForm() {
             value={formData.contact_email}
             onChange={(e) => setFormData({ ...formData, contact_email: e.target.value })}
             required
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
           />
         </div>
-        <div className="space-y-2">
-          <label htmlFor="contact_phone" className="text-sm font-medium text-foreground">
+        <div>
+          <label htmlFor="contact_phone" className={labelClass}>
             Contact Phone
           </label>
           <input
@@ -104,11 +119,11 @@ export function BoostForm() {
             type="tel"
             value={formData.contact_phone}
             onChange={(e) => setFormData({ ...formData, contact_phone: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
           />
         </div>
-        <div className="space-y-2">
-          <label htmlFor="listing_url" className="text-sm font-medium text-foreground">
+        <div>
+          <label htmlFor="listing_url" className={labelClass}>
             Internship Listing URL *
           </label>
           <input
@@ -118,12 +133,12 @@ export function BoostForm() {
             value={formData.listing_url}
             onChange={(e) => setFormData({ ...formData, listing_url: e.target.value })}
             required
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
             placeholder="https://example.com/internship"
           />
         </div>
-        <div className="space-y-2 sm:col-span-2">
-          <label htmlFor="amount" className="text-sm font-medium text-foreground">
+        <div className="sm:col-span-2">
+          <label htmlFor="amount" className={labelClass}>
             Boost Amount (BDT) *
           </label>
           <input
@@ -135,11 +150,11 @@ export function BoostForm() {
             min="100"
             step="100"
             required
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
           />
         </div>
-        <div className="space-y-2 sm:col-span-2">
-          <label htmlFor="payment_method" className="text-sm font-medium text-foreground">
+        <div className="sm:col-span-2">
+          <label htmlFor="payment_method" className={labelClass}>
             Payment Method *
           </label>
           <select
@@ -148,15 +163,15 @@ export function BoostForm() {
             value={formData.payment_method}
             onChange={(e) => setFormData({ ...formData, payment_method: e.target.value })}
             required
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
           >
             <option value="bKash">bKash</option>
             <option value="Nagad">Nagad</option>
             <option value="Bank Transfer">Bank Transfer</option>
           </select>
         </div>
-        <div className="space-y-2 sm:col-span-2">
-          <label htmlFor="transaction_id" className="text-sm font-medium text-foreground">
+        <div className="sm:col-span-2">
+          <label htmlFor="transaction_id" className={labelClass}>
             Transaction ID / Reference *
           </label>
           <input
@@ -166,7 +181,7 @@ export function BoostForm() {
             value={formData.transaction_id}
             onChange={(e) => setFormData({ ...formData, transaction_id: e.target.value })}
             required
-            className="w-full px-3 py-2 rounded-lg border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
+            className={inputClass}
             placeholder="Enter transaction/reference number"
           />
         </div>
@@ -175,7 +190,7 @@ export function BoostForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold text-lg hover:bg-primary/90 disabled:opacity-60 transition-colors"
+        className="flex h-11 w-full items-center justify-center rounded-lg bg-primary px-6 text-base font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 disabled:opacity-60"
       >
         {submitting ? "Submitting..." : "Submit Boost Request"}
       </button>

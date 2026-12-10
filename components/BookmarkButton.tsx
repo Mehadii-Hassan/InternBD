@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toggleSaved, isSaved } from "@/lib/storage";
-import { Bookmark, BookmarkCheck } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface BookmarkButtonProps {
@@ -20,15 +20,21 @@ export function BookmarkButton({ internshipId, className }: BookmarkButtonProps)
 
   return (
     <button
+      type="button"
       onClick={handleClick}
-      className={cn("p-2 rounded-md hover:bg-muted transition-colors", className)}
+      aria-pressed={saved}
+      className={cn(
+        "flex h-11 w-11 items-center justify-center rounded-lg transition-[color,background-color,transform] duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95",
+        saved ? "text-primary" : "text-muted-foreground hover:text-foreground",
+        className
+      )}
       aria-label={saved ? "Remove bookmark" : "Bookmark"}
     >
-      {saved ? (
-        <BookmarkCheck className="w-4 h-4 text-amber-500" />
-      ) : (
-        <Bookmark className="w-4 h-4 text-foreground/50" />
-      )}
+      <Bookmark
+        className="h-5 w-5"
+        aria-hidden="true"
+        fill={saved ? "currentColor" : "none"}
+      />
     </button>
   );
 }

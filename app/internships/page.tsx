@@ -1,44 +1,52 @@
 export const dynamic = "force-dynamic";
 
-import { getPublicInternships, getPublicCategoriesWithCounts, getPublicLocationsWithCounts, getPublicDepartmentsWithCounts } from "@/lib/actions/internships-public";
+import { getPublicInternships, getPublicCategoriesWithCounts, getPublicLocationsWithCounts, getPublicDepartmentsWithCounts, getActiveSponsorBanners } from "@/lib/actions/internships-public";
 import HomeInternshipList from "@/components/HomeInternshipList";
-import type { Internship } from "@/lib/types";
 
 export default async function InternshipsPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const params = await searchParams;
-  const [internshipsResult, categoriesWithCounts, locationsWithCounts, departmentsWithCounts] = await Promise.all([
+  const getStr = (key: string) => {
+    const v = params[key];
+    if (Array.isArray(v)) return v[0] || "";
+    return v || "";
+  };
+  const rawPage = parseInt(getStr("page") || "1", 10);
+  const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+
+  const [internshipsResult, categoriesWithCounts, locationsWithCounts, departmentsWithCounts, sponsorResult] = await Promise.all([
     getPublicInternships({
-      search: (params["q"] as string) || undefined,
-      category: (params["category"] as string) || undefined,
-      location: (params["location"] as string) || undefined,
-      department: (params["department"] as string) || undefined,
-      paid: (params["paid"] as string) || undefined,
-      mode: (params["mode"] as string) || undefined,
-      duration: (params["duration"] as string) || undefined,
-      deadline: (params["deadline"] as string) || undefined,
-      posted: (params["posted"] as string) || undefined,
-      verified: (params["verified"] as string) === "true",
-      sort: (params["sort"] as string) || undefined,
+      search: getStr("q") || undefined,
+      category: getStr("category") || undefined,
+      location: getStr("location") || undefined,
+      department: getStr("department") || undefined,
+      paid: getStr("paid") || undefined,
+      mode: getStr("mode") || undefined,
+      duration: getStr("duration") || undefined,
+      deadline: getStr("deadline") || undefined,
+      posted: getStr("posted") || undefined,
+      verified: getStr("verified") === "true",
+      sort: getStr("sort") || undefined,
+      page,
       limit: 24,
     }),
     getPublicCategoriesWithCounts(),
     getPublicLocationsWithCounts(),
     getPublicDepartmentsWithCounts(),
+    getActiveSponsorBanners("listings"),
   ]);
-
-  const allInternships: Internship[] = internshipsResult.internships || [];
-  const featured = allInternships.filter((i) => i.is_featured);
-  const regular = allInternships.filter((i) => !i.is_featured);
-  const orderedInternships = [...featured, ...regular];
 
   return (
     <HomeInternshipList
-      initialInternships={orderedInternships}
+      initialInternships={internshipsResult.internships || []}
       initialTotal={internshipsResult.total}
       categories={categoriesWithCounts}
       locations={locationsWithCounts}
       departments={departmentsWithCounts}
       searchParams={searchParams}
+      page={page}
+      totalPages={internshipsResult.totalPages}
+      sponsorBanner={sponsorResult.banner ?? null}
+      basePath="/internships"
     />
   );
 }

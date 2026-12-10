@@ -28,33 +28,33 @@ export function RemoveSampleButton({ total }: { total: number }) {
   if (total === 0) return null;
 
   return (
-    <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200/50 dark:border-amber-900/30 rounded-xl p-6">
+    <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
       <div className="flex items-center gap-3 mb-3">
-        <Trash2 className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-        <span className="font-medium text-amber-900 dark:text-amber-100">Remove Sample Data</span>
+        <Trash2 className="h-5 w-5 text-slate-500" />
+        <span className="font-medium text-slate-900 dark:text-slate-100">Remove Sample Data</span>
       </div>
-      <p className="text-sm text-amber-700 dark:text-amber-200 mb-4">
+      <p className="mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
         Permanently delete all sample internships (is_sample = true). This cannot be undone.
       </p>
       {!confirmRemove ? (
         <button
           onClick={() => setConfirmRemove(true)}
-          className="px-4 py-2 rounded-lg bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 font-medium hover:bg-amber-200 dark:hover:bg-amber-900/50 transition-colors"
+          className="inline-flex h-10 max-md:min-h-11 items-center justify-center rounded-lg border border-border bg-transparent px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           Yes, remove all sample data
         </button>
       ) : (
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <button
             onClick={handleRemoveSample}
             disabled={removing}
-            className="px-4 py-2 rounded-lg bg-destructive text-destructive-foreground font-medium hover:bg-destructive/90 transition-colors disabled:opacity-60"
+            className="inline-flex h-10 max-md:min-h-11 items-center justify-center rounded-lg bg-destructive px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-destructive/90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {removing ? "Removing..." : "Confirm Delete"}
           </button>
           <button
             onClick={() => setConfirmRemove(false)}
-            className="px-4 py-2 rounded-lg border border-input bg-background text-foreground hover:bg-secondary transition-colors"
+            className="inline-flex h-10 max-md:min-h-11 items-center justify-center rounded-lg border border-border bg-transparent px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Cancel
           </button>

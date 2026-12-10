@@ -1,21 +1,18 @@
 "use client";
 
-import * as React from 'react';
-import { useState, useEffect } from 'react';
+import * as React from "react";
+import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieNotice } from "@/components/CookieNotice";
-import { AdSlot } from "@/components/AdSlot";
 import { CommandPalette } from "@/components/CommandPalette";
 
 export default function ThemeWrapper({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith("/admin") ?? false;
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [pathname, setPathname] = useState<string>("");
-  useEffect(() => {
-    setPathname(window.location.pathname);
-  }, []);
-  const isAdminRoute = pathname.startsWith("/admin");
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -39,11 +36,9 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
   return (
     <NextThemesProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="internbd-theme">
       {!isAdminRoute && <Navbar />}
-      <AdSlot />
       <main>{children}</main>
-      <Footer />
-      <CookieNotice />
-      <AdSlot />
+      {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <CookieNotice />}
       {commandPaletteOpen && (
         <CommandPalette onClose={() => setCommandPaletteOpen(false)} />
       )}

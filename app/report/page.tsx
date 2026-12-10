@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { ReportForm } from "@/components/ReportForm";
 
-export default async function ReportPage({ params }: { params: Promise<{ id?: string }> }) {
-  const paramsObj = await params || {};
-  const { id } = paramsObj;
+export default async function ReportPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ internship_id?: string | string[]; id?: string | string[] }>;
+}) {
+  const sp = (await searchParams) || {};
+  const rawId = sp.internship_id ?? sp.id;
+  const id = Array.isArray(rawId) ? rawId[0] : rawId;
 
   if (!id) {
     return (

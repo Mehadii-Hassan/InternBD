@@ -46,46 +46,45 @@ export default function SourcesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background py-8">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div>
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-foreground text-bangla">Scrape Sources</h1>
-            <p className="text-muted-foreground text-sm">Manage automatic internship collection sources.</p>
+            <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 text-bangla">Scrape Sources</h1>
+            <p className="text-slate-600 dark:text-slate-400 text-sm">Manage automatic internship collection sources.</p>
           </div>
           <button
             onClick={() => setEditingId("new")}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Plus className="w-3 h-3" /> Add Source
           </button>
         </div>
 
-        <div className="bg-card border border-border rounded-xl overflow-hidden">
-          <table className="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr className="border-b border-border text-muted-foreground">
-                <th className="pb-3 font-medium">Source</th>
-                <th className="pb-3 font-medium hidden sm:table-cell">Type</th>
-                <th className="pb-3 font-medium hidden sm:table-cell">Status</th>
-                <th className="pb-3 font-medium hidden sm:table-cell">Trusted</th>
-                <th className="pb-3 font-medium text-right">Actions</th>
+        <div className="overflow-x-auto rounded-xl border border-border bg-card">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-secondary">
+              <tr className="text-slate-600 dark:text-slate-400">
+                <th className="px-4 py-3 font-medium">Source</th>
+                <th className="px-4 py-3 font-medium hidden sm:table-cell">Type</th>
+                <th className="px-4 py-3 font-medium hidden sm:table-cell">Status</th>
+                <th className="px-4 py-3 font-medium hidden sm:table-cell">Trusted</th>
+                <th className="px-4 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
               {editingId === "new" ? (
-                <tr className="border-b border-border bg-secondary/50">
-                  <td className="py-3">
+                <tr className="border-t border-border bg-secondary/50">
+                  <td className="px-4 py-3 align-top">
                     <input
-                      className="w-full px-2 py-1 rounded border border-border bg-background text-sm outline-none focus:ring-1 focus-ring-primary"
+                      className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-slate-900 dark:text-slate-100 transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       placeholder="Source name"
                       value={newSource.name}
                       onChange={(e) => setNewSource({ ...newSource, name: e.target.value })}
                     />
                   </td>
-                  <td className="py-3 hidden sm:table-cell">
+                  <td className="hidden px-4 py-3 align-top sm:table-cell">
                     <select
-                      className="w-full px-2 py-1 rounded border border-border bg-background text-sm outline-none focus:ring-1 focus-ring-primary"
+                      className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-slate-900 dark:text-slate-100 transition-colors duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       value={newSource.type}
                       onChange={(e) => setNewSource({ ...newSource, type: e.target.value as any })}
                     >
@@ -94,10 +93,10 @@ export default function SourcesPage() {
                       <option value="ashby_html">Ashby Careers</option>
                     </select>
                   </td>
-                  <td className="py-3 hidden sm:table-cell">
-                    <span className="text-xs font-medium text-green-600">Active</span>
+                  <td className="hidden px-4 py-3 align-top sm:table-cell">
+                    <span className="inline-flex h-6 items-center rounded-full border border-border bg-secondary px-2 text-xs font-medium text-slate-700 dark:text-slate-300">Active</span>
                   </td>
-                  <td className="py-3 hidden sm:table-cell">
+                  <td className="hidden px-4 py-3 align-top sm:table-cell">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
@@ -108,18 +107,18 @@ export default function SourcesPage() {
                       Trusted
                     </label>
                   </td>
-                  <td className="py-3 text-right">
+                  <td className="px-4 py-3 align-top text-right">
                     <button
                       onClick={() => {
                         setEditingId(null);
                       }}
-                      className="px-2 py-1 rounded bg-green-50 text-green-600 text-xs font-medium hover:bg-green-100 transition-colors"
+                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       Save
                     </button>
                     <button
                       onClick={() => setEditingId(null)}
-                      className="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-medium hover:bg-red-100 transition-colors ml-1"
+                      className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 dark:hover:bg-red-950/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ml-1"
                     >
                       Cancel
                     </button>
@@ -127,20 +126,20 @@ export default function SourcesPage() {
                 </tr>
               ) : (
                 sources.map((source) => (
-                  <tr key={source.id} className="border-b border-border/50">
-                    <td className="py-3">
+                  <tr key={source.id} className="border-t border-border transition-colors duration-150 hover:bg-secondary/50">
+                    <td className="px-4 py-3 align-top">
                       <div className="flex items-center gap-2">
-                        <Shield className="w-3 h-3 text-muted-foreground" />
-                        <span className="text-foreground">{source.name}</span>
+                        <Shield className="w-3 h-3 text-slate-600 dark:text-slate-400" />
+                        <span className="text-slate-900 dark:text-slate-100">{source.name}</span>
                       </div>
                     </td>
-                    <td className="py-3 text-xs text-muted-foreground hidden sm:table-cell">
+                    <td className="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-400 sm:table-cell">
                       {source.type}
                     </td>
-                    <td className="py-3 text-xs text-muted-foreground hidden sm:table-cell">
-                      <span className="text-xs font-medium text-green-600">Active</span>
+                    <td className="hidden px-4 py-3 align-top text-xs text-slate-600 dark:text-slate-400 sm:table-cell">
+                      <span className="inline-flex h-6 items-center rounded-full border border-border bg-secondary px-2 text-xs font-medium text-slate-700 dark:text-slate-300">Active</span>
                     </td>
-                    <td className="py-3 hidden sm:table-cell">
+                    <td className="hidden px-4 py-3 align-top sm:table-cell">
                       <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
@@ -151,10 +150,10 @@ export default function SourcesPage() {
                         {source.is_trusted ? "Trusted" : "Not Trusted"}
                       </label>
                     </td>
-                    <td className="py-3 text-right">
+                    <td className="px-4 py-3 align-top text-right">
                       <button
                         onClick={() => alert("Edit source functionality coming soon")}
-                        className="px-2 py-1 rounded bg-secondary text-foreground/60 text-xs font-medium hover:bg-secondary/80 transition-colors"
+                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 text-sm font-medium text-slate-900 dark:text-slate-100 transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         Edit
                       </button>
@@ -166,10 +165,10 @@ export default function SourcesPage() {
           </table>
         </div>
 
-        <div className="mt-6 text-xs text-muted-foreground">
+        <div className="mt-6 text-xs text-slate-600 dark:text-slate-400">
           <p>Sources are scraped automatically every day at 06:00 Bangladesh time via GitHub Actions. Trusted sources have their submissions auto-approved.</p>
         </div>
       </div>
-    </div>
+    
   );
 }
