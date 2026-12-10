@@ -23,7 +23,7 @@ export function CookieNotice() {
   return (
     <div
       id="cookie-notice"
-      className={`fixed inset-x-3 sm:left-auto sm:right-3 sm:max-w-md z-30 bg-card border border-border rounded-xl p-3.5 shadow-sm ${pathname?.startsWith("/internship/") ? "bottom-[84px] lg:bottom-3" : "bottom-3"}`}
+      className={`fixed inset-x-3 sm:left-3 sm:right-auto sm:max-w-md z-30 bg-card border border-border rounded-xl p-3.5 shadow-sm ${pathname?.startsWith("/internship/") ? "bottom-[84px] lg:bottom-3" : "bottom-3"}`}
       role="dialog"
       aria-label="Cookie notice"
     >

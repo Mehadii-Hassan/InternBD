@@ -30,13 +30,23 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (error || !internship) {
     return { title: "Internship Not Found | InternBD" };
   }
+  const shareTitle = `${internship.title} at ${internship.company_name}`;
+  const shareDescription = internship.description.slice(0, 160);
   return {
-    title: `${internship.title} at ${internship.company_name} | InternBD`,
-    description: internship.description.slice(0, 160),
+    title: `${shareTitle} | InternBD`,
+    description: shareDescription,
+    alternates: { canonical: `/internship/${resolvedParams.id}` },
     openGraph: {
-      title: `${internship.title} at ${internship.company_name}`,
+      title: shareTitle,
       description: internship.description,
       type: "website",
+      url: `/internship/${resolvedParams.id}`,
+      siteName: "InternBD",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: shareTitle,
+      description: shareDescription,
     },
   };
 }
@@ -89,6 +99,10 @@ export default async function InternshipDetailPage({ params }: { params: Promise
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://internbd.com");
   const shareUrl = `${siteUrl}/internship/${internship.id}`;
+  const deadlineDateParsed = new Date(internship.deadline);
+  const deadlineFormatted = Number.isNaN(deadlineDateParsed.getTime())
+    ? internship.deadline
+    : deadlineDateParsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
   return (
     <div className="min-h-screen bg-background pb-24 lg:pb-0">
@@ -296,7 +310,13 @@ export default async function InternshipDetailPage({ params }: { params: Promise
               <span className="text-sm font-medium text-foreground">Save internship</span>
             </div>
 
-            <ShareButtons url={shareUrl} title={internship.title} />
+            <ShareButtons
+              url={shareUrl}
+              title={internship.title}
+              company={internship.company_name}
+              location={internship.location}
+              deadline={deadlineFormatted}
+            />
           </aside>
         </div>
 

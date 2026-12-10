@@ -17,7 +17,7 @@ InternBD is a free site where students and fresh graduates in Bangladesh find in
 
 **Earning:** Featured/boost (bKash/Nagad manual), sponsor banner, AdSense later.
 
-**Hard rule:** No LinkedIn or Facebook links anywhere. Exactly ONE footer.
+**Hard rule:** (no social profile links; share-intent buttons allowed) anywhere. Exactly ONE footer.
 
 ## Design Rules
 
@@ -31,7 +31,7 @@ InternBD is a free site where students and fresh graduates in Bangladesh find in
 - Buttons r8 h40 (44 mobile), inputs h44.
 - Motion only 150ms hover/200ms fade/skeleton, reduced-motion respected, NO framer-motion (removed).
 - Max ONE badge on card, no vote bars on cards.
-- ONE footer, no LinkedIn/Facebook.
+- ONE footer; no social profile links (share-intent buttons on detail/footer OK).
 - Full spec in design/DESIGN_SPEC.md.
 
 ## Working Style

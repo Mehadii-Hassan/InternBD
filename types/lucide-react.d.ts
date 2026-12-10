@@ -81,4 +81,9 @@ declare module "lucide-react" {
   export const Link2: any;
   export const ShieldAlert: any;
   export const SlidersHorizontal: any;
+  export const SendHorizonal: any;
+  export const SendHorizontal: any;
+  export const Facebook: any;
+  export const Linkedin: any;
 }
+

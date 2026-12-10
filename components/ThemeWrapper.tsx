@@ -8,6 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieNotice } from "@/components/CookieNotice";
 import { CommandPalette } from "@/components/CommandPalette";
+import { SupportChat } from "@/components/SupportChat";
 
 export default function ThemeWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -39,6 +40,7 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
       <main>{children}</main>
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <CookieNotice />}
+      {!isAdminRoute && <SupportChat />}
       {commandPaletteOpen && (
         <CommandPalette onClose={() => setCommandPaletteOpen(false)} />
       )}

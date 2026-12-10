@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { ShareButtons } from "@/components/ShareButtons";
 
 const linkClass =
   "flex min-h-11 items-center py-1 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground lg:min-h-0";
 const headingClass = "mb-3 text-sm font-semibold text-foreground";
 
 export function Footer() {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://internbd.com");
+
   return (
     <footer className="mt-auto border-t border-border bg-background">
       <div className="mx-auto w-full max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
@@ -21,6 +26,12 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Free internship discovery for students and fresh graduates in Bangladesh.
             </p>
+            <div className="mt-4">
+              <p className="text-sm font-medium text-foreground">Share InternBD</p>
+              <div className="mt-2">
+                <ShareButtons variant="icons" url={siteUrl} title="Find internships in Bangladesh on InternBD" />
+              </div>
+            </div>
           </div>
 
           <nav aria-label="Explore">
