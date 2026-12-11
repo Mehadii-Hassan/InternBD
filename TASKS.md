@@ -10,6 +10,10 @@
 - [ ] 6. Deploy preparation: verify vercel.json (framework nextjs only), .vercelignore, DEPLOY.md and corrected environment table; STOP and tell owner exact Vercel steps (needs his login). Do not deploy by yourself.
 - [ ] 7. Launch support: LAUNCH.md with plan for sharing in student groups, ideas to earn from featured posts and sponsors (no social links on website itself).
 
+## Recently completed (not a queue item)
+
+- [x] 8. Data hygiene + app data-gap handling (branch datafix): deleted 10 E2E test rows, rejected 26 seed fake rows, set blank Paid stipends to accurate 'Negotiable' (30 rows), added no-apply fallback + limited-details note on detail page. Verified: approved=13/pending=20/rejected=26, 0 sample-approved, 0 approved dead-ends, 0 approved Paid with blank stipend (11/11 non-blank). tsc --noEmit clean. DB scripts kept untracked (screenshots/ gitignored). Live UI render of new fallback not captured (no live dead-end remains; running server serves pre-change build).
+
 ## Ideas
 
 - Add a "Trusted Employer" badge for companies with multiple verified posts
@@ -20,6 +24,3 @@
 - Add "deadline this week" banner on home page
 - Add PDF resume upload for direct applications
 - Add WhatsApp share button (not a social link, just sharing)
-
-
-

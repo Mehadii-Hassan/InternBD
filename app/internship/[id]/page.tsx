@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { AlertTriangle, BadgeCheck } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Mail } from "lucide-react";
 import { getPublicInternshipById, getPublicRelatedInternships, getActiveSponsorBanners } from "@/lib/actions/internships-public";
 import { FakeReportWidget } from "@/components/FakeReportWidget";
 import { ShareButtons } from "@/components/ShareButtons";
@@ -61,6 +61,10 @@ export default async function InternshipDetailPage({ params }: { params: Promise
 
   const applyUrl = internship.apply_link || (internship.apply_email ? `mailto:${internship.apply_email}` : "");
   const isEmail = !!internship.apply_email && !internship.apply_link;
+  const verbatimEmail = internship.company_email || "";
+  const hasNoApply = !applyUrl;
+  const descriptionLen = (internship.description || "").trim().length;
+  const limitedDetails = descriptionLen > 0 && descriptionLen < 120;
 
   const relatedAll = await getPublicRelatedInternships(internship.category, internship.location, resolvedParams.id, 4);
   const related = relatedAll.slice(0, 3);
@@ -174,6 +178,11 @@ export default async function InternshipDetailPage({ params }: { params: Promise
                   <p key={i} dangerouslySetInnerHTML={{ __html: sanitizeHtml(para) }} />
                 ))}
               </div>
+              {limitedDetails && (
+                <p className="mt-3 text-sm text-muted-foreground">
+                  This listing has limited details.
+                </p>
+              )}
             </section>
 
             {internship.requirements.length > 0 && (
@@ -207,6 +216,28 @@ export default async function InternshipDetailPage({ params }: { params: Promise
                       ? "Apply by email using the address below."
                       : "Apply on the company website using the button on this page.")}
                 </p>
+                {hasNoApply && (
+                  <div className="mt-4 rounded-lg border border-border p-4">
+                    <div className="flex items-start gap-2">
+                      <Mail className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <div>
+                        <h3 className="text-sm font-semibold text-foreground">How to apply</h3>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          This listing didn&apos;t include an application link. Check the company&apos;s own website or career page, or email them directly.
+                        </p>
+                        {verbatimEmail && (
+                          <p className="mt-2 flex items-center gap-1.5 text-sm">
+                            <Mail className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                            <a href={`mailto:${verbatimEmail}`} className="inline-flex max-w-full max-md:min-h-11 items-center break-all text-primary transition-colors duration-150 hover:underline">{verbatimEmail}</a>
+                          </p>
+                        )}
+                        <p className="mt-3 text-sm">
+                          <Link href={`/report?internship_id=${internship.id}`} className="inline-flex max-md:min-h-11 items-center text-muted-foreground transition-colors duration-150 hover:text-foreground hover:underline">Report if this looks wrong</Link>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
                 {internship.apply_email && (
                   <p className="mt-2">
                     <a
@@ -300,9 +331,25 @@ export default async function InternshipDetailPage({ params }: { params: Promise
                 {isEmail ? "Apply via email" : "Apply on company website"}
               </a>
             ) : (
-              <span className="flex h-11 items-center justify-center rounded-lg border border-border px-4 text-sm text-muted-foreground">
-                No application link provided
-              </span>
+              <div className="rounded-lg border border-border p-4">
+                <div className="flex items-start gap-2">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">No application link</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Check the company&apos;s website or career page, or use the How to Apply details above.
+                    </p>
+                    {verbatimEmail && (
+                      <p className="mt-2 text-sm">
+                        <a href={`mailto:${verbatimEmail}`} className="inline-flex max-md:min-h-11 items-center break-all text-primary transition-colors duration-150 hover:underline">{verbatimEmail}</a>
+                      </p>
+                    )}
+                    <p className="mt-3 text-sm">
+                      <Link href={`/report?internship_id=${internship.id}`} className="inline-flex max-md:min-h-11 items-center text-muted-foreground transition-colors duration-150 hover:text-foreground hover:underline">Report if this looks wrong</Link>
+                    </p>
+                  </div>
+                </div>
+              </div>
             )}
 
             <div className="flex items-center gap-2 rounded-lg border border-border px-2">
@@ -381,8 +428,11 @@ export default async function InternshipDetailPage({ params }: { params: Promise
               Apply now
             </a>
           ) : (
-            <span className="flex h-11 flex-1 items-center justify-center rounded-lg border border-border px-4 text-sm text-muted-foreground">
-              No application link provided
+            <span className="flex h-11 flex-1 items-center justify-center rounded-lg border border-border px-4 text-xs text-muted-foreground">
+              <Link href={`/report?internship_id=${internship.id}`} className="inline-flex items-center gap-1.5 hover:text-foreground hover:underline max-md:min-h-full">
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                No link &middot; {verbatimEmail ? "Email included" : "Report if wrong"} 
+              </Link>
             </span>
           )}
           <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-border">

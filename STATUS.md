@@ -1,27 +1,30 @@
 ﻿# InternBD - Status
 
-Date/time: 2026-12-11 00:28:30 +06:00
-Branch: social-chat (merged to main in this run)
+Date/time: 2026-12-11 10:20 +06:00
+Branch: datafix
 
-What changed:
-- Social share buttons on detail pages (WhatsApp/Facebook/LinkedIn/X share-intent, copy link, copy post text) and footer share-intent buttons. No social profile links.
-- Social auto-post script scripts/social-post.mjs + hourly workflow .github/workflows/social-post.yml, gated off (job runs only if a token secret is set). Secret names needed: FB_PAGE_ID, FB_PAGE_ACCESS_TOKEN, LINKEDIN_ACCESS_TOKEN, LINKEDIN_AUTHOR_URN, IG_USER_ID, IG_ACCESS_TOKEN (plus existing NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, NEXT_PUBLIC_SITE_URL).
-- Support chatbot (components/SupportChat.tsx + lib/supportFaq.ts): launcher appears only after cookie choice so it never covers the cookie notice; on internship detail (mobile) launcher/panel sit above the sticky Apply bar.
-- Local-live fix: single production server on :3000 only. Stale dev server on :3001 (PID 10012) and stale prod on :3000 (PID 11888) shared the same .next folder, which caused the unstyled-CSS bug. Never run dev (:3001) and prod (:3000) together - they share .next. Server left running: PID 9932 on http://127.0.0.1:3000/
+What changed this run: data hygiene + app data-gap handling (Parts 1-4).
 
-Verified THIS run (2026-12-11 00:28:30 +06:00):
-- Killed listeners on 3000/3001, ports confirmed free, then clean build after Remove-Item .next.
-- Lint 0 errors; tsc --noEmit clean (exit 0 both).
-- Production build OK: compiled successfully in 4.5min, static pages 26/26, route table printed (logs/build-social.log; transient Supabase ECONNRESET retries during page-data collection, build still completed).
-- Server: GET / 200; CSS /_next/static/css/7cb70d1bb78e1bc6.css 200 (40796 bytes); port 3001 connection refused (nothing listening).
-- Screenshots looked at: screenshots/final-live/home-1440.png (styled, green-teal primary, not unstyled), home-390.png, detail-1440-share.png (share buttons render clean in sidebar), chat-open.png, detail-390-chat.png (launcher above Apply bar, no overlap with the bar).
-- Probes (screenshots/final-live/probe.mjs): detail share links Facebook Y, LinkedIn Y, WhatsApp Y, X/Twitter Y. Chat: launcher visible after Accept, bot reply contains Apply - snippet: "tap the blue Apply button - it opens the company website, or their email. Apply before the last date". Admin: POST /api/admin/login 200, GET /admin/dashboard 200, GET /admin/sources 200 and contains "Scrape sources".
-- node --check scripts/social-post.mjs PASS (exit 0).
-- E2E 47/47 passed, 0 failed (logs/e2e-social.log, finished 2026-12-11 00:23 +06:00 this run).
+DB cleanup (scripts in screenshots/datafix/, gitignored, NOT committed):
+- DELETED 10 E2E test leftovers (source=manual, approved) -> removed from public listing.
+- REJECTED 26 seed fake rows (is_sample true, approved/pending) -> status='rejected', is_sample=false (kept for history, hidden from public).
+- Verified approve=13, pending=20, rejected=26, total=65; APPROVED with is_sample=0; APPROVED dead-ends (no apply link+email)=0.
 
-Deploy: not deployed - npx vercel whoami returned "Logged out" this run (logs/vercel-whoami.log), so no project check and no deploy were done.
+Stipend patch:
+- 30 Paid rows with blank stipend set to accurate value: all 30 -> "Negotiable" (no numeric amount present in source text, so Negotiable is honest, not fake). Per-id set logged in run output.
+- approved Paid non-blank stipend: 11/11.
 
-Residuals:
-- internbd.com still serves the old SPA until the owner logs in to Vercel and deploys (vercel login, then deploy --prod once env vars are set).
-- FB/LI/IG tokens must be added as GitHub Secrets by the owner before auto-posting starts (workflow stays gated off until then). Instagram posting needs a business/creator account linked to the Facebook Page.
-- Nothing else pending here.
+App (app/internship/[id]/page.tsx):
+- No-apply fallback: when no apply_link/title AND no apply_email, replaced dead-end "No application link provided" with helpful bordered info boxes (main "How to apply" box, desktop aside box, mobile bar) showing explanatory text, company_email (verbatim) when present, and "Report if this looks wrong" link to /report?internship_id=. No invented Apply button. No "Go to company website" link (internships table has no website column; source_url is the job listing, not company site -> skipped per instructions).
+- Limited details note: shows "This listing has limited details." when description is non-empty and <120 chars.
+- e2e selectors preserved: Apply on company website / Apply now still render when applyUrl exists.
+
+Verification:
+- npx tsc --noEmit -> PASS (no errors).
+- Live UI render of the new dead-end box NOT captured: no live dead-end remains (that was the point of the fix) and the running :3000 server serves the pre-change production build. Render path type-checked via tsc + code review.
+
+Servers: prod :3000 still running (stale build, unaffected).
+
+Next: rebuild/deploy to serve the new detail-page fallback; owner should re-verify visually after next deploy.
+
+Nothing for the owner to do right now beyond a normal deploy.
