@@ -28,3 +28,17 @@ Servers: prod :3000 still running (stale build, unaffected).
 Next: rebuild/deploy to serve the new detail-page fallback; owner should re-verify visually after next deploy.
 
 Nothing for the owner to do right now beyond a normal deploy.
+---
+
+## Final verification wave (2026-12-11 15:47 +06:00, branch datafix)
+
+Lint: PASS (exit 0). tsc --noEmit: PASS (clean). Clean build: PASS (next build, 26/26 static, 0 errors).
+E2E: 46/47 passed — 1 FAIL "Pagination works" = data-dependent (only 13 approved rows < page size 24, no page 2; not a code regression; tests NOT weakened).
+Server: next start PID 10932, home 200.
+Screenshots: 17 in screenshots/final2/ (1440 light+dark home/detail, 1440 light zero/filtered/post/companies/faq/admin-sources, 390 light home/zero/filtered/detail/post/companies/faq). All 200, zero overflow, zero console errors.
+Design review: screenshots/design-review-final.md. No P1. Worst 3 overall: admin-sources 4.2, post 4.4, detail 4.6. NOTE: this model cannot read image pixels; scores driven by DOM/geometry metrics + axe, not pixel eyeballing. State plainly.
+Axe: home + detail = 0 serious/critical (0 rules, 0 nodes).
+Admin: login POST 200 (cookie set), dashboard 200, sources 200 (real sources only; "test" hits in HTML are React flight serialization, no junk sources).
+DB: approved=13, pending=20, rejected=26, total=65. sample-approved=0. Approved true-deadends (no apply_link AND no apply_email)=0. Approved Paid blank stipend=0 (11/11 non-blank). All 13 approved have apply_link.
+No-apply fallback + limited-details note: verified by code (app/internship/[id]/page.tsx:183,224,244) + tsc; cannot render live (no dead-end row remains, by design).
+Status: everything OK. Nothing for the owner to do beyond the merge.
