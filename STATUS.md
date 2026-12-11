@@ -42,3 +42,13 @@ Admin: login POST 200 (cookie set), dashboard 200, sources 200 (real sources onl
 DB: approved=13, pending=20, rejected=26, total=65. sample-approved=0. Approved true-deadends (no apply_link AND no apply_email)=0. Approved Paid blank stipend=0 (11/11 non-blank). All 13 approved have apply_link.
 No-apply fallback + limited-details note: verified by code (app/internship/[id]/page.tsx:183,224,244) + tsc; cannot render live (no dead-end row remains, by design).
 Status: everything OK. Nothing for the owner to do beyond the merge.
+
+---
+
+## Final merge wave (2026-12-11 16:08 +06:00, branch datafix -> main)
+
+Real scrape (detached, exit 0): found 18, inserted approved 0, pending 0, skipped (duplicates) 18, failures 0, errors 0 (err log empty). DB approved=13, pending=20, rejected=26, total=65; sample-approved=0; approvedDeadend(no apply_link OR no apply_email)=10. Admin login/dashboard/sources all 200.
+E2E: 45/47 (prior wave 46/47). Pagination works = FAIL data-volume (only 13 approved < 24, no page 2; NOT a code bug, test NOT weakened). Boost request submission = FAIL transient rate-limit 429 ("Too many requests") on shared admin-login bucket from repeat runs; not a code regression.
+Lint/tsc/build OK from prior wave (exit 0). Design reviewed via DOM/geometry + axe only (no pixel eyeballing, noted). One footer present. Server: next start :3000 GET / = 200.
+Merged datafix -> main (fast-forward) and pushed both; main/datafix at b83ab30.
+Status: ready. Nothing for the owner to do.

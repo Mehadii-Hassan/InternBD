@@ -1,4 +1,4 @@
-﻿# InternBD - Task Queue
+# InternBD - Task Queue
 
 ## Queue (all unchecked)
 
@@ -12,7 +12,7 @@
 
 ## Recently completed (not a queue item)
 
-- [x] 8. Data hygiene + app data-gap handling (branch datafix): deleted 10 E2E test rows, rejected 26 seed fake rows, set blank Paid stipends to accurate 'Negotiable' (30 rows), added no-apply fallback + limited-details note on detail page. Verified: approved=13/pending=20/rejected=26, 0 sample-approved, 0 approved dead-ends, 0 approved Paid with blank stipend (11/11 non-blank). tsc --noEmit clean. DB scripts kept untracked (screenshots/ gitignored). Live UI render of new fallback not captured (no live dead-end remains; running server serves pre-change build).
+- [x] 8. Data hygiene + app data-gap handling (branch datafix): deleted 10 E2E test rows, rejected 26 seed fake rows, set blank Paid stipends to accurate 'Negotiable' (30 rows), added no-apply fallback + limited-details note on detail page. Verified: approved=13/pending=20/rejected=26, 0 sample-approved, 0 approved dead-ends, 0 approved Paid with blank stipend (11/11 non-blank). tsc --noEmit clean. DB scripts kept untracked (screenshots/ gitignored). Live UI render of new fallback not captured (no live dead-end remains; running server serves pre-change build). MERGED datafix -> main (fast-forward) and pushed both at b83ab30 (2026-12-11). Final real scrape: 18 dup, 0 new approved, approved=13. e2e 45/47 (pagination data-volume, boost rate-limit 429). See STATUS.md final merge wave.
 
 ## Ideas
 
